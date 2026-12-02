@@ -1,6 +1,10 @@
 // Cross-platform file operations for package build scripts, using only Node built-ins.
-import { chmodSync, cpSync, globSync, mkdirSync, rmSync, statSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, rmSync, statSync } from "node:fs";
+import * as fsNs from "node:fs";
 import { basename, join } from "node:path";
+import { globSync as npmGlobSync } from "glob";
+// Node 20 lacks fs.globSync (added in 22); fall back to the glob package.
+const globSync = typeof fsNs.globSync === "function" ? fsNs.globSync.bind(fsNs) : npmGlobSync;
 
 const [command, ...paths] = process.argv.slice(2);
 const usage = "Usage: package-files.mjs clean <paths...> | copy <sources...> <directory> | executable <files...>";

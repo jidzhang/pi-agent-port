@@ -204,6 +204,12 @@ type ProcessWithBuiltinModule = typeof process & {
 	getBuiltinModule?: (id: "node:zlib") => typeof NodeZlib;
 };
 
+// zlib gained zstd support in Node 22.15+/23.8; older runtimes send the body uncompressed.
+type ZlibWithZstd = typeof NodeZlib & {
+	zstdCompressSync?: (input: string | Uint8Array, options?: { params?: Record<number, number> }) => Uint8Array;
+	constants: typeof NodeZlib.constants & Record<string, number>;
+};
+
 function loadNodeZlib(): typeof NodeZlib | null {
 	if (typeof process === "undefined" || !(process.versions?.node || process.versions?.bun)) {
 		return null;
@@ -215,8 +221,8 @@ function loadNodeZlib(): typeof NodeZlib | null {
 // unavailable (browser/Vite builds). Callers fall back to sending the
 // uncompressed JSON when this returns null.
 function compressRequestBodyZstd(bodyJson: string): Uint8Array<ArrayBuffer> | null {
-	const zlib = loadNodeZlib();
-	if (!zlib || typeof zlib.zstdCompressSync !== "function") {
+	const zlib = loadNodeZlib() as ZlibWithZstd | null;
+	if (!zlib?.zstdCompressSync) {
 		return null;
 	}
 	try {

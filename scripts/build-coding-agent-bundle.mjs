@@ -95,7 +95,7 @@ function commonBuildOptions() {
 		// needs transformation.
 		plugins: [lazyJitiPlugin, httpsProxyAgentNamedExportPlugin],
 		sourcemap: false,
-		target: "node22.19",
+		target: "node20",
 		// Do not apply the monorepo's source-oriented path aliases while bundling
 		// compiled output. Release builds must resolve the same package entries as
 		// an installed npm package.
@@ -103,12 +103,21 @@ function commonBuildOptions() {
 	};
 }
 
+// Builtins added after Node 20 that this Node 20 build's isBuiltin() doesn't know.
+// node:sqlite only appears as a lazy require inside undici's optional cache store.
+const newerBuiltins = new Set(["node:sqlite"]);
+
 function validateExternalImports(metafiles) {
 	const unexpected = new Set();
 	for (const metafile of metafiles) {
 		for (const input of Object.values(metafile.inputs)) {
 			for (const imported of input.imports) {
-				if (!imported.external || isBuiltin(imported.path) || allowedExternalPackages.has(imported.path)) {
+				if (
+					!imported.external ||
+					isBuiltin(imported.path) ||
+					newerBuiltins.has(imported.path) ||
+					allowedExternalPackages.has(imported.path)
+				) {
 					continue;
 				}
 				unexpected.add(imported.path);
@@ -245,9 +254,11 @@ if (dirname(configOutput) !== dirname(bedrockLoaderOutput)) {
 const metafiles = [mainResult.metafile, lazyResult.metafile, codemodeWorkerResult.metafile];
 validateExternalImports(metafiles);
 const cliLauncher = `#!/usr/bin/env node
-import { createRequire, enableCompileCache } from "node:module";
+import { createRequire } from "node:module";
 
-enableCompileCache();
+// enableCompileCache is Node 22.1+; optional on older runtimes.
+const nodeModule = createRequire(import.meta.url)("node:module");
+nodeModule.enableCompileCache?.();
 createRequire(import.meta.url)("./cli-runtime.js");
 `;
 writeFileSync(join(bundleDir, "cli.js"), cliLauncher);
