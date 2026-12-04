@@ -973,6 +973,10 @@ export function resetOpenAICodexWebSocketDebugStats(sessionId?: string): void {
 }
 
 export function closeOpenAICodexWebSocketSessions(sessionId?: string): void {
+	// Debug stats and the SSE-fallback marker are per-session counters; without this they
+	// grow unbounded across /new, /resume and RPC session cycles (only websocketSessionCache
+	// had a cleanup hook before).
+	resetOpenAICodexWebSocketDebugStats(sessionId);
 	const closeEntry = (entry: CachedWebSocketConnection) => {
 		if (entry.idleTimer) clearTimeout(entry.idleTimer);
 		closeWebSocketSilently(entry.socket, 1000, "debug_close");

@@ -147,6 +147,8 @@ export function toolTimerText(context: ToolRenderContext<ToolTimerState>, isPart
 	const state = context.state;
 	if (state.startedAt !== undefined && isPartial && !state.interval) {
 		state.interval = setInterval(() => context.invalidate(), 1000);
+		// A dropped component's forgotten timer must not keep a headless process alive on its own.
+		state.interval.unref();
 	}
 	if (!isPartial || context.isError) {
 		state.endedAt ??= Date.now();

@@ -15,6 +15,11 @@ export const HTTP_IDLE_TIMEOUT_CHOICES = [
 
 const originalGlobalFetch = globalThis.fetch;
 let installedGlobalFetch: typeof globalThis.fetch | undefined;
+// The dispatcher this module last installed globally, so a replacement can close the
+// previous one. configureHttpDispatcher runs again on every settings change; without
+// closing, each replaced EnvHttpProxyAgent keeps its keep-alive sockets until idle timeout
+// (forever when the user picked "disabled").
+let activeDispatcher: undici.Dispatcher | undefined;
 
 export function parseHttpIdleTimeoutMs(value: unknown): number | undefined {
 	if (typeof value === "string") {
@@ -97,7 +102,11 @@ export function configureHttpDispatcher(timeoutMs: number = DEFAULT_HTTP_IDLE_TI
 			factory: createUndiciOriginDispatcher,
 		}),
 	);
+	const previousDispatcher = activeDispatcher;
+	activeDispatcher = dispatcher;
 	undici.setGlobalDispatcher(dispatcher);
+	// close() (not destroy()) lets in-flight requests on the replaced agent finish.
+	previousDispatcher?.close().catch(() => {});
 	// Keep fetch and the dispatcher on the same undici implementation. Node 26.0's
 	// bundled fetch can otherwise consume compressed responses through npm undici's
 	// dispatcher without decompressing them, causing response.json() failures.

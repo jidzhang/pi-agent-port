@@ -208,6 +208,16 @@ export class ToolExecutionComponent extends Container {
 		this.updateDisplay();
 	}
 
+	/** Stop renderer timers (the 1s elapsed ticker). Call before dropping the component mid-run. */
+	dispose(): void {
+		// Without this, a tool dropped while partial (/new, /resume, abort) keeps invalidating
+		// every second and retains the component and the TUI in memory.
+		if (this.rendererState?.interval) {
+			clearInterval(this.rendererState.interval);
+			this.rendererState.interval = undefined;
+		}
+	}
+
 	setExpanded(expanded: boolean): void {
 		this.expanded = expanded;
 		this.updateDisplay();
