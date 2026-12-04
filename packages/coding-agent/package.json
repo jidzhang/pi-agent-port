@@ -94,6 +94,6 @@
 		"directory": "packages/coding-agent"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=20.6.0"
 	}
 }
