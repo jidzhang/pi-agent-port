@@ -1,6 +1,6 @@
 {
 	"name": "@dc99-tech/pi-agent-core",
-	"version": "1.8.0",
+	"version": "1.8.1",
 	"description": "General-purpose agent with transport abstraction, state management, and attachment support",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -23,8 +23,8 @@
 		"prepublishOnly": "npm run build"
 	},
 	"dependencies": {
-		"@dc99-tech/pi-ai": "1.8.0",
-		"@dc99-tech/pi-schema": "1.8.0"
+		"@dc99-tech/pi-ai": "1.8.1",
+		"@dc99-tech/pi-schema": "1.8.1"
 	},
 	"keywords": [
 		"ai",
