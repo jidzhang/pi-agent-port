@@ -6,7 +6,9 @@ import { fileURLToPath } from "node:url";
 const fixture = fileURLToPath(new URL("./fixtures/exit-without-stop.ts", import.meta.url));
 
 function runFixture(mode: "exit" | "stop"): string {
-	const result = spawnSync(process.execPath, [fixture, mode], {
+	// The fixture is TypeScript; Node 20.x has no native stripping, so the workspace's jiti
+	// loader chain is loaded in the child too (resolves via the root node_modules).
+	const result = spawnSync(process.execPath, ["--import", "jiti/register", fixture, mode], {
 		encoding: "utf8",
 		env: { ...process.env, TMUX: undefined, STY: undefined, ZELLIJ: undefined, TERM: "xterm-256color" },
 		stdio: ["pipe", "pipe", "pipe"],
