@@ -17,8 +17,8 @@ import {
 	queries,
 	query,
 	str,
-} from "@earendil-works/p3/v1";
-import { ServerRuntime } from "@earendil-works/p3/v1/server";
+} from "@dc99-tech/p3/v1";
+import { ServerRuntime } from "@dc99-tech/p3/v1/server";
 import { folderPath, skillsRoot } from "./folder.ts";
 import { InstructionsSettings, InstructionsText, Language } from "./instructions-kind.ts";
 

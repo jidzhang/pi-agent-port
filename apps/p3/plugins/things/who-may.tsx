@@ -5,14 +5,14 @@
 // one row (`Workspace.setTick`). Below the link nothing is given: empty boxes are disabled. A table on wide screens,
 // one card per party on a phone: one of the two is rendered, never both.
 
-import { Button, Checkbox, Menu, Popover, SelectionControlAndLabel, Table } from "@earendil-works/elanor-react";
+import { Button, Checkbox, Menu, Popover, SelectionControlAndLabel, Table } from "@dc99-tech/elanor-react";
 import {
 	BACKGROUND_CONTEXT,
 	type MessageData,
 	type MessagesOf,
 	type Translator,
 	withGranted,
-} from "@earendil-works/p3/v1";
+} from "@dc99-tech/p3/v1";
 import {
 	CancelIcon,
 	CheckIcon,
@@ -22,7 +22,7 @@ import {
 	useMessages,
 	useRefState,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { useState } from "react";
 import { kindOfMakeTick, MAKE_ANY, makeTick, OPEN, type Party, partyKey } from "./contract.ts";
 import { useErrorText, useMessageText, useNames } from "./contract.web.tsx";

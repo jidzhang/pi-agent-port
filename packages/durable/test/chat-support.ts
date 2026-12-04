@@ -1,4 +1,4 @@
-import type { Context } from "@earendil-works/chord/context";
+import type { Context } from "@dc99-tech/chord/context";
 import {
 	createModels,
 	type FauxProviderHandle,
@@ -7,7 +7,7 @@ import {
 	type Message,
 	type Models,
 	type RegisterFauxProviderOptions,
-} from "@earendil-works/pi-ai";
+} from "@dc99-tech/pi-ai";
 import {
 	type Conversation,
 	createRegistry,
@@ -19,7 +19,7 @@ import {
 	type ReportInfo,
 	type Storage,
 	type ToolRegistration,
-} from "@earendil-works/pi-durable";
+} from "@dc99-tech/pi-durable";
 import type { ExecutionEnv } from "../src/env/index.ts";
 import { context } from "./session-support.ts";
 

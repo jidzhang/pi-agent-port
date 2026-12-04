@@ -1,8 +1,8 @@
-import type { Context } from "@earendil-works/chord/context";
-import type { Draft } from "@earendil-works/chord/delta";
-import type { AssistantMessage, Message, ModelThinkingLevel, SimpleStreamOptions } from "@earendil-works/pi-ai";
-import { calculateContextTokens, estimateMessageTokens } from "@earendil-works/pi-ai/utils/estimate";
-import { isRetryableAssistantError, retryDelayMs } from "@earendil-works/pi-ai/utils/retry";
+import type { Context } from "@dc99-tech/chord/context";
+import type { Draft } from "@dc99-tech/chord/delta";
+import type { AssistantMessage, Message, ModelThinkingLevel, SimpleStreamOptions } from "@dc99-tech/pi-ai";
+import { calculateContextTokens, estimateMessageTokens } from "@dc99-tech/pi-ai/utils/estimate";
+import { isRetryableAssistantError, retryDelayMs } from "@dc99-tech/pi-ai/utils/retry";
 import { CompactionEntry } from "../entries.ts";
 import { defineTask } from "../tasks.ts";
 import type {

@@ -2,9 +2,9 @@
 // send button, and with Stop a stop button while the agent works. The draft lives in page state under its key: a
 // reload of a plugin keeps it, and only a successful send clears it; a failed send keeps the text.
 
-import { Button, TextArea } from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, type Context } from "@earendil-works/p3/v1";
-import { SendIcon, StopIcon, useMessages, usePageState } from "@earendil-works/p3/v1/web";
+import { Button, TextArea } from "@dc99-tech/elanor-react";
+import { BACKGROUND_CONTEXT, type Context } from "@dc99-tech/p3/v1";
+import { SendIcon, StopIcon, useMessages, usePageState } from "@dc99-tech/p3/v1/web";
 import { useState } from "react";
 import styles from "./composer.module.css";
 import { messages } from "./messages.ts";

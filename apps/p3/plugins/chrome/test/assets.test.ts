@@ -4,8 +4,8 @@
 
 import assert from "node:assert/strict";
 import { after, before, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p3/v1";
-import { type TestServer, testServer } from "@earendil-works/p3/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p3/v1";
+import { type TestServer, testServer } from "@dc99-tech/p3/v1/testing";
 
 describe("Elanor's files", () => {
 	let t: TestServer;

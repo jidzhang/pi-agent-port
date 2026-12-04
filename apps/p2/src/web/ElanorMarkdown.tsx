@@ -16,7 +16,7 @@ import {
 	Strong,
 	Table,
 	Text,
-} from "@earendil-works/elanor-react";
+} from "@dc99-tech/elanor-react";
 import { type ComponentProps, type ReactNode, useMemo } from "react";
 import { highlightCode } from "./Code.tsx";
 import type { MarkdownComponents } from "./Markdown.tsx";

@@ -1,7 +1,7 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Op } from "@earendil-works/chord/delta";
+import type { Op } from "@dc99-tech/chord/delta";
 import {
 	type AssistantMessage,
 	type FauxResponseStep,
@@ -10,7 +10,7 @@ import {
 	fauxToolCall,
 	type ToolResultMessage,
 	type Usage,
-} from "@earendil-works/pi-ai";
+} from "@dc99-tech/pi-ai";
 import {
 	type Conversation,
 	defineTool,
@@ -27,8 +27,8 @@ import {
 	type ToolExecutionResult,
 	ToolTask,
 	UsageDoc,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dc99-tech/pi-durable";
+import { obj } from "@dc99-tech/pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { recordUsage } from "../src/harness/usage.ts";
 import { openNodeSqliteStorage } from "../src/storage/sqlite/node.ts";

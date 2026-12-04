@@ -1,5 +1,5 @@
-import { type Api, type Context, contentText, type Model, type ModelsSimpleStreamOptions } from "@earendil-works/pi-ai";
-import { ModelRuntime } from "@earendil-works/pi-coding-agent";
+import { type Api, type Context, contentText, type Model, type ModelsSimpleStreamOptions } from "@dc99-tech/pi-ai";
+import { ModelRuntime } from "@dc99-tech/pi-agent-port";
 
 type ModelFields = {
 	id: string;

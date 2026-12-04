@@ -1,10 +1,10 @@
 // Compaction: a long trip-planning chat whose older messages are summarized so the model context stays small.
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/24-compaction.ts
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { AssistantMessage, Message, TranscriptContext } from "@earendil-works/pi-ai";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider } from "@earendil-works/pi-ai/providers/faux";
+import { BACKGROUND_CONTEXT } from "@dc99-tech/chord/context";
+import type { AssistantMessage, Message, TranscriptContext } from "@dc99-tech/pi-ai";
+import { createModels } from "@dc99-tech/pi-ai/models";
+import { fauxAssistantMessage, fauxProvider } from "@dc99-tech/pi-ai/providers/faux";
 import {
 	CompactionEntry,
 	type Conversation,

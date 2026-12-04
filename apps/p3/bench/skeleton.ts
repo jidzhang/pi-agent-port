@@ -18,8 +18,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { parseArgs } from "node:util";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
-import { ownerClient } from "@earendil-works/p3/v1/testing";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/chord/context";
+import { ownerClient } from "@dc99-tech/p3/v1/testing";
 import { SessionWorker } from "../plugins/sessions/contract.ts";
 import { COMMAND } from "../src/install.ts";
 import { askServer, type Reply, type ServerAnswer } from "../src/local-socket.ts";
@@ -31,7 +31,7 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 const P3 =
 	release === undefined
 		? COMMAND
-		: [join(release, "install", "node_modules", "@earendil-works", "p3", "dist", "p3.js")];
+		: [join(release, "install", "node_modules", "@dc99-tech", "p3", "dist", "p3.js")];
 console.log(`p3 from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`);
 
 /** How many warm launches and worker starts are measured (the cold first comes on top). */

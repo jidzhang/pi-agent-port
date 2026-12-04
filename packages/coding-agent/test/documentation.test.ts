@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
-import { globSync } from "glob";
 import { dirname, isAbsolute, posix, relative, resolve, sep } from "node:path";
+import { globSync } from "glob";
 import { lexer, type Token, type Tokens, walkTokens } from "marked";
 import { describe, expect, it } from "vitest";
 

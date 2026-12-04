@@ -1,14 +1,16 @@
 import { compare, valid } from "semver";
+import { PACKAGE_NAME } from "../config.ts";
 import { fetchWithRetry } from "./management-http.ts";
 import { getPiUserAgent } from "./pi-user-agent.ts";
 
-const LATEST_VERSION_URL = "https://pi.dev/api/latest-version";
 const DEFAULT_VERSION_CHECK_TIMEOUT_MS = 10000;
 
 export interface LatestPiRelease {
 	version: string;
-	packageName?: string;
-	note?: string;
+}
+
+export function getLatestPiReleaseUrl(packageName: string = PACKAGE_NAME): string {
+	return `https://registry.npmjs.org/${packageName.replace("/", "%2F")}/latest`;
 }
 
 /** Include useful errno details hidden behind Node's generic "fetch failed" error. */
@@ -55,7 +57,7 @@ export async function getLatestPiRelease(
 	if (process.env.PI_OFFLINE) return undefined;
 
 	const response = await fetchWithRetry(
-		LATEST_VERSION_URL,
+		getLatestPiReleaseUrl(),
 		{
 			headers: {
 				"User-Agent": getPiUserAgent(currentVersion),
@@ -70,21 +72,12 @@ export async function getLatestPiRelease(
 	if (!response.ok) return undefined;
 
 	const data = (await response.json()) as {
-		packageName?: unknown;
 		version?: unknown;
-		note?: unknown;
 	};
 	if (typeof data.version !== "string" || !data.version.trim()) {
 		return undefined;
 	}
-	const packageName =
-		typeof data.packageName === "string" && data.packageName.trim() ? data.packageName.trim() : undefined;
-	const note = typeof data.note === "string" && data.note.trim() ? data.note.trim() : undefined;
-	return {
-		version: data.version.trim(),
-		packageName,
-		...(note ? { note } : {}),
-	};
+	return { version: data.version.trim() };
 }
 
 export async function getLatestPiVersion(

@@ -4,9 +4,9 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { SqliteDatabase, SqliteExecutor, SqliteValue } from "@earendil-works/chord/sqlite";
+import { BACKGROUND_CONTEXT } from "@dc99-tech/chord/context";
+import type { JsonValue } from "@dc99-tech/chord/json";
+import type { SqliteDatabase, SqliteExecutor, SqliteValue } from "@dc99-tech/chord/sqlite";
 import { afterEach, describe, expect, it } from "vitest";
 import { idFromNumber } from "../src/ids.ts";
 import { MemoryStorage } from "../src/storage/memory.ts";

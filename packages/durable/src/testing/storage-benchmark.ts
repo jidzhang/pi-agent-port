@@ -1,5 +1,5 @@
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { JsonValue } from "@earendil-works/chord/json";
+import { BACKGROUND_CONTEXT } from "@dc99-tech/chord/context";
+import type { JsonValue } from "@dc99-tech/chord/json";
 import type {
 	ConversationId,
 	DocumentCreate,

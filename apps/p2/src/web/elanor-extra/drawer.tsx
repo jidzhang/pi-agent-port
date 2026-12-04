@@ -2,7 +2,7 @@
 // with a rubber band (sheet-drag.ts) and its grip, and a stack of pages (Drawer.Stack, Drawer.Page) with swipe back
 // (swipe-back.ts). Ported from Elanor's source as vendored on the p2-elanor branch, on top of the npm release's
 // Drawer; styles in elanor-extra.css. Replace with Elanor's Drawer once it ships these; the props are the same.
-import { ChevronLeftIcon, CloseIcon } from "@earendil-works/elanor-icons-react";
+import { ChevronLeftIcon, CloseIcon } from "@dc99-tech/elanor-icons-react";
 import {
 	type DrawerBackdropProps,
 	type DrawerContentProps,
@@ -10,7 +10,7 @@ import {
 	type DrawerRootProps,
 	Drawer as ElanorDrawer,
 	IconButton,
-} from "@earendil-works/elanor-react";
+} from "@dc99-tech/elanor-react";
 import {
 	Children,
 	type ComponentPropsWithRef,

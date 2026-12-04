@@ -34,9 +34,9 @@ import {
 	type StateDefinition,
 	str,
 	type Watchable,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { NativeWatchable } from "@earendil-works/chord/watch";
+} from "@dc99-tech/chord";
+import type { Context } from "@dc99-tech/chord/context";
+import type { NativeWatchable } from "@dc99-tech/chord/watch";
 import { type P2Principal, principalKey, type Revocation, revokedBy } from "./principals.ts";
 
 export type Ctx = ChordCtx<P2Principal>;
@@ -76,7 +76,7 @@ export const param = { str, int, bool, oneOf };
 
 // Chord's decided errors for plugins: `invalid(reason, message)` for refused arguments or params, `forbidden(message)`
 // for a refused principal.
-export { forbidden, invalid } from "@earendil-works/chord";
+export { forbidden, invalid } from "@dc99-tech/chord";
 
 /**
  * `admit` for a contract whose audiences its principal alone decides (p2's owner, guests, workers): grants what

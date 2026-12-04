@@ -8,7 +8,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context } from "@earendil-works/p3/v1";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p3/v1";
 import { SUBAGENT_TASKS } from "../reporter.ts";
 import { Subagents } from "../roster.ts";
 

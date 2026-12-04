@@ -1,4 +1,4 @@
-import { arr, bool, num, obj, opt, type Static, str } from "@earendil-works/pi-schema";
+import { arr, bool, num, obj, opt, type Static, str } from "@dc99-tech/pi-schema";
 import {
 	grantable,
 	type Location,

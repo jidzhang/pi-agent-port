@@ -40,10 +40,10 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Api, Model } from "@earendil-works/pi-ai";
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { CONFIG_DIR_NAME, DynamicBorder, getAgentDir } from "@earendil-works/pi-coding-agent";
-import { Container, Key, type SelectItem, SelectList, Text } from "@earendil-works/pi-tui";
+import type { ExtensionAPI, ExtensionContext } from "@dc99-tech/pi-agent-port";
+import { CONFIG_DIR_NAME, DynamicBorder, getAgentDir } from "@dc99-tech/pi-agent-port";
+import type { Api, Model } from "@dc99-tech/pi-ai";
+import { Container, Key, type SelectItem, SelectList, Text } from "@dc99-tech/pi-tui";
 
 // Preset configuration
 interface Preset {

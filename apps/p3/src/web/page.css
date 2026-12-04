@@ -7,4 +7,4 @@
 @layer reset, elanor;
 
 @import "./reset.css" layer(reset);
-@import "@earendil-works/elanor-react/elanor.min.css";
+@import "@dc99-tech/elanor-react/elanor.min.css";

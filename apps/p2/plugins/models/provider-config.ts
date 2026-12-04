@@ -11,12 +11,12 @@ import {
 	type Provider,
 	type ProviderHeaders,
 	type ProviderStreams,
-} from "@earendil-works/pi-ai";
-import { anthropicMessagesApi } from "@earendil-works/pi-ai/api/anthropic-messages.lazy";
-import { googleGenerativeAIApi } from "@earendil-works/pi-ai/api/google-generative-ai.lazy";
-import { openAICompletionsApi } from "@earendil-works/pi-ai/api/openai-completions.lazy";
-import { openAIResponsesApi } from "@earendil-works/pi-ai/api/openai-responses.lazy";
-import type { MutableModels } from "@earendil-works/pi-ai/models";
+} from "@dc99-tech/pi-ai";
+import { anthropicMessagesApi } from "@dc99-tech/pi-ai/api/anthropic-messages.lazy";
+import { googleGenerativeAIApi } from "@dc99-tech/pi-ai/api/google-generative-ai.lazy";
+import { openAICompletionsApi } from "@dc99-tech/pi-ai/api/openai-completions.lazy";
+import { openAIResponsesApi } from "@dc99-tech/pi-ai/api/openai-responses.lazy";
+import type { MutableModels } from "@dc99-tech/pi-ai/models";
 import {
 	getConfigValueEnvVarNames,
 	isCommandConfigValue,

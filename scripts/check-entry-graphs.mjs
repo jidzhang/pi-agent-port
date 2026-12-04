@@ -19,15 +19,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Workspace package name -> its source root, so cross-package imports are followed. */
 const WORKSPACE = {
-	"@earendil-works/chord": "packages/chord/src",
-	"@earendil-works/pi-ai": "packages/ai/src",
-	"@earendil-works/pi-durable": "packages/durable/src",
-	"@earendil-works/pi-agent-core": "packages/agent/src",
-	"@earendil-works/pi-codemode": "packages/codemode/src",
-	"@earendil-works/pi-telemetry": "packages/telemetry/src",
-	"@earendil-works/pi-mcp": "packages/mcp/src",
-	"@earendil-works/pi-schema": "packages/schema/src",
-	"@earendil-works/pi-tui": "packages/tui/src",
+	"@dc99-tech/chord": "packages/chord/src",
+	"@dc99-tech/pi-ai": "packages/ai/src",
+	"@dc99-tech/pi-durable": "packages/durable/src",
+	"@dc99-tech/pi-agent-core": "packages/agent/src",
+	"@dc99-tech/pi-codemode": "packages/codemode/src",
+	"@dc99-tech/pi-mcp": "packages/mcp/src",
+	"@dc99-tech/pi-schema": "packages/schema/src",
+	"@dc99-tech/pi-tui": "packages/tui/src",
 };
 
 /**
@@ -41,11 +40,10 @@ const BUDGETS = {
 	},
 	"packages/ai": {
 		"./models": {
-			// Request telemetry reaches pi-ai's telemetry.ts and pi-telemetry's root (index, noop, metrics, memory).
+			// Request telemetry reaches pi-ai's telemetry.ts.
 			// Request identity reaches utils/identity.ts and its version constant.
 			maxFiles: 20,
 			forbid: ["providers/", "models.generated.ts", "index.ts", "utils/validation.ts", "utils/string-enum.ts"],
-			allow: ["packages/telemetry/src/index.ts"],
 		},
 		"./utils/*": {
 			maxFiles: 3,

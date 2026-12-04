@@ -24,12 +24,12 @@ import {
 	SessionFacts,
 	until,
 	withGranted,
-} from "@earendil-works/p3/v1";
+} from "@dc99-tech/p3/v1";
 import {
 	type ServerRuntime,
 	ServerRuntime as ServerRuntimeRegistry,
 	WorkerRunners,
-} from "@earendil-works/p3/v1/server";
+} from "@dc99-tech/p3/v1/server";
 import { eventually, within } from "../../../test/until.ts";
 import { MACHINE_KIND } from "../../environments/contract.ts";
 import environmentsServer from "../../environments/server.ts";
@@ -74,8 +74,8 @@ beforeEach(async () => {
 				host.serve(WorkerRunners, { compose: () => undefined });
 			}),
 		},
-		{ name: "@earendil-works/p3-environments", facet: environmentsServer },
-		{ name: "@earendil-works/p3-sessions", facet: sessionsServer },
+		{ name: "@dc99-tech/p3-environments", facet: environmentsServer },
+		{ name: "@dc99-tech/p3-sessions", facet: sessionsServer },
 	]);
 	store = await w.host.get(ThingsStore, {}, context);
 	pi = (await store.workspaces.children.page({ parent: "" }, 10, context)).items[0]!.workspace;

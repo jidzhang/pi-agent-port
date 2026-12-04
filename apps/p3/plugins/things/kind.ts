@@ -30,7 +30,7 @@ import {
 	str,
 	type TableItem,
 	union,
-} from "@earendil-works/p3/v1";
+} from "@dc99-tech/p3/v1";
 import { kindOfMakeTick, RESERVED, THING_PARAMS, ThingAdmission } from "./contract.ts";
 import { messages } from "./messages.ts";
 

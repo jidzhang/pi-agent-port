@@ -3,9 +3,9 @@
 // Close. The screen reaches the shown terminal through its link (terminal-link.ts: the attach socket at the address
 // `attach` answers); Watch and Use withheld take the list away at once and end the socket.
 
-import { Button, IconButton } from "@earendil-works/elanor-react";
-import type { Reference } from "@earendil-works/p3/v1";
-import { CloseIcon, useHold, useLive, useMessages, useRefState, useWatch } from "@earendil-works/p3/v1/web";
+import { Button, IconButton } from "@dc99-tech/elanor-react";
+import type { Reference } from "@dc99-tech/p3/v1";
+import { CloseIcon, useHold, useLive, useMessages, useRefState, useWatch } from "@dc99-tech/p3/v1/web";
 import { useMemo, useState } from "react";
 import { useWorkLocation } from "../environments/contract.web.tsx";
 import { type ThingViewProps, useAction } from "../things/contract.web.tsx";

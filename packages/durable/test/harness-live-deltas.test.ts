@@ -1,5 +1,5 @@
-import type { Op } from "@earendil-works/chord/delta";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import type { Op } from "@dc99-tech/chord/delta";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dc99-tech/pi-ai";
 import {
 	type CommitPublication,
 	defineTool,
@@ -9,8 +9,8 @@ import {
 	MemoryStorage,
 	type ToolExecutionApi,
 	type ToolRegistration,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dc99-tech/pi-durable";
+import { obj } from "@dc99-tech/pi-schema";
 import { describe, expect, it } from "vitest";
 import { chatSetup, openChat, waitFor } from "./chat-support.ts";
 import { addTool } from "./harness-support.ts";

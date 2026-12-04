@@ -1,4 +1,4 @@
-// p3's API v1 for web facets (`@earendil-works/p3/v1/web`): Chord's React bindings, the page's one slot (`PageRoot`,
+// p3's API v1 for web facets (`@dc99-tech/p3/v1/web`): Chord's React bindings, the page's one slot (`PageRoot`,
 // the chrome plugin's), the connection state, the components plugins offer each other as typed tokens
 // (`defineComponent`, `Components`, `useComponent`), the page's route (`Target`, `Route`, `useRoute`, `targetPath`,
 // `navigate`, `redirect`), and the icons p3 offers. The built-in plugins' web contracts p3 promises are re-exported
@@ -6,12 +6,12 @@
 
 /// <reference path="./css.d.ts" />
 
-import { type ConnectionState, defineRegistry, type TableItem } from "@earendil-works/chord";
-import { useRegistry } from "@earendil-works/chord/react";
+import { type ConnectionState, defineRegistry, type TableItem } from "@dc99-tech/chord";
+import { useRegistry } from "@dc99-tech/chord/react";
 import { type ComponentType, useEffect, useMemo, useSyncExternalStore } from "react";
 import { BACKGROUND_CONTEXT, reportError } from "./index.ts";
 
-export * from "@earendil-works/chord/react";
+export * from "@dc99-tech/chord/react";
 // The icons p3 offers web facets, by name: Elanor's whole set would weigh 695 KB gzipped in every page, so a plugin
 // imports icons from here (one outside the set fails its type check) and a new one is an API addition.
 export {
@@ -58,10 +58,10 @@ export {
 	TerminalIcon,
 	UnarchiveIcon,
 	WarningIcon,
-} from "@earendil-works/elanor-icons-react";
+} from "@dc99-tech/elanor-icons-react";
 // The shapes of a conversation as Durable and pi-ai give them, for views of a transcript (types only: nothing loads).
-export type { AssistantMessage, ToolCall, ToolResultMessage, UserMessage } from "@earendil-works/pi-ai";
-export type { ConversationView, EntryRecord, LiveState } from "@earendil-works/pi-durable";
+export type { AssistantMessage, ToolCall, ToolResultMessage, UserMessage } from "@dc99-tech/pi-ai";
+export type { ConversationView, EntryRecord, LiveState } from "@dc99-tech/pi-durable";
 export * from "../../../plugins/layout/contract.web.tsx";
 export * from "../../../plugins/things/contract.web.tsx";
 

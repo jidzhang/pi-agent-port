@@ -27,8 +27,8 @@
  */
 
 import { join, resolve } from "node:path";
-import { createMcpToolName, mcpNamespace, mcpServerSummary } from "@earendil-works/pi-mcp";
-import type { SelectItem } from "@earendil-works/pi-tui";
+import { createMcpToolName, mcpNamespace, mcpServerSummary } from "@dc99-tech/pi-mcp";
+import type { SelectItem } from "@dc99-tech/pi-tui";
 import type { TSchema } from "typebox";
 import { getAgentDir } from "../../config.ts";
 import type {

@@ -6,9 +6,9 @@
 // following the defaults, the own folder, or a machine and folder). With no folder, it says when this device is not
 // available to the person where the session is made: the session then starts on no machine (R41).
 
-import { Dropdown, Field, Input } from "@earendil-works/elanor-react";
-import { Environments, type JsonValue, Me, MyAnswer, SessionDefaultsHere, ThisDevice } from "@earendil-works/p3/v1";
-import { CodeIcon, useHold, useLive, useMessages, useWatch } from "@earendil-works/p3/v1/web";
+import { Dropdown, Field, Input } from "@dc99-tech/elanor-react";
+import { Environments, type JsonValue, Me, MyAnswer, SessionDefaultsHere, ThisDevice } from "@dc99-tech/p3/v1";
+import { CodeIcon, useHold, useLive, useMessages, useWatch } from "@dc99-tech/p3/v1/web";
 import { useEffect, useState } from "react";
 // Other plugins' web contracts by path, never through `/v1/web` (see `web.tsx`).
 import type { ThingCreateProps } from "../things/contract.web.tsx";

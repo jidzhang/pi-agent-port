@@ -2,8 +2,8 @@
 // (shown or hidden here, with Hide), and the default for those without one (decision 80); each opens its own Settings
 // view, and "Add a thing" opens the picker. The default's switch (`FromAboveSwitch`) serves who is here too.
 
-import { Button, SelectionControlAndLabel, Switch } from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, withGranted } from "@earendil-works/p3/v1";
+import { Button, SelectionControlAndLabel, Switch } from "@dc99-tech/elanor-react";
+import { BACKGROUND_CONTEXT, withGranted } from "@dc99-tech/p3/v1";
 import {
 	AddIcon,
 	ChevronRightIcon,
@@ -17,7 +17,7 @@ import {
 	usePageState,
 	useRegistry,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { useState } from "react";
 import { AddThing, ThingParts, useErrorText, useNames, useScreenId } from "./contract.web.tsx";
 import { page } from "./page-messages.ts";

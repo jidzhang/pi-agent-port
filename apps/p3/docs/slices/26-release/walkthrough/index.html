@@ -143,7 +143,7 @@ out where they say nothing.</p>
 
 <section class="preface" id="every-file">
 <h2>Every File</h2>
-<p>Slice 26 packages p3 as it would ship to npm: one package, <code>@earendil-works/p3</code>, with a command <code>p3</code>, the server&#39;s
+<p>Slice 26 packages p3 as it would ship to npm: one package, <code>@dc99-tech/p3</code>, with a command <code>p3</code>, the server&#39;s
 base code bundled (no TypeScript at run time), the built-in plugins as source, and the API with its types for
 third-party plugins. The command runs a Pi in the background under a supervisor, says whether it runs, stops it, and
 keeps several Pis apart. A local command builds the package, packs it, installs it outside the repository and runs the
@@ -283,7 +283,7 @@ starting one foreground server is this slice&#39;s.</p>
 <tr>
 <td><code>package.json</code></td>
 <td>59</td>
-<td>changed: renamed <code>@earendil-works/p3</code>; <code>bin</code>, <code>exports</code>, <code>files</code>, the five dependencies, two dev ones, the scripts</td>
+<td>changed: renamed <code>@dc99-tech/p3</code>; <code>bin</code>, <code>exports</code>, <code>files</code>, the five dependencies, two dev ones, the scripts</td>
 </tr>
 <tr>
 <td><code>tsconfig.json</code></td>
@@ -303,12 +303,12 @@ starting one foreground server is this slice&#39;s.</p>
 <tr>
 <td><code>src/app.ts</code></td>
 <td>36</td>
-<td>changed: the API&#39;s name and module map, <code>@earendil-works/p3/v1</code></td>
+<td>changed: the API&#39;s name and module map, <code>@dc99-tech/p3/v1</code></td>
 </tr>
 <tr>
 <td><code>plugins/sessions/package.json</code></td>
 <td>5</td>
-<td>changed: the plugin is <code>@earendil-works/p3-sessions</code></td>
+<td>changed: the plugin is <code>@dc99-tech/p3-sessions</code></td>
 </tr>
 <tr>
 <td><code>server.ts</code>, <code>worker.ts</code></td>
@@ -326,7 +326,7 @@ starting one foreground server is this slice&#39;s.</p>
 <td>the workspace&#39;s entry renamed, with esbuild, <code>ws</code>, its <code>bin</code>, pi-ai and Durable as dev dependencies</td>
 </tr>
 </tbody></table>
-<p>Every import of <code>@p3/app</code> (base code, the plugin, tests, bench) became <code>@earendil-works/p3</code>. Those changes are one line
+<p>Every import of <code>@p3/app</code> (base code, the plugin, tests, bench) became <code>@dc99-tech/p3</code>. Those changes are one line
 each and are not listed.</p>
 <h3 id="tests-and-the-bench">Tests and the bench</h3>
 <table>
@@ -431,7 +431,7 @@ each and are not listed.</p>
 <p>The other Chord changes in the tree (<code>memberNames</code>, <code>links.opened(…, close)</code>) are slice 1&#39;s.</p>
 <h3 id="ten-things-to-know">Ten things to know</h3>
 <ol class="findings">
-<li><strong>One package, <code>@earendil-works/p3</code>.</strong> Its <code>package.json</code> in the workspace is the one that ships: <code>bin</code>, <code>exports</code>
+<li><strong>One package, <code>@dc99-tech/p3</code>.</strong> Its <code>package.json</code> in the workspace is the one that ships: <code>bin</code>, <code>exports</code>
 with <code>source</code>, <code>types</code> and <code>import</code>, <code>files</code>, exact dependencies.</li>
 <li><strong>Three bundles, one per process.</strong> <code>main.js</code> (the command and the server), <code>worker.js</code>, <code>supervisor.js</code>; Chord,
 the kit and <code>ws</code> inlined; only esbuild left to <code>node_modules</code>. A worker holds none of the server&#39;s code.</li>
@@ -467,7 +467,7 @@ link</strong> is the one-time link that signs a browser in. The <strong>release<
 <p><code>apps/p3/package.json</code> is the shipped manifest (the second part&#39;s decision: before it, the build generated one). A
 checkout resolves <code>source</code>; an install resolves <code>types</code> and <code>import</code>.</p>
 <pre><code>{
-	<span class="tk-s">"name"</span>: <span class="tk-s">"@earendil-works/p3"</span>,
+	<span class="tk-s">"name"</span>: <span class="tk-s">"@dc99-tech/p3"</span>,
 	<span class="tk-s">"version"</span>: <span class="tk-s">"0.0.1"</span>,
 	<span class="tk-s">"private"</span>: <span class="tk-k">true</span>,
 	<span class="tk-s">"type"</span>: <span class="tk-s">"module"</span>,
@@ -486,10 +486,10 @@ checkout resolves <code>source</code>; an install resolves <code>types</code> an
 	},
 	<span class="tk-s">"engines"</span>: { <span class="tk-s">"node"</span>: <span class="tk-s">"&gt;=24.4.0"</span> },
 	<span class="tk-s">"dependencies"</span>: {
-		<span class="tk-s">"@earendil-works/chord"</span>: <span class="tk-s">"1.5.2"</span>, <span class="tk-s">"@earendil-works/pi-schema"</span>: <span class="tk-s">"1.5.2"</span>, <span class="tk-s">"@earendil-works/pi-telemetry"</span>: <span class="tk-s">"1.5.2"</span>,
+		<span class="tk-s">"@dc99-tech/chord"</span>: <span class="tk-s">"1.5.2"</span>, <span class="tk-s">"@dc99-tech/pi-schema"</span>: <span class="tk-s">"1.5.2"</span>, <span class="tk-s">"@dc99-tech/pi-telemetry"</span>: <span class="tk-s">"1.5.2"</span>,
 		<span class="tk-s">"esbuild"</span>: <span class="tk-s">"0.28.2"</span>, <span class="tk-s">"ws"</span>: <span class="tk-s">"8.21.0"</span>
 	},
-	<span class="tk-s">"devDependencies"</span>: { <span class="tk-s">"@earendil-works/pi-ai"</span>: <span class="tk-s">"1.5.2"</span>, <span class="tk-s">"@earendil-works/pi-durable"</span>: <span class="tk-s">"1.5.2"</span> }
+	<span class="tk-s">"devDependencies"</span>: { <span class="tk-s">"@dc99-tech/pi-ai"</span>: <span class="tk-s">"1.5.2"</span>, <span class="tk-s">"@dc99-tech/pi-durable"</span>: <span class="tk-s">"1.5.2"</span> }
 }</code></pre>
 <p>Why each dependency is there, although the server&#39;s bundle inlines most of it:</p>
 <table>
@@ -513,7 +513,7 @@ checkout resolves <code>source</code>; an install resolves <code>types</code> an
 <tr>
 <td><code>ws</code></td>
 <td>no (inlined)</td>
-<td>the compiled <code>@earendil-works/p3/v1/server</code> re-exports Chord&#39;s <code>Http</code>, whose module loads <code>ws</code> (review round 2, owner: pinned to Chord&#39;s 8.21.0)</td>
+<td>the compiled <code>@dc99-tech/p3/v1/server</code> re-exports Chord&#39;s <code>Http</code>, whose module loads <code>ws</code> (review round 2, owner: pinned to Chord&#39;s 8.21.0)</td>
 </tr>
 <tr>
 <td>pi-ai, Durable (dev)</td>
@@ -522,7 +522,7 @@ checkout resolves <code>source</code>; an install resolves <code>types</code> an
 </tr>
 </tbody></table>
 <h3 id="the-install">The install</h3>
-<p>What <code>npm run release:p3:local -- --out /tmp/p3-release</code> leaves in <code>install/node_modules/@earendil-works/p3/</code>, this
+<p>What <code>npm run release:p3:local -- --out /tmp/p3-release</code> leaves in <code>install/node_modules/@dc99-tech/p3/</code>, this
 tree&#39;s build:</p>
 <pre class="plain"><code>dist/p3.js                      472 B    the launcher (#!/usr/bin/env node)
 dist/minimum-node.js            442 B    the oldest-Node check, no imports
@@ -728,8 +728,8 @@ exit 1</code></pre>
 (<code>src/kit/{forward,contribute,info}.ts</code>, <code>src/principals.ts</code>) and writes JavaScript, <code>.d.ts</code> and <code>.d.ts.map</code> for each.
 It compiles against the workspace&#39;s sources, yet the declarations name Chord through the package, as an install
 resolves it. Part of <code>dist/api/v1/index.d.ts</code>:</p>
-<pre><code><span class="tk-k">export</span> * <span class="tk-k">from</span> <span class="tk-s">"@earendil-works/chord"</span>;
-<span class="tk-k">export</span> { BACKGROUND_CONTEXT, <span class="tk-k">type</span> <span class="tk-t">Context</span> } <span class="tk-k">from</span> <span class="tk-s">"@earendil-works/chord/context"</span>;
+<pre><code><span class="tk-k">export</span> * <span class="tk-k">from</span> <span class="tk-s">"@dc99-tech/chord"</span>;
+<span class="tk-k">export</span> { BACKGROUND_CONTEXT, <span class="tk-k">type</span> <span class="tk-t">Context</span> } <span class="tk-k">from</span> <span class="tk-s">"@dc99-tech/chord/context"</span>;
 <span class="tk-k">export</span> { contribute } <span class="tk-k">from</span> <span class="tk-s">"../../kit/contribute.ts"</span>;
 <span class="tk-k">export</span> { forward } <span class="tk-k">from</span> <span class="tk-s">"../../kit/forward.ts"</span>;</code></pre>
 <p>A build test checks that no emitted declaration names a path into <code>node_modules</code> or <code>packages/chord</code>. <strong>Two instances
@@ -875,7 +875,7 @@ worker&#39;s V8 flags and the version. In a checkout its file is <code>src/insta
 <tr>
 <td><code>ROOT</code></td>
 <td><code>apps/p3</code></td>
-<td><code>node_modules/@earendil-works/p3</code></td>
+<td><code>node_modules/@dc99-tech/p3</code></td>
 </tr>
 <tr>
 <td>the worker</td>
@@ -1972,7 +1972,7 @@ from source and from the release.</p>
 <h3 id="the-error-that-hid-behind-declaration-false">The error that hid behind <code>declaration: false</code></h3>
 <p>p3&#39;s <code>tsconfig.json</code> used to set <code>declaration: false</code>. With declarations on, six exported contracts failed:</p>
 <pre class="plain"><code>plugins/sessions/contract.ts(61,14): error TS2883: The inferred type of 'Sessions' cannot be named without a
-reference to 'Method' from '../../../../node_modules/@earendil-works/chord/src/contracts/schema.ts'.</code></pre>
+reference to 'Method' from '../../../../node_modules/@dc99-tech/chord/src/contracts/schema.ts'.</code></pre>
 <p>A contract&#39;s type is inferred and holds the types <code>method(...)</code> and <code>oneOf(...)</code> return. Chord declared them and did
 not export them from its entry point, so no import a consumer could write names them. A third-party plugin that emits
 declarations would hit the same error in an install. The fix is in Chord (decision F, owner: yes),
@@ -1998,7 +1998,7 @@ now fails for any exported contract whose type cannot be named.</p>
 <p><code>test/release/release.test.ts</code> writes a plugin into a directory under <code>/tmp</code>, whose <code>node_modules</code> is the install&#39;s,
 and type-checks it with <code>strict</code>, <code>NodeNext</code>, <code>declaration</code> on and <code>types: []</code>:</p>
 <pre><code><span class="tk-c">// contract.ts</span>
-<span class="tk-k">import</span> { method, obj, oneOf, remote, <span class="tk-t">Server</span>, str } <span class="tk-k">from</span> <span class="tk-s">"@earendil-works/p3/v1"</span>;
+<span class="tk-k">import</span> { method, obj, oneOf, remote, <span class="tk-t">Server</span>, str } <span class="tk-k">from</span> <span class="tk-s">"@dc99-tech/p3/v1"</span>;
 
 <span class="tk-c">/** A greeting the server has for its owner, plain or loud. */</span>
 <span class="tk-k">export</span> <span class="tk-k">const</span> <span class="tk-t">Hello</span> = <span class="tk-f">remote</span>(<span class="tk-s">"hello.greeting"</span>, {
@@ -2008,7 +2008,7 @@ and type-checks it with <code>strict</code>, <code>NodeNext</code>, <code>declar
 	variants: { owner: { state: { text: <span class="tk-f">str</span>() }, methods: { greet: <span class="tk-f">method</span>(<span class="tk-f">obj</span>({ name: <span class="tk-f">str</span>() }), <span class="tk-f">str</span>()) } } },
 });</code></pre>
 <pre><code><span class="tk-c">// server.ts</span>
-<span class="tk-k">import</span> { constant, defineFacet, forbidden } <span class="tk-k">from</span> <span class="tk-s">"@earendil-works/p3/v1"</span>;
+<span class="tk-k">import</span> { constant, defineFacet, forbidden } <span class="tk-k">from</span> <span class="tk-s">"@dc99-tech/p3/v1"</span>;
 <span class="tk-k">import</span> { <span class="tk-t">Hello</span> } <span class="tk-k">from</span> <span class="tk-s">"./contract.ts"</span>;
 
 <span class="tk-k">export</span> <span class="tk-k">default</span> <span class="tk-f">defineFacet</span>((host) =&gt; {
@@ -2719,7 +2719,7 @@ that runs <code>p3</code>. <code>commands.test.ts</code> gives it the source com
 
 <span class="tk-c">/** The command that starts the release installed in `install` (a directory with `node_modules/`). */</span>
 <span class="tk-k">export</span> <span class="tk-k">function</span> <span class="tk-f">releaseOf</span>(install: string): <span class="tk-k">readonly</span> string[] {
-	<span class="tk-k">return</span> [process.execPath, <span class="tk-f">join</span>(install, <span class="tk-s">"node_modules"</span>, <span class="tk-s">"@earendil-works"</span>, <span class="tk-s">"p3"</span>, <span class="tk-s">"dist"</span>, <span class="tk-s">"p3.js"</span>)];
+	<span class="tk-k">return</span> [process.execPath, <span class="tk-f">join</span>(install, <span class="tk-s">"node_modules"</span>, <span class="tk-s">"@dc99-tech"</span>, <span class="tk-s">"p3"</span>, <span class="tk-s">"dist"</span>, <span class="tk-s">"p3.js"</span>)];
 }</code></pre>
 <p>The races are made deterministic by holding a process still, never by sleeping. <code>test/gate.ts</code> is a preload
 (<code>node --import</code>) that patches <code>fs.promises</code> where the kit finds it:</p>
@@ -2881,7 +2881,7 @@ paths because Chord bundles the entry again even when it already is a bundle; a 
 <section class="chapter epilogue" id="open-points"><header class="opener"><div class="numeral">∴</div><h2>Open Points</h2><p class="lede">What the owner decided, what is carried, and what to look at in the review.</p></header>
 <h3 id="decided-by-the-owner-during-the-slice">Decided by the owner during the slice</h3>
 <ul>
-<li>The package name, <code>@earendil-works/p3</code>, private until publishing; the built-in plugin <code>@earendil-works/p3-sessions</code>.</li>
+<li>The package name, <code>@dc99-tech/p3</code>, private until publishing; the built-in plugin <code>@dc99-tech/p3-sessions</code>.</li>
 <li>The workspace&#39;s <code>package.json</code> is the shipped one; the lockfile change is allowed (shown before the commit).</li>
 <li>Chord exports the types a contract&#39;s declaration needs (decision F).</li>
 <li><code>ws</code> a dependency, pinned to Chord&#39;s 8.21.0.</li>

@@ -2,7 +2,7 @@
 // where the page is (the workspace, the thing, Settings), on the right the connection and the person menu (who is
 // signed in, their own page).
 
-import { Button, Layout, Menu, TopNavigation } from "@earendil-works/elanor-react";
+import { Button, Layout, Menu, TopNavigation } from "@dc99-tech/elanor-react";
 import {
 	ChevronRightIcon,
 	KeyboardArrowDownIcon,
@@ -14,7 +14,7 @@ import {
 	useLive,
 	useMessages,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 // Other plugins' web contracts by path, never through `/v1/web` (see `frame.tsx`).
 import { useNames } from "../things/contract.web.tsx";
 import { ThingInfo, Workspace } from "../things/workspace.ts";

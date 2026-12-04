@@ -2,7 +2,7 @@ import type { LazyStreamObserver } from "./api/lazy.ts";
 import type { Api, Model } from "./types.ts";
 import { ownedSlice } from "./utils/text.ts";
 
-// Minimal local telemetry surface (replaces @earendil-works/pi-telemetry).
+// Minimal local telemetry surface (replaces @dc99-tech/pi-telemetry).
 // Pi wires no telemetry adapter by default; every call lands in the noop
 // implementations below unless an embedding application passes its own span.
 export type AttributeValue = string | number | boolean;
@@ -28,7 +28,11 @@ export type SpanStatus = { status: "ok" } | { status: "error"; error?: { name: s
 
 export interface TelemetrySpan {
 	metrics: TelemetryMetrics;
-	startSpan(name: string, options: { attributes?: SpanAttributes }, callback: (span: TelemetrySpan) => unknown): unknown;
+	startSpan(
+		name: string,
+		options: { attributes?: SpanAttributes },
+		callback: (span: TelemetrySpan) => unknown,
+	): unknown;
 	addEvent(name: string, attributes?: SpanAttributes): void;
 	setAttributes(attributes: SpanAttributes): void;
 	setStatus(status: SpanStatus): void;

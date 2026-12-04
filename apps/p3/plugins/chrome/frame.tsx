@@ -6,8 +6,8 @@
 // everything else fills the screen with a back button. `/` goes to the person's first topmost workspace; `/me` is
 // the person's own page.
 
-import { IconButton } from "@earendil-works/elanor-react";
-import { type ConnectionState, Me } from "@earendil-works/p3/v1";
+import { IconButton } from "@dc99-tech/elanor-react";
+import { type ConnectionState, Me } from "@dc99-tech/p3/v1";
 import {
 	ArrowBackIcon,
 	Components,
@@ -26,7 +26,7 @@ import {
 	useRegistry,
 	useRoute,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { type ReactNode, useEffect, useState } from "react";
 // Other plugins' web contracts by path, never through `/v1/web`: a plugin applied to a running server meets the base
 // its page started with, whose `/v1/web` may not have a newer contract yet (a component token would be `undefined`).

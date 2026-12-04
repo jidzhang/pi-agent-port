@@ -20,13 +20,13 @@ import {
 	type Store,
 	sqliteBackend,
 	str,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { BACKGROUND_CONTEXT, withTelemetry } from "@earendil-works/chord/context";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { createModels } from "@earendil-works/pi-ai";
-import { registerStorageConformance } from "@earendil-works/pi-durable/testing";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dc99-tech/chord";
+import type { Context } from "@dc99-tech/chord/context";
+import { BACKGROUND_CONTEXT, withTelemetry } from "@dc99-tech/chord/context";
+import { openNodeSqliteDatabase } from "@dc99-tech/chord/sqlite/node";
+import { createModels } from "@dc99-tech/pi-ai";
+import { registerStorageConformance } from "@dc99-tech/pi-durable/testing";
+import { InMemoryTelemetryContext } from "@dc99-tech/pi-telemetry";
 import { describe, expect, it } from "vitest";
 import { StorageRequestError } from "../src/errors.ts";
 import { idFromNumber } from "../src/ids.ts";

@@ -1,4 +1,4 @@
-import { type ClientIdentity, PI_ATTRIBUTION } from "@earendil-works/pi-ai";
+import { type ClientIdentity, PI_ATTRIBUTION } from "@dc99-tech/pi-ai";
 import { VERSION } from "../config.ts";
 
 /**

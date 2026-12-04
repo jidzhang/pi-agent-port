@@ -1,6 +1,6 @@
 // Elanor's Ticker, built in p2 until Elanor's npm release has it (its 0.1.0 does not): ported from Elanor's source as
 // vendored on the p2-elanor branch, with its styles in elanor-extra.css. Replace with `Ticker` from
-// @earendil-works/elanor-react once it ships; the props are the same.
+// @dc99-tech/elanor-react once it ships; the props are the same.
 import {
 	Children,
 	createContext,

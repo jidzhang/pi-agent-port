@@ -1,8 +1,8 @@
 import { getEventListeners } from "node:events";
 import { mkdtempSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { zstdDecompressSync } from "node:zlib";
 import { Type } from "typebox";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
@@ -40,12 +40,23 @@ function mockToken(accountId = "acc_test"): string {
 	return `aaa.${payload}.bbb`;
 }
 
+// zlib gained zstd support in Node 22.15+/23.8; older runtimes send bodies uncompressed.
+type ZlibWithZstd = typeof import("node:zlib") & {
+	zstdDecompressSync?: (buffer: Uint8Array) => Buffer;
+};
+
+const nodeZlib = createRequire(import.meta.url)("node:zlib") as ZlibWithZstd;
+const itWithZstd = nodeZlib.zstdDecompressSync ? it : it.skip;
+
 function decodeCodexRequestBody(body: RequestInit["body"] | undefined): Record<string, unknown> | null {
 	if (typeof body === "string") {
 		return JSON.parse(body) as Record<string, unknown>;
 	}
 	if (body instanceof Uint8Array) {
-		return JSON.parse(Buffer.from(zstdDecompressSync(body)).toString("utf8")) as Record<string, unknown>;
+		if (!nodeZlib.zstdDecompressSync) {
+			throw new Error("request body was zstd-compressed on a runtime without zstd support (Node < 22.15)");
+		}
+		return JSON.parse(Buffer.from(nodeZlib.zstdDecompressSync(body)).toString("utf8")) as Record<string, unknown>;
 	}
 	return null;
 }
@@ -3059,7 +3070,7 @@ describe("openai-codex streaming", () => {
 		expect(fetchMock).toHaveBeenCalledTimes(1);
 	});
 
-	it("zstd-compresses SSE request bodies", async () => {
+	itWithZstd("zstd-compresses SSE request bodies", async () => {
 		const token = mockToken();
 		const encoder = new TextEncoder();
 		const sse = buildSSEPayload({ status: "completed" });
@@ -3112,7 +3123,10 @@ describe("openai-codex streaming", () => {
 
 		expect(capturedEncoding).toBe("zstd");
 		expect(capturedBody).toBeInstanceOf(Uint8Array);
-		const decoded = JSON.parse(Buffer.from(zstdDecompressSync(capturedBody as Uint8Array)).toString("utf8")) as {
+		if (!nodeZlib.zstdDecompressSync) throw new Error("unreachable: test is skipped without zstd support");
+		const decoded = JSON.parse(
+			Buffer.from(nodeZlib.zstdDecompressSync(capturedBody as Uint8Array)).toString("utf8"),
+		) as {
 			input: Array<{ content: Array<{ text: string }> }>;
 		};
 		expect(decoded.input[1].content[0].text).toBe(largeText);

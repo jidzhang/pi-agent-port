@@ -3,8 +3,8 @@
 // where the workspace works (`useWorkLocation`: a session's location, else this device's root). The view follows the
 // reference live: Browse or Edit withheld takes their controls away at once.
 
-import { Button, IconButton, Input } from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, type Context, type Reference, type With, withGranted } from "@earendil-works/p3/v1";
+import { Button, IconButton, Input } from "@dc99-tech/elanor-react";
+import { BACKGROUND_CONTEXT, type Context, type Reference, type With, withGranted } from "@dc99-tech/p3/v1";
 import {
 	DeleteIcon,
 	DescriptionIcon,
@@ -15,7 +15,7 @@ import {
 	useLive,
 	useMessages,
 	useRefState,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { type ChangeEvent, useCallback, useEffect, useState } from "react";
 import { useWorkLocation } from "../environments/contract.web.tsx";
 import { type ThingViewProps, useErrorText } from "../things/contract.web.tsx";

@@ -5,8 +5,8 @@ import {
 	type Models,
 	normalizeContext,
 	uuidv7,
-} from "@earendil-works/pi-ai";
-import { builtinModels } from "@earendil-works/pi-ai/providers/all";
+} from "@dc99-tech/pi-ai";
+import { builtinModels } from "@dc99-tech/pi-ai/providers/all";
 import {
 	AssistantEntry,
 	createRegistry,
@@ -16,8 +16,8 @@ import {
 	Harness,
 	hook,
 	MemoryStorage,
-} from "@earendil-works/pi-durable";
-import { obj, str } from "@earendil-works/pi-schema";
+} from "@dc99-tech/pi-durable";
+import { obj, str } from "@dc99-tech/pi-schema";
 import { describe, expect, it } from "vitest";
 import { streamSimple as streamSimpleAnthropic } from "../../ai/src/api/anthropic-messages.ts";
 import { resolveApiKey } from "../../ai/test/oauth.ts";

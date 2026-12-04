@@ -1,4 +1,4 @@
-// The activity's icons: Elanor's Material Symbols (@earendil-works/elanor-icons-react), at Elanor's one icon size,
+// The activity's icons: Elanor's Material Symbols (@dc99-tech/elanor-icons-react), at Elanor's one icon size,
 // as its Ticker, Timeline and Drawer use. The rest of p2 keeps its own set (../icons.tsx).
 export {
 	AutoAwesomeIcon as SparkIcon,
@@ -20,4 +20,4 @@ export {
 	SmartToyIcon as BotIcon,
 	StopIcon,
 	TerminalIcon,
-} from "@earendil-works/elanor-icons-react";
+} from "@dc99-tech/elanor-icons-react";

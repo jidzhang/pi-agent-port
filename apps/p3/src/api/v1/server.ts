@@ -1,4 +1,4 @@
-// p3's API v1 for server facets (`@earendil-works/p3/v1/server`): Chord's HTTP surface, the registries the base
+// p3's API v1 for server facets (`@dc99-tech/p3/v1/server`): Chord's HTTP surface, the registries the base
 // serves, what a runner needs (the worker's control messages, Chord's process locks), and the built-in plugins' server
 // contracts p3 promises (the sessions' store, the things store and `serveThing`, a kind's server side).
 
@@ -10,17 +10,17 @@ import {
 	type Host,
 	type Link,
 	type RouteHandle,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import type { HttpRequest, ListenAddress } from "@earendil-works/chord/http";
-import type { JsonValue } from "@earendil-works/chord/json";
-import type { PluginScript, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
-import { registerLazyOAuthFlows } from "@earendil-works/pi-ai/lazy-oauth";
+} from "@dc99-tech/chord";
+import type { Context } from "@dc99-tech/chord/context";
+import type { HttpRequest, ListenAddress } from "@dc99-tech/chord/http";
+import type { JsonValue } from "@dc99-tech/chord/json";
+import type { PluginScript, RolloutResult, RolloutStep } from "@dc99-tech/chord/plugins";
+import { registerLazyOAuthFlows } from "@dc99-tech/pi-ai/lazy-oauth";
 import type { P3Principal } from "../../app.ts";
 import type { Session } from "./index.ts";
 
-export * from "@earendil-works/chord/http";
-export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@earendil-works/chord/plugins";
+export * from "@dc99-tech/chord/http";
+export type { PluginScript, RolloutHost, RolloutResult, RolloutStep } from "@dc99-tech/chord/plugins";
 // Chord's sync layer, for the backup plugin's server facet: targets and the relay.
 export {
 	FileSystemSyncRemote,
@@ -29,20 +29,20 @@ export {
 	type SessionSyncStore,
 	SYNC_PROTOCOL,
 	type SyncBody,
-} from "@earendil-works/chord/sync";
+} from "@dc99-tech/chord/sync";
 export {
 	/** Removes a lock file a killed holder left (macOS, the BSDs); only the one starter of the lock's holders calls it. */
 	clearStaleLock,
 	/** Takes the lock of a name (a session's), owned by the kernel for the holder's life; waits while another holds it. */
 	processLock,
-} from "@earendil-works/chord/workers/child";
+} from "@dc99-tech/chord/workers/child";
 // A machine's files and commands, for the machine plugins' server facets (this device's host) and Files.
-export type { BinaryReader, ExecutionEnv, Result } from "@earendil-works/pi-durable/env";
-export { FileError } from "@earendil-works/pi-durable/env";
-export { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
+export type { BinaryReader, ExecutionEnv, Result } from "@dc99-tech/pi-durable/env";
+export { FileError } from "@dc99-tech/pi-durable/env";
+export { NodeExecutionEnv } from "@dc99-tech/pi-durable/env/node";
 // pi-env's daemon and its terminals, for the machine types' (this device's). `Connection` is a name of Chord's HTTP
 // surface's too (an HTTP connection's info).
-export { Connection as DaemonConnection, openTerminal, RemoteError } from "@earendil-works/pi-env";
+export { Connection as DaemonConnection, openTerminal, RemoteError } from "@dc99-tech/pi-env";
 // YAML, for the prompt plugin's server facet: a skill's front matter, read as pi reads it (its `yaml` pin). A built-in
 // plugin's own npm dependency would have to be installed in its folder; through the API it is the server's one copy.
 export { parse as parseYaml } from "yaml";
@@ -222,8 +222,8 @@ export {
 	// The `User-Agent` of pi-ai's own version: what a catalog is requested as.
 	formatUserAgent,
 	ModelsError,
-} from "@earendil-works/pi-ai";
-export { builtinProviders, getBuiltinModelDataGeneratedAt } from "@earendil-works/pi-ai/providers/all";
+} from "@dc99-tech/pi-ai";
+export { builtinProviders, getBuiltinModelDataGeneratedAt } from "@dc99-tech/pi-ai/providers/all";
 export { ensureLogin, makeLogin, type ServerLogin, setCredential } from "../../../plugins/providers/logins.ts";
 
 // The OAuth flows inside the server's bundle, each loaded on its first use: without it pi-ai imports them through a

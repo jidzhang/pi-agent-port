@@ -18,11 +18,11 @@ npm install --ignore-scripts --no-audit --no-fund
 
 echo "==> [2/6] restore model data if missing"
 if [ ! -f packages/ai/src/providers/data/.manifest.json ]; then
-	echo "    extracting from published @earendil-works/pi-ai tarball (needs network)"
+	echo "    extracting from published @dc99-tech/pi-ai tarball (needs network)"
 	DEST=packages/ai/src/providers/data
 	mkdir -p "$DEST" /tmp/pi-modeldata
 	(cd /tmp/pi-modeldata && \
-		npm pack @earendil-works/pi-ai@1.7.0 --silent >/dev/null && \
+		npm pack @dc99-tech/pi-ai@1.7.0 --silent >/dev/null && \
 		rm -rf package && tar xzf earendil-works-pi-ai-*.tgz && \
 		cp -R package/dist/providers/data/. "../../$DEST") || {
 		rm -rf /tmp/pi-modeldata

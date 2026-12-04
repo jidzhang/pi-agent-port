@@ -2,8 +2,8 @@
 // and undoing their own last shape; clearing the board while Moderate gives `clear`, with or without Draw (a moderator
 // who may not draw sees Clear alone). It holds no state of its own: the board view owns what is picked.
 
-import { Button, Input, SegmentedControl } from "@earendil-works/elanor-react";
-import { useMessages } from "@earendil-works/p3/v1/web";
+import { Button, Input, SegmentedControl } from "@dc99-tech/elanor-react";
+import { useMessages } from "@dc99-tech/p3/v1/web";
 import styles from "./board-view.module.css";
 import type { Picked } from "./drawing.tsx";
 import { messages } from "./messages.ts";

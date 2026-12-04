@@ -1,7 +1,7 @@
 // A call's inline detail: its tool's own (`ToolActivity.Detail`, contributed by the plugin that owns the tool),
 // or the generic one: the input as JSON, then the output. The parts tools build theirs from are here too: sections,
 // a command and its output as a terminal, a file with a way into the workspace, images, prose, a call's own calls.
-import { Button } from "@earendil-works/elanor-react";
+import { Button } from "@dc99-tech/elanor-react";
 import { type ReactNode, useContext, useState } from "react";
 import type { ShownImage } from "../../runtime/entry-images.ts";
 import { CodeBlock } from "../Code.tsx";

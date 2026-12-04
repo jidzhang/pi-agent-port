@@ -45,13 +45,15 @@ try {
 	for (const pkg of packageStates) {
 		console.log(`${pkg.name}@${pkg.version} ${pkg.published ? "is already published" : "is ready to publish"}: ${pkg.tarballPath}`);
 	}
-	console.log(dryRun ? "\nDry-running tarball publication with provenance.\n" : "\nAll packages packed; starting publication.\n");
+	console.log(dryRun ? "\nDry-running tarball publication.\n" : "\nAll packages packed; starting publication.\n");
+	const inGitHubActions = process.env.GITHUB_ACTIONS === "true";
 	for (const pkg of packageStates) {
 		if (pkg.published) {
 			console.log(`Skipping ${pkg.name}@${pkg.version}: already published\n`);
 			continue;
 		}
-		const args = ["publish", pkg.tarballPath, "--access", "public", "--provenance", "--ignore-scripts"];
+		const args = ["publish", pkg.tarballPath, "--access", "public", "--ignore-scripts"];
+		if (inGitHubActions) args.push("--provenance");
 		if (dryRun) args.push("--dry-run");
 		execNpmSync(args, {
 			cwd: packageByName.get(pkg.name).directory,

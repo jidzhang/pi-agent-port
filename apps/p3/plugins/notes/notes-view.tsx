@@ -2,7 +2,7 @@
 // on demand. A writer (granted Write) adds notes and edits and removes any of them; anyone else let in reads. The view
 // follows the admission live: Write taken back turns it into the reader's at once, on the same hold.
 
-import { Button, TextArea } from "@earendil-works/elanor-react";
+import { Button, TextArea } from "@dc99-tech/elanor-react";
 import {
 	BACKGROUND_CONTEXT,
 	type Context,
@@ -13,8 +13,8 @@ import {
 	type Translator,
 	type With,
 	withGranted,
-} from "@earendil-works/p3/v1";
-import { useHold, useLive, useMessages, useRefState, useWatch } from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1";
+import { useHold, useLive, useMessages, useRefState, useWatch } from "@dc99-tech/p3/v1/web";
 import { useState } from "react";
 // Other plugins' web contracts by path, never through `/v1/web`: a plugin applied to a running server meets the base
 // its page started with, whose `/v1/web` may not have a newer contract yet.

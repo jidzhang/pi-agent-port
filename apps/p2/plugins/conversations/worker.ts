@@ -1,6 +1,6 @@
-import type { AssistantMessage } from "@earendil-works/pi-ai";
-import { AssistantEntry, type Cursor, defineExtension, LiveDoc, section } from "@earendil-works/pi-durable";
-import { bool, obj, opt, type Static, str, union } from "@earendil-works/pi-schema";
+import type { AssistantMessage } from "@dc99-tech/pi-ai";
+import { AssistantEntry, type Cursor, defineExtension, LiveDoc, section } from "@dc99-tech/pi-durable";
+import { bool, obj, opt, type Static, str, union } from "@dc99-tech/pi-schema";
 import { defineFacet, forbidden, literal, local, PEER_MESSAGE_ENTRY, type PeerMessage, senderText } from "@p2/app/v1";
 import {
 	defineP2Tool,

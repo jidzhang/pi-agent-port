@@ -1,4 +1,4 @@
-// p2's plugins are laid out for Chord's plugin builder (`@earendil-works/chord/plugins`): every plugin directory is a
+// p2's plugins are laid out for Chord's plugin builder (`@dc99-tech/chord/plugins`): every plugin directory is a
 // package, and every facet builds on its own against p2's plugin API (`@p2/app/v1`), with no import of base code by
 // path, of Chord directly, of another plugin's non-contract files or of another kind's files.
 
@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { test } from "node:test";
-import { buildFacet, discoverPlugins } from "@earendil-works/chord/plugins";
+import { buildFacet, discoverPlugins } from "@dc99-tech/chord/plugins";
 import { BACKGROUND_CONTEXT } from "@p2/app/v1";
 import { WORKER_PACKAGES } from "../../src/hosts/host-packages.ts";
 import { SERVER_PACKAGES } from "../../src/hosts/plugins.ts";
@@ -20,29 +20,29 @@ const KINDS = ["server", "worker", "tui", "web"] as const;
  * them.
  */
 const SHARED = [
-	"@earendil-works/pi-ai",
-	"@earendil-works/pi-ai/api/anthropic-messages.lazy",
-	"@earendil-works/pi-ai/api/google-generative-ai.lazy",
-	"@earendil-works/pi-ai/api/openai-completions.lazy",
-	"@earendil-works/pi-ai/api/openai-responses.lazy",
-	"@earendil-works/pi-ai/models",
-	"@earendil-works/pi-ai/providers/all",
-	"@earendil-works/pi-ai/providers/faux",
-	"@earendil-works/pi-ai/providers/radius",
-	"@earendil-works/pi-ai/providers/radius-config",
-	"@earendil-works/pi-codemode",
-	"@earendil-works/pi-durable",
-	"@earendil-works/pi-durable/codemode",
-	"@earendil-works/pi-durable/env",
-	"@earendil-works/pi-durable/env/node",
-	"@earendil-works/pi-durable/tool-search",
-	"@earendil-works/pi-durable/tools",
-	"@earendil-works/pi-env",
-	"@earendil-works/pi-mcp",
-	"@earendil-works/pi-mcp/oauth",
-	"@earendil-works/pi-schema",
-	"@earendil-works/pi-schema/formats",
-	"@earendil-works/pi-tui",
+	"@dc99-tech/pi-ai",
+	"@dc99-tech/pi-ai/api/anthropic-messages.lazy",
+	"@dc99-tech/pi-ai/api/google-generative-ai.lazy",
+	"@dc99-tech/pi-ai/api/openai-completions.lazy",
+	"@dc99-tech/pi-ai/api/openai-responses.lazy",
+	"@dc99-tech/pi-ai/models",
+	"@dc99-tech/pi-ai/providers/all",
+	"@dc99-tech/pi-ai/providers/faux",
+	"@dc99-tech/pi-ai/providers/radius",
+	"@dc99-tech/pi-ai/providers/radius-config",
+	"@dc99-tech/pi-codemode",
+	"@dc99-tech/pi-durable",
+	"@dc99-tech/pi-durable/codemode",
+	"@dc99-tech/pi-durable/env",
+	"@dc99-tech/pi-durable/env/node",
+	"@dc99-tech/pi-durable/tool-search",
+	"@dc99-tech/pi-durable/tools",
+	"@dc99-tech/pi-env",
+	"@dc99-tech/pi-mcp",
+	"@dc99-tech/pi-mcp/oauth",
+	"@dc99-tech/pi-schema",
+	"@dc99-tech/pi-schema/formats",
+	"@dc99-tech/pi-tui",
 	"ws",
 	"yaml",
 ];
@@ -110,8 +110,7 @@ test("p2's tsconfig maps every workspace package the repository's maps, and the 
 		);
 	const own = absolute(APP, paths(APP));
 	for (const [pattern, targets] of Object.entries(absolute(repository, paths(repository)))) {
-		if (pattern.startsWith("@earendil-works/") || pattern === "typebox")
-			assert.deepEqual(own[pattern], targets, pattern);
+		if (pattern.startsWith("@dc99-tech/") || pattern === "typebox") assert.deepEqual(own[pattern], targets, pattern);
 	}
 	assert.deepEqual(own["@p2/app/v1"], [join(APP, "src/api/v1/index.ts")]);
 });

@@ -11,9 +11,9 @@ const outputDir = join(codingAgentDir, "install-lock");
 const rootLockfilePath = join(repoRoot, "package-lock.json");
 const outputPackageJsonPath = join(outputDir, "package.json");
 const outputLockfilePath = join(outputDir, "package-lock.json");
-const internalPackagePrefix = "@earendil-works/pi-";
-const internalPackageNames = new Set(["@earendil-works/chord"]);
-const installPackageName = "@earendil-works/pi-coding-agent-install";
+const internalPackagePrefix = "@dc99-tech/pi-";
+const internalPackageNames = new Set(["@dc99-tech/chord"]);
+const installPackageName = "@dc99-tech/pi-agent-port-install";
 const allowedInstallScriptPackages = new Map([
 	["protobufjs@7.6.6", "postinstall only warns about protobufjs version scheme mismatches"],
 ]);

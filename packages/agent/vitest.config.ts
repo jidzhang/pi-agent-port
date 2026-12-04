@@ -16,9 +16,9 @@ export default defineConfig({
 	resolve: {
 		conditions: ["source"],
 		alias: [
-			{ find: /^@earendil-works\/pi-agent-core$/, replacement: agentSrcIndex },
-			{ find: /^@earendil-works\/pi-ai$/, replacement: aiSrcIndex },
-			{ find: /^@earendil-works\/pi-ai\/compat$/, replacement: aiSrcCompat },
+			{ find: /^@dc99-tech\/pi-agent-core$/, replacement: agentSrcIndex },
+			{ find: /^@dc99-tech\/pi-ai$/, replacement: aiSrcIndex },
+			{ find: /^@dc99-tech\/pi-ai\/compat$/, replacement: aiSrcCompat },
 		],
 	},
 	ssr: { resolve: { conditions: ["source"] } },

@@ -5,9 +5,9 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
-import { type ExecutionEnv, err, FileError } from "@earendil-works/pi-durable/env";
-import { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
-import { Connection, LocalExecutionEnv, localDaemon } from "@earendil-works/pi-env";
+import { type ExecutionEnv, err, FileError } from "@dc99-tech/pi-durable/env";
+import { NodeExecutionEnv } from "@dc99-tech/pi-durable/env/node";
+import { Connection, LocalExecutionEnv, localDaemon } from "@dc99-tech/pi-env";
 import { BACKGROUND_CONTEXT, whenLive } from "@p2/app/v1";
 import { listIndex } from "../../plugins/file-index/listing.ts";
 import { SESSIONS_OWNER, Sessions } from "../../plugins/sessions/contract.ts";

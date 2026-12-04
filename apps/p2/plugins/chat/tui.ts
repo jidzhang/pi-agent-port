@@ -4,16 +4,8 @@
 // per viewed conversation, (session, conversation): references, drafts, pending send IDs and the reading position (P0c).
 
 import { randomUUID } from "node:crypto";
-import type { ConversationView, LiveState } from "@earendil-works/pi-durable";
-import {
-	type Component,
-	Container,
-	ScrollView,
-	Text,
-	TruncatedText,
-	truncateToWidth,
-	VStack,
-} from "@earendil-works/pi-tui";
+import type { ConversationView, LiveState } from "@dc99-tech/pi-durable";
+import { type Component, Container, ScrollView, Text, TruncatedText, truncateToWidth, VStack } from "@dc99-tech/pi-tui";
 import {
 	BACKGROUND_CONTEXT,
 	FileIndex,

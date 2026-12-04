@@ -12,8 +12,8 @@ import {
 	Modal,
 	SelectionControlAndLabel,
 	Stack,
-} from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, type JsonValue, withGranted } from "@earendil-works/p3/v1";
+} from "@dc99-tech/elanor-react";
+import { BACKGROUND_CONTEXT, type JsonValue, withGranted } from "@dc99-tech/p3/v1";
 import {
 	CloseIcon,
 	DescriptionIcon,
@@ -24,7 +24,7 @@ import {
 	usePageState,
 	useRegistry,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { type ComponentType, useRef, useState } from "react";
 import { kindOfMakeTick, MAKE_ANY } from "./contract.ts";
 import { PluginTitles, ThingParts, useErrorText, useMessageText, useNames, useScreenId } from "./contract.web.tsx";

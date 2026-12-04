@@ -18,14 +18,14 @@ import {
 	memoryLinkPair,
 	openStore,
 	sqliteBackend,
-} from "@earendil-works/chord";
-import type { Context } from "@earendil-works/chord/context";
-import { createHttp, type HttpError } from "@earendil-works/chord/http";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
-import { type P3Principal, Server, Session } from "@earendil-works/p3/v1";
-import { type ServerRuntime, ThingsStore } from "@earendil-works/p3/v1/server";
-import type { WorkerRuntime } from "@earendil-works/p3/v1/worker";
-import { InMemoryTelemetryContext } from "@earendil-works/pi-telemetry";
+} from "@dc99-tech/chord";
+import type { Context } from "@dc99-tech/chord/context";
+import { createHttp, type HttpError } from "@dc99-tech/chord/http";
+import { openNodeSqliteDatabase } from "@dc99-tech/chord/sqlite/node";
+import { type P3Principal, Server, Session } from "@dc99-tech/p3/v1";
+import { type ServerRuntime, ThingsStore } from "@dc99-tech/p3/v1/server";
+import type { WorkerRuntime } from "@dc99-tech/p3/v1/worker";
+import { InMemoryTelemetryContext } from "@dc99-tech/pi-telemetry";
 import controlServer from "../plugins/control/server.ts";
 import environmentsServer from "../plugins/environments/server.ts";
 import environmentsWorker from "../plugins/environments/worker.ts";
@@ -51,23 +51,23 @@ type Plugin = { readonly name: string; readonly facet: Facet<P3Principal> };
 
 /** The server's plugins, by name. */
 const SERVER_PLUGINS: readonly Plugin[] = [
-	{ name: "@earendil-works/p3-control", facet: controlServer },
-	{ name: "@earendil-works/p3-environments", facet: environmentsServer },
-	{ name: "@earendil-works/p3-files", facet: filesServer },
-	{ name: "@earendil-works/p3-runner", facet: runnerServer },
-	{ name: "@earendil-works/p3-sessions", facet: sessionsServer },
-	{ name: "@earendil-works/p3-sign-in", facet: signInServer },
-	{ name: "@earendil-works/p3-terminals", facet: terminalsServer },
+	{ name: "@dc99-tech/p3-control", facet: controlServer },
+	{ name: "@dc99-tech/p3-environments", facet: environmentsServer },
+	{ name: "@dc99-tech/p3-files", facet: filesServer },
+	{ name: "@dc99-tech/p3-runner", facet: runnerServer },
+	{ name: "@dc99-tech/p3-sessions", facet: sessionsServer },
+	{ name: "@dc99-tech/p3-sign-in", facet: signInServer },
+	{ name: "@dc99-tech/p3-terminals", facet: terminalsServer },
 	// The things plugin: the persons and the owner (`Me`, the owners' admission), the owner link's person.
-	{ name: "@earendil-works/p3-things", facet: thingsServer },
+	{ name: "@dc99-tech/p3-things", facet: thingsServer },
 ];
 
 /** A worker's plugins, by name. */
 const WORKER_PLUGINS: readonly Plugin[] = [
-	{ name: "@earendil-works/p3-environments", facet: environmentsWorker },
-	{ name: "@earendil-works/p3-runner", facet: runnerWorker },
-	{ name: "@earendil-works/p3-sessions", facet: sessionsWorker },
-	{ name: "@earendil-works/p3-things", facet: thingsWorker },
+	{ name: "@dc99-tech/p3-environments", facet: environmentsWorker },
+	{ name: "@dc99-tech/p3-runner", facet: runnerWorker },
+	{ name: "@dc99-tech/p3-sessions", facet: sessionsWorker },
+	{ name: "@dc99-tech/p3-things", facet: thingsWorker },
 	{ name: "p3-test-probe", facet: probeWorker },
 ];
 

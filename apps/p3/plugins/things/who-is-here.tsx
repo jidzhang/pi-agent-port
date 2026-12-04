@@ -2,8 +2,8 @@
 // (shown or hidden here, with Manage people), and the default for those without one (decision 80); a person or group
 // here may be removed, and "Invite" adds people.
 
-import { Button, SelectionControlAndLabel, Switch } from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, withGranted } from "@earendil-works/p3/v1";
+import { Button, SelectionControlAndLabel, Switch } from "@dc99-tech/elanor-react";
+import { BACKGROUND_CONTEXT, withGranted } from "@dc99-tech/p3/v1";
 import {
 	GroupIcon,
 	PersonAddIcon,
@@ -13,7 +13,7 @@ import {
 	useLive,
 	useMessages,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { useState } from "react";
 import { partyKey } from "./contract.ts";
 import { useErrorText, useScreenId } from "./contract.web.tsx";

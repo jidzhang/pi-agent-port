@@ -7,9 +7,9 @@ import * as fs from "node:fs";
 import { createRequire } from "node:module";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Provider } from "@earendil-works/pi-ai";
-import { mcpNamespace } from "@earendil-works/pi-mcp";
-import type { KeyId } from "@earendil-works/pi-tui";
+import type { Provider } from "@dc99-tech/pi-ai";
+import { mcpNamespace } from "@dc99-tech/pi-mcp";
+import type { KeyId } from "@dc99-tech/pi-tui";
 import type { createJiti } from "jiti";
 import { CONFIG_DIR_NAME, getAgentDir, isBunBinary, isBundledNode } from "../../config.ts";
 import { canonicalizePath, pathsEqual, resolvePath } from "../../utils/paths.ts";
@@ -89,29 +89,26 @@ function getAliases(): Record<string, string> {
 	};
 
 	const piCodingAgentEntry = packageIndex;
-	const piAgentCoreEntry = resolveWorkspaceOrImport("agent/dist/index.js", "@earendil-works/pi-agent-core");
-	const piTuiEntry = resolveWorkspaceOrImport("tui/dist/index.js", "@earendil-works/pi-tui");
+	const piAgentCoreEntry = resolveWorkspaceOrImport("agent/dist/index.js", "@dc99-tech/pi-agent-core");
+	const piTuiEntry = resolveWorkspaceOrImport("tui/dist/index.js", "@dc99-tech/pi-tui");
 	// Extensions resolve the pi-ai root to the extension view: the compat
 	// entrypoint (a strict superset of the core entrypoint) plus TypeBox's Type,
 	// Static and TSchema, so extensions using the old global API and pi-ai's
 	// former TypeBox re-exports keep working.
 	const piAiCompatEntry = path.resolve(__dirname, "pi-ai-extension-view.js");
-	const piAiModelsEntry = resolveWorkspaceOrImport("ai/dist/models.js", "@earendil-works/pi-ai/models");
-	const piAiOauthEntry = resolveWorkspaceOrImport("ai/dist/oauth.js", "@earendil-works/pi-ai/oauth");
-	const piAiProvidersEntry = resolveWorkspaceOrImport(
-		"ai/dist/providers/all.js",
-		"@earendil-works/pi-ai/providers/all",
-	);
+	const piAiModelsEntry = resolveWorkspaceOrImport("ai/dist/models.js", "@dc99-tech/pi-ai/models");
+	const piAiOauthEntry = resolveWorkspaceOrImport("ai/dist/oauth.js", "@dc99-tech/pi-ai/oauth");
+	const piAiProvidersEntry = resolveWorkspaceOrImport("ai/dist/providers/all.js", "@dc99-tech/pi-ai/providers/all");
 
 	_aliases = {
-		"@earendil-works/pi-coding-agent": piCodingAgentEntry,
-		"@earendil-works/pi-agent-core": piAgentCoreEntry,
-		"@earendil-works/pi-tui": piTuiEntry,
-		"@earendil-works/pi-ai/providers/all": piAiProvidersEntry,
-		"@earendil-works/pi-ai/compat": piAiCompatEntry,
-		"@earendil-works/pi-ai/models": piAiModelsEntry,
-		"@earendil-works/pi-ai/oauth": piAiOauthEntry,
-		"@earendil-works/pi-ai": piAiCompatEntry,
+		"@dc99-tech/pi-agent-port": piCodingAgentEntry,
+		"@dc99-tech/pi-agent-core": piAgentCoreEntry,
+		"@dc99-tech/pi-tui": piTuiEntry,
+		"@dc99-tech/pi-ai/providers/all": piAiProvidersEntry,
+		"@dc99-tech/pi-ai/compat": piAiCompatEntry,
+		"@dc99-tech/pi-ai/models": piAiModelsEntry,
+		"@dc99-tech/pi-ai/oauth": piAiOauthEntry,
+		"@dc99-tech/pi-ai": piAiCompatEntry,
 		"@mariozechner/pi-coding-agent": piCodingAgentEntry,
 		"@mariozechner/pi-agent-core": piAgentCoreEntry,
 		"@mariozechner/pi-tui": piTuiEntry,

@@ -9,7 +9,7 @@ import type {
 	StoredSpan,
 	StoredTrace,
 	TraceQuery,
-} from "@earendil-works/pi-telemetry";
+} from "@dc99-tech/pi-telemetry";
 import type { SqliteDatabase, SqliteValue } from "../sqlite/index.ts";
 
 type SpanRow = {

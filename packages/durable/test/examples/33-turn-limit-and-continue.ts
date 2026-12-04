@@ -3,10 +3,10 @@
 // Run from packages/durable:
 //   node --conditions=source --experimental-strip-types test/examples/33-turn-limit-and-continue.ts
 
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import { createModels } from "@earendil-works/pi-ai/models";
-import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
-import { num, obj } from "@earendil-works/pi-schema";
+import { BACKGROUND_CONTEXT } from "@dc99-tech/chord/context";
+import { createModels } from "@dc99-tech/pi-ai/models";
+import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@dc99-tech/pi-ai/providers/faux";
+import { num, obj } from "@dc99-tech/pi-schema";
 import {
 	ConversationBusy,
 	createRegistry,

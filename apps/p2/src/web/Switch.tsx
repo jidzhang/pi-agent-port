@@ -1,5 +1,5 @@
 // p2's switch: a setting that applies the moment it is flipped (a checkbox is for a choice a form submits later).
-import { Switch as ElanorSwitch } from "@earendil-works/elanor-react";
+import { Switch as ElanorSwitch } from "@dc99-tech/elanor-react";
 import type { ReactNode } from "react";
 
 /** A row with `label` and a switch at its end; `onChange` gets the new state as soon as it is flipped. */

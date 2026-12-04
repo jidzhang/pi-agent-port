@@ -1,11 +1,4 @@
-import type {
-	ExecutionEnv,
-	FileError,
-	FileInfo,
-	FileWatcher,
-	Result,
-	WatchTarget,
-} from "@earendil-works/pi-durable/env";
+import type { ExecutionEnv, FileError, FileInfo, FileWatcher, Result, WatchTarget } from "@dc99-tech/pi-durable/env";
 import type { Context } from "@p2/app/v1";
 import { withCancel } from "@p2/app/v1";
 import {

@@ -9,9 +9,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { type Context, BACKGROUND_CONTEXT as context, type P3Principal, withCancel } from "@earendil-works/p3/v1";
-import { FileError, NodeExecutionEnv } from "@earendil-works/p3/v1/server";
-import { type TestedPlugin, testPlugin } from "@earendil-works/p3/v1/testing";
+import { type Context, BACKGROUND_CONTEXT as context, type P3Principal, withCancel } from "@dc99-tech/p3/v1";
+import { FileError, NodeExecutionEnv } from "@dc99-tech/p3/v1/server";
+import { type TestedPlugin, testPlugin } from "@dc99-tech/p3/v1/testing";
 import { MACHINE_KIND } from "../../environments/contract.ts";
 import environmentsServer from "../../environments/server.ts";
 import { fakeMachine, fakeType } from "../../environments/test/fake-machine.ts";
@@ -77,9 +77,9 @@ describe("Files' search", () => {
 		root = await mkdtemp(join(tmpdir(), "p3-files-search-"));
 		hiddenFolder = join(root, "private");
 		const stubs = [
-			{ name: "@earendil-works/p3-a-hiding-machine", facet: hiding },
-			{ name: "@earendil-works/p3-things", facet: thingsServer },
-			{ name: "@earendil-works/p3-environments", facet: environmentsServer },
+			{ name: "@dc99-tech/p3-a-hiding-machine", facet: hiding },
+			{ name: "@dc99-tech/p3-things", facet: thingsServer },
+			{ name: "@dc99-tech/p3-environments", facet: environmentsServer },
 		];
 		t = await testPlugin(fileURLToPath(new URL("../", import.meta.url)), { kind: "server", stubs }, context);
 		const things = await t.host.get(ThingsStore, {}, context);

@@ -14,6 +14,6 @@
 		]
 	},
 	"dependencies": {
-		"@earendil-works/gondolin": "0.14.0"
+		"@dc99-tech/gondolin": "0.14.0"
 	}
 }

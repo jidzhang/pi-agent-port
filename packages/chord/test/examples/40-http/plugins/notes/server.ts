@@ -1,9 +1,9 @@
 // The notes plugin's server facet: a page, a JSON route and a file download, contributed to the HTTP component's
 // registry.
 
-import { defineFacet } from "@earendil-works/chord";
-import { fileResponse, Http } from "@earendil-works/chord/http";
-import { pluginFile } from "@earendil-works/chord/plugins";
+import { defineFacet } from "@dc99-tech/chord";
+import { fileResponse, Http } from "@dc99-tech/chord/http";
+import { pluginFile } from "@dc99-tech/chord/plugins";
 
 export default defineFacet((_host, self) =>
 	self.contribute(Http, {

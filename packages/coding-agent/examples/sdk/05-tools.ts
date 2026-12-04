@@ -10,7 +10,7 @@
  * extensions system using pi.registerTool().
  */
 
-import { createAgentSession, SessionManager } from "@earendil-works/pi-coding-agent";
+import { createAgentSession, SessionManager } from "@dc99-tech/pi-agent-port";
 
 // Read-only mode (no edit/write)
 const { session: readOnlySession } = await createAgentSession({

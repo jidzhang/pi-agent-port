@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { type AuthOperationOptions, StringEnum } from "@earendil-works/pi-ai";
-import { arr, bool, compile, int, obj, opt, type Static, str } from "@earendil-works/pi-schema";
+import { type AuthOperationOptions, StringEnum } from "@dc99-tech/pi-ai";
+import { arr, bool, compile, int, obj, opt, type Static, str } from "@dc99-tech/pi-schema";
 import { stripBom, stripJsonComments } from "./config-json.ts";
 import { LockedFile } from "./locked-file.ts";
 

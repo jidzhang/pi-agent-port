@@ -4,8 +4,8 @@
 // "Remove from here"; for a workspace below another, "Remove from <parent>". Whoever lacks a tick sees its part
 // read-only.
 
-import { Button, PageHeader, Tabs } from "@earendil-works/elanor-react";
-import { BACKGROUND_CONTEXT, withGranted } from "@earendil-works/p3/v1";
+import { Button, PageHeader, Tabs } from "@dc99-tech/elanor-react";
+import { BACKGROUND_CONTEXT, withGranted } from "@dc99-tech/p3/v1";
 import {
 	DeleteIcon,
 	navigate,
@@ -19,7 +19,7 @@ import {
 	usePageState,
 	useRefState,
 	useWatch,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { useEffect, useState } from "react";
 import { Invite, useErrorText, useNames } from "./contract.web.tsx";
 import { page } from "./page-messages.ts";

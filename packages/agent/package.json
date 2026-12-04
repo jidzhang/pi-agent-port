@@ -1,5 +1,5 @@
 {
-	"name": "@earendil-works/pi-agent-core",
+	"name": "@dc99-tech/pi-agent-core",
 	"version": "1.7.0",
 	"description": "General-purpose agent with transport abstraction, state management, and attachment support",
 	"type": "module",
@@ -23,8 +23,8 @@
 		"prepublishOnly": "npm run build"
 	},
 	"dependencies": {
-		"@earendil-works/pi-ai": "1.7.0",
-		"@earendil-works/pi-schema": "1.7.0"
+		"@dc99-tech/pi-ai": "1.7.0",
+		"@dc99-tech/pi-schema": "1.7.0"
 	},
 	"keywords": [
 		"ai",

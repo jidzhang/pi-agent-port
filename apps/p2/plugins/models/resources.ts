@@ -1,9 +1,9 @@
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { CredentialInfo, CredentialStore } from "@earendil-works/pi-ai";
-import { getSupportedThinkingLevels, type Models, type MutableModels } from "@earendil-works/pi-ai/models";
-import type { HarnessSettings } from "@earendil-works/pi-durable";
-import { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
+import type { CredentialInfo, CredentialStore } from "@dc99-tech/pi-ai";
+import { getSupportedThinkingLevels, type Models, type MutableModels } from "@dc99-tech/pi-ai/models";
+import type { HarnessSettings } from "@dc99-tech/pi-durable";
+import { NodeExecutionEnv } from "@dc99-tech/pi-durable/env/node";
 import {
 	type MobileSettings,
 	normalizePath,

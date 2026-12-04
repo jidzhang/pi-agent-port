@@ -19,7 +19,7 @@ import {
 	getAgentDir,
 	SessionManager,
 	SettingsManager,
-} from "@earendil-works/pi-coding-agent";
+} from "@dc99-tech/pi-agent-port";
 
 const cwd = process.cwd();
 

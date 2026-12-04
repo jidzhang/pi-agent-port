@@ -3,7 +3,7 @@
 // running answer after it (Read), and the composer (Send; its stop button with Stop). Kept at the bottom while the
 // reader is there.
 
-import { Button } from "@earendil-works/elanor-react";
+import { Button } from "@dc99-tech/elanor-react";
 import {
 	type Context,
 	Me,
@@ -12,9 +12,9 @@ import {
 	Transcript,
 	type Translator,
 	withGranted,
-} from "@earendil-works/p3/v1";
-import type { ConversationView, LiveState } from "@earendil-works/p3/v1/web";
-import { useHold, useLive, useMessages, useRefState, useWatch } from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1";
+import type { ConversationView, LiveState } from "@dc99-tech/p3/v1/web";
+import { useHold, useLive, useMessages, useRefState, useWatch } from "@dc99-tech/p3/v1/web";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Composer } from "./composer.tsx";
 import { type EntriesReader, useEarlier } from "./earlier.ts";

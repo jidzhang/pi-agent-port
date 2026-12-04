@@ -4,8 +4,8 @@ import {
 	type EntryDraft,
 	type EntryId,
 	ROOT_CONVERSATION_ID,
-} from "@earendil-works/pi-durable";
-import { obj, str } from "@earendil-works/pi-schema";
+} from "@dc99-tech/pi-durable";
+import { obj, str } from "@dc99-tech/pi-schema";
 import { defineFacet, expectGranted, forbidden, local } from "@p2/app/v1";
 import {
 	defineP2Tool,

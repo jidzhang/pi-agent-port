@@ -12,7 +12,7 @@ import {
 	getAgentDir,
 	SessionManager,
 	type Skill,
-} from "@earendil-works/pi-coding-agent";
+} from "@dc99-tech/pi-agent-port";
 
 // Or define custom skills inline
 const customSkill: Skill = {

@@ -1,8 +1,8 @@
 // Browser runtime: the client host in React, slots that plugins fill, object hooks, connection state, navigation.
 
-import type { Contract, ParamsOf } from "@earendil-works/chord";
-import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
-import type { NativeWatchable, Watchable } from "@earendil-works/chord/watch";
+import type { Contract, ParamsOf } from "@dc99-tech/chord";
+import { BACKGROUND_CONTEXT } from "@dc99-tech/chord/context";
+import type { NativeWatchable, Watchable } from "@dc99-tech/chord/watch";
 import {
 	createContext,
 	type ReactNode,

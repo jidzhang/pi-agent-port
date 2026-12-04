@@ -8,8 +8,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it } from "node:test";
-import { createHttp } from "@earendil-works/chord/http";
-import { openNodeSqliteDatabase } from "@earendil-works/chord/sqlite/node";
+import { createHttp } from "@dc99-tech/chord/http";
+import { openNodeSqliteDatabase } from "@dc99-tech/chord/sqlite/node";
 import {
 	BACKGROUND_CONTEXT as context,
 	createHost,
@@ -19,8 +19,8 @@ import {
 	type P3Principal,
 	Server,
 	sqliteBackend,
-} from "@earendil-works/p3/v1";
-import { Http, type HttpRequest } from "@earendil-works/p3/v1/server";
+} from "@dc99-tech/p3/v1";
+import { Http, type HttpRequest } from "@dc99-tech/p3/v1/server";
 import { eventually } from "../../../test/until.ts";
 import { ThingsStore } from "../../things/contract.server.ts";
 import { RUNTIME, signInsStub, storedRows, THINGS } from "../../things/test/world.ts";

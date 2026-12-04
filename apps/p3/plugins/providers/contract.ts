@@ -25,7 +25,7 @@ import {
 	str,
 	union,
 	unknown,
-} from "@earendil-works/p3/v1";
+} from "@dc99-tech/p3/v1";
 
 /** How a login signs in: an API key (perhaps with provider settings) or OAuth. */
 export const SignInMethod = oneOf("api_key", "oauth");

@@ -3,16 +3,16 @@
 	"compilerOptions": {
 		"outDir": "./dist",
 		"paths": {
-			"@earendil-works/chord": ["../chord/dist/index.d.ts"],
-			"@earendil-works/chord/context": ["../chord/dist/context/index.d.ts"],
-			"@earendil-works/chord/delta": ["../chord/dist/delta/index.d.ts"],
-			"@earendil-works/chord/json": ["../chord/dist/json.d.ts"],
-			"@earendil-works/chord/watch": ["../chord/dist/watch.d.ts"],
-			"@earendil-works/chord/output": ["../chord/dist/output.d.ts"],
-			"@earendil-works/chord/sqlite": ["../chord/dist/sqlite/index.d.ts"],
-			"@earendil-works/chord/sqlite/node": ["../chord/dist/sqlite/node.d.ts"],
-			"@earendil-works/chord/sqlite/cloudflare": ["../chord/dist/sqlite/cloudflare.d.ts"],
-			"@earendil-works/pi-ai": ["../ai/dist/index.d.ts"]
+			"@dc99-tech/chord": ["../chord/dist/index.d.ts"],
+			"@dc99-tech/chord/context": ["../chord/dist/context/index.d.ts"],
+			"@dc99-tech/chord/delta": ["../chord/dist/delta/index.d.ts"],
+			"@dc99-tech/chord/json": ["../chord/dist/json.d.ts"],
+			"@dc99-tech/chord/watch": ["../chord/dist/watch.d.ts"],
+			"@dc99-tech/chord/output": ["../chord/dist/output.d.ts"],
+			"@dc99-tech/chord/sqlite": ["../chord/dist/sqlite/index.d.ts"],
+			"@dc99-tech/chord/sqlite/node": ["../chord/dist/sqlite/node.d.ts"],
+			"@dc99-tech/chord/sqlite/cloudflare": ["../chord/dist/sqlite/cloudflare.d.ts"],
+			"@dc99-tech/pi-ai": ["../ai/dist/index.d.ts"]
 		},
 		"rootDir": "./src"
 	},

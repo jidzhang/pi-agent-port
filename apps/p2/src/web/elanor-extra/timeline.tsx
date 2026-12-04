@@ -1,7 +1,7 @@
 // Elanor's Timeline, built in p2 until Elanor's npm release has it (its 0.1.0 does not): ported from Elanor's source as
 // vendored on the p2-elanor branch, with its styles in elanor-extra.css. Replace with `Timeline` from
-// @earendil-works/elanor-react once it ships; the props are the same.
-import { ChevronRightIcon } from "@earendil-works/elanor-icons-react";
+// @dc99-tech/elanor-react once it ships; the props are the same.
+import { ChevronRightIcon } from "@dc99-tech/elanor-icons-react";
 import {
 	type ComponentPropsWithRef,
 	createContext,

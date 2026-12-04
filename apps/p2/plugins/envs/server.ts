@@ -1,5 +1,5 @@
-import { pluginFile } from "@earendil-works/chord/plugins";
-import { nul, num, obj, str, union } from "@earendil-works/pi-schema";
+import { pluginFile } from "@dc99-tech/chord/plugins";
+import { nul, num, obj, str, union } from "@dc99-tech/pi-schema";
 import {
 	contribute,
 	defineFacet,

@@ -32,8 +32,8 @@ import {
 	union,
 	until,
 	type Writable,
-} from "@earendil-works/p3/v1";
-import { type TestedPlugin, testPlugin } from "@earendil-works/p3/v1/testing";
+} from "@dc99-tech/p3/v1";
+import { type TestedPlugin, testPlugin } from "@dc99-tech/p3/v1/testing";
 import {
 	defineTool,
 	type ExecutionEnv,
@@ -46,7 +46,7 @@ import {
 	type OpenHarness,
 	SessionHarness,
 	section,
-} from "@earendil-works/p3/v1/worker";
+} from "@dc99-tech/p3/v1/worker";
 import { within } from "../../../test/until.ts";
 import {
 	type HarnessLocation,
@@ -361,8 +361,8 @@ export function standIns(
 		}
 	});
 	const stubs: PluginFacet<P3Principal>[] = [
-		{ name: "@earendil-works/p3-things", facet: things },
-		{ name: "@earendil-works/p3-tools", facet: tools },
+		{ name: "@dc99-tech/p3-things", facet: things },
+		{ name: "@dc99-tech/p3-tools", facet: tools },
 		{ name: "test.device", facet: device },
 		{ name: "test.holding", facet: holding },
 		{ name: "test.logins", facet: logins },

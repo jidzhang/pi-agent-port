@@ -1,7 +1,7 @@
 // The corner button of a view that takes the whole page (decision 64): the one thing the chrome guarantees there, which
 // no view can cover. It opens the navigator in a drawer and the target's Settings view (the gear).
 
-import { Drawer, IconButton, Menu } from "@earendil-works/elanor-react";
+import { Drawer, IconButton, Menu } from "@dc99-tech/elanor-react";
 import {
 	MenuIcon,
 	navigate,
@@ -10,7 +10,7 @@ import {
 	targetPath,
 	useComponent,
 	useMessages,
-} from "@earendil-works/p3/v1/web";
+} from "@dc99-tech/p3/v1/web";
 import { useState } from "react";
 // Other plugins' web contracts by path, never through `/v1/web` (see `frame.tsx`).
 import { Navigator } from "../things/contract.web.tsx";

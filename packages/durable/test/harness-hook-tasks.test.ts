@@ -3,8 +3,8 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { JsonValue } from "@earendil-works/chord/json";
-import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
+import type { JsonValue } from "@dc99-tech/chord/json";
+import { fauxAssistantMessage, fauxText, fauxToolCall } from "@dc99-tech/pi-ai";
 import {
 	type AfterToolsDecision,
 	defineExtension,
@@ -18,8 +18,8 @@ import {
 	MemoryStorage,
 	type TaskId,
 	type YieldDecision,
-} from "@earendil-works/pi-durable";
-import { obj } from "@earendil-works/pi-schema";
+} from "@dc99-tech/pi-durable";
+import { obj } from "@dc99-tech/pi-schema";
 import { afterEach, describe, expect, it } from "vitest";
 import { settleSchedulerOutcome } from "../src/harness/live.ts";
 import type { Transaction } from "../src/session/transaction.ts";
