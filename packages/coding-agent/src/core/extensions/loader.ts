@@ -42,9 +42,13 @@ import type {
 
 const require = createRequire(import.meta.url);
 
+// getBuiltinModule is Node 20.16+; on older Node 20.x only the process.features check applies.
+type NodeProcess = typeof process & {
+	getBuiltinModule?: (id: string) => { isSea?: () => boolean } | undefined;
+};
 const isNodeSeaBinary =
 	("sea" in process.features && process.features.sea === true) ||
-	process.getBuiltinModule("node:sea")?.isSea() === true;
+	(process as NodeProcess).getBuiltinModule?.("node:sea")?.isSea() === true;
 const isTypeScriptSourceRuntime = !isBunBinary && path.extname(fileURLToPath(import.meta.url)) === ".ts";
 const usesEmbeddedModules = isBunBinary || isNodeSeaBinary || isBundledNode;
 

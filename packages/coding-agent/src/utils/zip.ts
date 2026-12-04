@@ -1,9 +1,32 @@
 import { writeFile } from "node:fs/promises";
-import { crc32, deflateRawSync } from "node:zlib";
+import * as nodeZlib from "node:zlib";
 
 interface ZipEntry {
 	name: string;
 	data: string | Uint8Array;
+}
+
+// zlib.crc32 arrived in Node 20.15/22.2; a static named import would crash module
+// instantiation on older Node 20.x, so resolve it at runtime and fall back to JS.
+type ZlibWithCrc32 = typeof nodeZlib & { crc32?: (data: string | Uint8Array) => number };
+const crc32: (data: Buffer) => number = (nodeZlib as ZlibWithCrc32).crc32 ?? crc32Fallback;
+
+let crcTable: Int32Array | undefined;
+
+// CRC-32 (IEEE), bit-reflected form, matching zlib.crc32 output.
+function crc32Fallback(data: Uint8Array): number {
+	crcTable ??= (() => {
+		const table = new Int32Array(256);
+		for (let n = 0; n < 256; n++) {
+			let c = n;
+			for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+			table[n] = c;
+		}
+		return table;
+	})();
+	let crc = -1;
+	for (let i = 0; i < data.length; i++) crc = (crc >>> 8) ^ crcTable[(crc ^ data[i]) & 0xff];
+	return (crc ^ -1) >>> 0;
 }
 
 function dosDateTime(date: Date): { time: number; day: number } {
@@ -23,7 +46,7 @@ function createZipArchive(entries: readonly ZipEntry[]): Buffer {
 	for (const entry of entries) {
 		const name = Buffer.from(entry.name);
 		const data = typeof entry.data === "string" ? Buffer.from(entry.data) : Buffer.from(entry.data);
-		const compressed = deflateRawSync(data);
+		const compressed = nodeZlib.deflateRawSync(data);
 		const checksum = crc32(data);
 
 		const local = Buffer.alloc(30);

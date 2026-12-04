@@ -1,5 +1,6 @@
 import { type SpawnSyncReturns, spawnSync } from "child_process";
-import { chmodSync, createWriteStream, existsSync, mkdirSync, readdirSync, renameSync, rmSync } from "fs";
+import { createHash } from "crypto";
+import { chmodSync, createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from "fs";
 import { arch, platform } from "os";
 import { join } from "path";
 import { Readable } from "stream";
@@ -56,10 +57,25 @@ const TOOLS: Record<string, ToolConfig> = {
 	},
 };
 
+// Pinned versions on the frozen darwin/x64 (Catalina Intel) platform; every other target
+// keeps tracking the latest upstream release. Upstream publishes no checksum files, so the
+// digests of the pinned artifacts are recorded here and verified after download: a mismatch
+// means a corrupted or tampered archive and aborts before extraction.
+const PINNED_DARWIN_X64_VERSIONS: Record<string, string> = {
+	fd: "10.3.0",
+	rg: "16.0.0",
+};
+
+const PINNED_ARTIFACT_SHA256: Record<string, string> = {
+	"fd/10.3.0/x86_64-apple-darwin.tar.gz": "50d30f13fe3d5914b14c4fff5abcbd4d0cdab4b855970a6956f4f006c17117a3",
+	"rg/16.0.0/x86_64-apple-darwin.tar.gz": "aa9183b0e0bfac03c5818895ad18b75001c402d230063898abfe5a58cd413caa",
+};
+
 // Check if a command exists in PATH by trying to run it
 function commandExists(cmd: string): boolean {
 	try {
-		const result = spawnSync(cmd, ["--version"], { stdio: "pipe" });
+		// A broken shim that hangs on --version must not block the event loop forever.
+		const result = spawnSync(cmd, ["--version"], { stdio: "pipe", timeout: 5000 });
 		// Check for ENOENT error (command not found)
 		return result.error === undefined || result.error === null;
 	} catch {
@@ -255,9 +271,9 @@ async function downloadTool(tool: "fd" | "rg"): Promise<string> {
 		throw new Error(`Unsupported platform: ${plat}/${architecture}`);
 	}
 
-	// fd is pinned on darwin/x64, so skip the version lookup there.
-	const version =
-		tool === "fd" && plat === "darwin" && architecture === "x64" ? "10.3.0" : await getLatestVersion(config.repo);
+	// fd and rg are pinned on darwin/x64, so skip the version lookup there.
+	const pinnedVersion = plat === "darwin" && architecture === "x64" ? PINNED_DARWIN_X64_VERSIONS[tool] : undefined;
+	const version = pinnedVersion ?? (await getLatestVersion(config.repo));
 	const assetName = config.getAssetName(version, target);
 
 	const toolsDir = getBinDir();
@@ -270,6 +286,14 @@ async function downloadTool(tool: "fd" | "rg"): Promise<string> {
 
 	// Download
 	await downloadFile(downloadUrl, archivePath);
+
+	const expectedSha256 = PINNED_ARTIFACT_SHA256[`${tool}/${version}/${target}`];
+	if (expectedSha256) {
+		const actualSha256 = createHash("sha256").update(readFileSync(archivePath)).digest("hex");
+		if (actualSha256 !== expectedSha256) {
+			throw new Error(`Checksum mismatch for ${assetName}: expected ${expectedSha256}, got ${actualSha256}`);
+		}
+	}
 
 	// Extract into a unique temp directory. fd and rg downloads can run concurrently
 	// during startup, so sharing a fixed directory causes races.

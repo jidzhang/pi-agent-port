@@ -172,4 +172,36 @@ describe("ensureTool", () => {
 			},
 		]);
 	});
+
+	// The frozen darwin/x64 platform downloads pinned, checksum-verified artifacts.
+	it.each([
+		[
+			"fd",
+			"https://github.com/sharkdp/fd/releases/download/v10.3.0/fd-v10.3.0-x86_64-apple-darwin.tar.gz",
+			"fd-v10.3.0-x86_64-apple-darwin.tar.gz",
+		],
+		[
+			"rg",
+			"https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-apple-darwin.tar.gz",
+			"ripgrep-16.0.0-x86_64-apple-darwin.tar.gz",
+		],
+	] as const)(
+		"downloads the pinned %s version and aborts on checksum mismatch before extraction",
+		async (tool, expectedUrl, assetName) => {
+			delete process.env.PI_OFFLINE;
+			vi.mocked(platform).mockReturnValue("darwin");
+			vi.mocked(arch).mockReturnValue("x64");
+			const fetchMock = vi.fn(
+				async (..._args: Parameters<typeof fetch>) => new Response("corrupted archive bytes", { status: 200 }),
+			);
+			vi.stubGlobal("fetch", fetchMock);
+			const statuses: ToolStatus[] = [];
+
+			const result = await ensureTool(tool, (status) => statuses.push(status));
+
+			expect(result).toBeUndefined();
+			expect(fetchMock.mock.calls[0]?.[0]).toBe(expectedUrl);
+			expect(statuses[1]?.message).toContain(`Checksum mismatch for ${assetName}`);
+		},
+	);
 });

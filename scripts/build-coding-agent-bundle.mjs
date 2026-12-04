@@ -259,7 +259,8 @@ import { createRequire } from "node:module";
 // enableCompileCache is Node 22.1+; optional on older runtimes.
 const nodeModule = createRequire(import.meta.url)("node:module");
 nodeModule.enableCompileCache?.();
-createRequire(import.meta.url)("./cli-runtime.js");
+// require(esm) is unflagged only from Node 20.19; dynamic import works on all of Node 20.x.
+await import("./cli-runtime.js");
 `;
 writeFileSync(join(bundleDir, "cli.js"), cliLauncher);
 chmodSync(join(bundleDir, "cli.js"), 0o755);
