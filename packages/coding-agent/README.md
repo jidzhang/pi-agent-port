@@ -1,48 +1,26 @@
 <p align="center">
-  <a href="https://pi.dev">
-    <img alt="Pi logo" src="https://pi.dev/logo-auto.svg" width="128">
+  <a href="https://github.com/jidzhang/pi-agent-port">
+    <img alt="pi-agent-port" src="https://pi.dev/logo-auto.svg" width="128">
   </a>
 </p>
 <p align="center">
-  <a href="https://discord.com/invite/3cU7Bz4UPx"><img alt="Discord" src="https://img.shields.io/badge/discord-community-5865F2?style=flat-square&logo=discord&logoColor=white" /></a>
   <a href="https://www.npmjs.com/package/@dc99-tech/pi-agent-port"><img alt="npm" src="https://img.shields.io/npm/v/@dc99-tech/pi-agent-port?style=flat-square&logo=npm&logoColor=white" /></a>
+  <a href="https://github.com/jidzhang/pi-agent-port"><img alt="GitHub" src="https://img.shields.io/badge/source-github-181717?style=flat-square&logo=github&logoColor=white" /></a>
 </p>
 
-> New issues and PRs from new contributors are closed automatically. Maintainers review closed submissions daily. See [CONTRIBUTING.md](https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md).
+# pi-agent-port
 
-# Pi
+A Node 20 port of the [pi coding agent](https://github.com/earendil-works/pi), tracking upstream releases and published in lockstep with them, so pi can run on machines that cannot install Node 22 — notably **macOS Catalina (10.15) Intel Macs**.
 
-Pi is a minimal, extensible agent harness that you can make your own.
+> This is an unofficial community port, not affiliated with the upstream project. For current systems, use the official pi from [earendil-works/pi](https://github.com/earendil-works/pi) — it is actively developed and better in every way on a supported machine.
 
-Adapt Pi to your workflows, not the other way around. Customize Pi with [extensions](docs/extensions.md), [skills](docs/skills.md), [prompt templates](docs/prompt-templates.md), and [themes](docs/themes.md). Bundle them as [Pi packages](docs/packages.md) and share via npm or git.
+## Install
 
-Pi ships with powerful defaults but skips features like sub-agents and plan mode. Ask Pi to build what you want, or install a package that does it your way.
-
-Use Pi [interactively](docs/usage.md), automate it in [print or JSON mode](docs/cli.md), control it over [RPC](docs/rpc.md), or build apps with the [Pi TypeScript SDK](docs/sdk.md). See [OpenClaw](https://github.com/OpenClaw/OpenClaw) for a real-world integration.
-
-## Getting started
-
-Install the command-line interface:
+Requires Node >= 20.6 (tested on 20.19.6):
 
 ```bash
-curl -fsSL https://pi.dev/install.sh | sh
+npm install -g @dc99-tech/pi-agent-port
 ```
-
-On Windows:
-
-```shell
-powershell -c "irm https://pi.dev/install.ps1 | iex"
-```
-
-The installer pins all dependencies and updates Pi with `pi update`. Alternatively, install directly with npm, which does not pin transitive dependencies:
-
-```bash
-npm install -g --ignore-scripts @dc99-tech/pi-agent-port
-```
-
-Pi requires Node.js 22.19 or newer. The macOS, Linux, and Windows installers can install it if needed. Pi does not require dependency lifecycle scripts for a normal npm installation.
-
-On macOS and Linux, Nix users can install the latest release with `nix profile add github:earendil-works/pi/stable`. See the [quickstart](docs/quickstart.md#1-install-pi) for updating and pinning releases.
 
 Start Pi in the directory where you want it to work:
 
@@ -53,43 +31,26 @@ pi
 
 For a built-in AI provider, run `/login` inside Pi to connect a subscription or API key. Then give Pi a task.
 
-See the [documentation](docs/index.md) for full setup and usage instructions.
+## Updating
 
-## Share your OSS coding agent sessions
-
-If you use Pi for open source work, please share your coding agent sessions.
-
-Public OSS session data helps improve models, prompts, tools, and evaluations using real development workflows.
-
-For the full explanation, see [this post on X](https://x.com/badlogicgames/status/2037811643774652911).
-
-To publish sessions, use [`badlogic/pi-share-hf`](https://github.com/badlogic/pi-share-hf) using a Hugging Face account and the Hugging Face CLI.
-
-- [Demo video](https://x.com/badlogicgames/status/2041151967695634619) on how to publish Pi sessions
-- Published Pi development sessions: [`badlogicgames/pi-mono` on Hugging Face](https://huggingface.co/datasets/badlogicgames/pi-mono).
-
-## Development
-
-Clone the repository, install its dependencies, and run Pi from source:
+`pi update` self-updates by querying `registry.npmjs.org` for new `@dc99-tech/pi-agent-port` releases — this fork does not phone home to upstream infrastructure. Or update manually:
 
 ```bash
-git clone https://github.com/earendil-works/pi
-cd pi
-npm install --ignore-scripts
-./pi-test.sh
+npm install -g @dc99-tech/pi-agent-port@latest
 ```
 
-`pi-test.sh` can be called from any directory and preserves the caller's working directory.
+## What is different from upstream
 
-Before submitting changes, run:
+- **Runs on Node 20.6+** (upstream requires Node 22.19+, whose binaries need macOS 11+). The port carries a small patch set — Node 20 dependency pins, jiti for TS entry points, esbuild `target: node20` — re-applied on every upstream sync.
+- **No telemetry.** Upstream's telemetry package is removed entirely; nothing phones home except the model/provider APIs you configure.
+- **Self-update checks this fork's npm package**, not upstream's release feed.
 
-```bash
-npm run check
-./test.sh
-```
+Everything else is upstream pi: an extensible agent harness with [extensions](docs/extensions.md), [skills](docs/skills.md), [prompt templates](docs/prompt-templates.md), [themes](docs/themes.md), [MCP support](docs/mcp.md), a built-in [codemode](docs/codemode.md) tool, and the [TypeScript SDK](docs/sdk.md). Use Pi [interactively](docs/usage.md), automate it in [print or JSON mode](docs/cli.md), or control it over [RPC](docs/rpc.md). See the [documentation](docs/index.md) for full setup and usage instructions.
 
-Read [CONTRIBUTING.md](https://github.com/earendil-works/pi/blob/main/CONTRIBUTING.md) before opening an issue or pull request. It defines the contribution gate, issue quality bar, and required checks. Read [AGENTS.md](https://github.com/earendil-works/pi/blob/main/AGENTS.md) for repository-specific implementation, testing, dependency, and release rules.
+## Source
+
+<https://github.com/jidzhang/pi-agent-port> — the README there covers the port details, the build process, and known limitations.
 
 ## License
 
-MIT
+MIT, same as upstream. All credit for pi belongs to the [upstream authors](https://github.com/earendil-works/pi); this repository only contains the porting work.
