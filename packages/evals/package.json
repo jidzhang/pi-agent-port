@@ -12,8 +12,8 @@
 		"test": "vitest run --config vitest.test.config.ts"
 	},
 	"devDependencies": {
-		"@dc99-tech/pi-ai": "1.8.1",
-		"@dc99-tech/pi-agent-port": "1.8.1",
+		"@dc99-tech/pi-ai": "1.8.2",
+		"@dc99-tech/pi-agent-port": "1.8.2",
 		"@types/node": "20.19.43",
 		"@vitest-evals/core": "0.15.0",
 		"vitest": "4.1.12",

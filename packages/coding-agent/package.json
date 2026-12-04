@@ -1,6 +1,6 @@
 {
 	"name": "@dc99-tech/pi-agent-port",
-	"version": "1.8.1",
+	"version": "1.8.2",
 	"description": "Coding agent CLI with read, bash, edit, write tools and session management",
 	"type": "module",
 	"piConfig": {
@@ -41,12 +41,12 @@
 		"prepublishOnly": "npm run clean && npm run build"
 	},
 	"dependencies": {
-		"@dc99-tech/pi-agent-core": "1.8.1",
-		"@dc99-tech/pi-ai": "1.8.1",
-		"@dc99-tech/pi-codemode": "1.8.1",
-		"@dc99-tech/pi-mcp": "1.8.1",
-		"@dc99-tech/pi-schema": "1.8.1",
-		"@dc99-tech/pi-tui": "1.8.1",
+		"@dc99-tech/pi-agent-core": "1.8.2",
+		"@dc99-tech/pi-ai": "1.8.2",
+		"@dc99-tech/pi-codemode": "1.8.2",
+		"@dc99-tech/pi-mcp": "1.8.2",
+		"@dc99-tech/pi-schema": "1.8.2",
+		"@dc99-tech/pi-tui": "1.8.2",
 		"@silvia-odwyer/photon-node": "0.3.4",
 		"brace-expansion": "5.0.12",
 		"chalk": "5.6.2",
