@@ -1,15 +1,15 @@
 {
 	"name": "@dc99-tech/pi-agent-port-install",
-	"version": "1.7.0",
+	"version": "1.8.0",
 	"private": true,
 	"description": "Lockfile root used by the Pi installer and updater.",
 	"dependencies": {
-		"@dc99-tech/pi-agent-port": "1.7.0"
+		"@dc99-tech/pi-agent-port": "1.8.0"
 	},
 	"overrides": {
 		"protobufjs": "7.6.6"
 	},
 	"engines": {
-		"node": ">=20.6.0"
+		"node": ">=22.19.0"
 	}
 }

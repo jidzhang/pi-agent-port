@@ -1,6 +1,6 @@
 // Who the browser is (browser-safe contract): the owner, or a guest sessions were shared with. Served by the server host.
 
-import { grantable, remote } from "@dc99-tech/chord";
+import { remote } from "@dc99-tech/chord";
 import { obj, opt, type Static, str, union } from "@dc99-tech/pi-schema";
 import { serverHost } from "./chord.ts";
 import { literal, record } from "./schema.ts";
@@ -35,5 +35,6 @@ export const Access = remote("p2.access", {
 	params: {},
 	hostAddress: serverHost,
 	/** A guest's grant; the owner is granted nothing. */
-	state: { grant: grantable(GrantSchema) },
+	state: { grant: GrantSchema },
+	ticks: { guest: { gives: ["grant"] } },
 });

@@ -39,6 +39,8 @@ function generateOpencodeModels(models: ModelsDevV2Model[], strict = false) {
 		[
 			"--import",
 			pathToFileURL(preloadPath).href,
+			"--import",
+			"jiti/register",
 			"catalog/generate.ts",
 			...(strict ? ["--strict"] : []),
 			"--json-only",

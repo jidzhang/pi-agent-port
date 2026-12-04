@@ -36,7 +36,16 @@ function generateCatalog(modelsDev: ModelsDevV2Catalog, provider: string): Recor
 	writeUpstreamMock(preloadPath, modelsDev);
 	const result = spawnSync(
 		process.execPath,
-		["--import", pathToFileURL(preloadPath).href, "catalog/generate.ts", "--json-only", "--json-output", outputPath],
+		[
+			"--import",
+			pathToFileURL(preloadPath).href,
+			"--import",
+			"jiti/register",
+			"catalog/generate.ts",
+			"--json-only",
+			"--json-output",
+			outputPath,
+		],
 		{ cwd: packageRoot, encoding: "utf8", timeout: 10_000 },
 	);
 	expect(result.status, `${result.stdout}\n${result.stderr}`).toBe(0);

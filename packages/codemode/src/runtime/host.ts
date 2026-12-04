@@ -9,6 +9,18 @@ function defaultWorkerUrl(): URL {
 	return new URL(import.meta.url.endsWith(".ts") ? "./worker.ts" : "./worker.js", import.meta.url);
 }
 
+// Node < 22.6 cannot load `.ts` worker entry points natively (source runs only;
+// the published dist uses worker.js). Register jiti's TS loader hook for those.
+function sourceWorkerExecArgv(workerUrl: URL): string[] | undefined {
+	if (!workerUrl.pathname.endsWith(".ts")) return undefined;
+	try {
+		// `jiti/register` is export-mapped import-only, so resolve via ESM semantics.
+		return ["--import", import.meta.resolve("jiti/register")];
+	} catch {
+		return undefined;
+	}
+}
+
 /**
  * Each execution gets its own worker thread and QuickJS VM. A fresh worker per run keeps
  * termination simple: a runaway script, including one that only spins the microtask queue, is
@@ -29,8 +41,14 @@ function workerLauncher(options: CodemodeSandboxOptions): VmLauncher {
 		const workerData: WorkerData = { ...data, wasm: module, interrupt };
 		const releaseWorker = options.acquireWorker?.();
 		let worker: Worker;
+		const workerUrl = options.workerUrl ?? defaultWorkerUrl();
 		try {
-			worker = new Worker(options.workerUrl ?? defaultWorkerUrl(), { workerData });
+			worker = new Worker(workerUrl, {
+				workerData,
+				execArgv: sourceWorkerExecArgv(
+					typeof workerUrl === "string" ? new URL(workerUrl, import.meta.url) : workerUrl,
+				),
+			});
 		} catch (error) {
 			releaseWorker?.();
 			throw new Error(`Failed to start worker: ${errorMessage(error)}`);

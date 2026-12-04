@@ -214,7 +214,9 @@ describe.each(runtimes)("$name process lifetime", ({ name, command, available })
 		name === "Node" ? "exits promptly after %s with a real worker" : "settles %s promptly with a real worker",
 		async (how) => {
 			const fixture = fileURLToPath(new URL("./fixtures/worker-process-exit.ts", import.meta.url));
-			const { stdout } = await promisify(execFile)(command, [fixture, how], { timeout: 20000 });
+			// Node < 22.6 cannot run .ts entry points directly; register jiti's TS loader hook.
+			const args = command === process.execPath ? ["--import", "jiti/register", fixture, how] : [fixture, how];
+			const { stdout } = await promisify(execFile)(command, args, { timeout: 20000 });
 			const lines = stdout.trim().split(/\r?\n/);
 			expect(lines).toHaveLength(2);
 			const result = JSON.parse(lines[0]) as { type: string; kind: string; elapsedMs: number };

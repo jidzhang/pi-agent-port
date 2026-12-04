@@ -1,6 +1,7 @@
 {
-	"private": true,	"name": "@dc99-tech/pi-env",
-	"version": "1.7.0",
+	"private": true,
+	"name": "@dc99-tech/pi-env",
+	"version": "1.8.0",
 	"description": "Remote execution environments for Pi Durable: a small daemon deployed over SSH and its ExecutionEnv client",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -45,8 +46,8 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@dc99-tech/chord": "1.7.0",
-		"@dc99-tech/pi-durable": "1.7.0"
+		"@dc99-tech/chord": "1.8.0",
+		"@dc99-tech/pi-durable": "1.8.0"
 	},
 	"devDependencies": {
 		"vitest": "4.1.12"

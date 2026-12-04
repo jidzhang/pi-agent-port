@@ -1,6 +1,6 @@
 {
 	"name": "@dc99-tech/pi-schema",
-	"version": "1.7.0",
+	"version": "1.8.0",
 	"description": "JSON Schema validation without eval: drafts 2020-12 and 7, compiled into plain closures",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -45,7 +45,7 @@
 		"directory": "packages/schema"
 	},
 	"engines": {
-		"node": ">=20.6.0"
+		"node": ">=22.19.0"
 	},
 	"devDependencies": {
 		"@cfworker/json-schema": "4.1.1",
