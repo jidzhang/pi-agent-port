@@ -5,6 +5,11 @@ import { openBrowser } from "../../utils/open-browser.ts";
 import { keyDisplayText } from "./components/keybinding-hints.ts";
 import { theme } from "./theme/theme.ts";
 
+// OSC 8 targets rendered into the alt screen are handed to the OS launcher on click.
+// Markdown (model-authored) already restricts itself to http/https/mailto; this guards the
+// whole click path. file: stays allowed for pi's own clickable local tool paths.
+const OPENABLE_URL_PATTERN = /^(?:https?:|mailto:|file:)/i;
+
 export interface InteractiveTuiOptions {
 	readonly tuiMode: "regular" | "fullscreen";
 	readonly showHardwareCursor: boolean;
@@ -32,7 +37,9 @@ export function createInteractiveTui(options: InteractiveTuiOptions): TuiMainScr
 				const label = ` ↓ Jump to latest message${shortcut ? ` · ${shortcut}` : ""} `;
 				return theme.bg("selectedBg", theme.fg("text", label));
 			},
-			openUrl: openBrowser,
+			openUrl: (url) => {
+				if (OPENABLE_URL_PATTERN.test(url)) openBrowser(url);
+			},
 			onRightClickPaste: options.onRightClickPaste,
 			copyOnSelect: options.fullscreenCopyOnSelect,
 			wheelScrollLines: options.fullscreenWheelScrollLines ?? "auto",

@@ -232,6 +232,21 @@ function removeHtmlCommentBlocks(tokens: Token[]): void {
 	}
 }
 
+// Kitty APC and iTerm2 OSC 1337 image sequences are the only legitimate raw-escape content
+// in chat Markdown; they are masked out before control characters are stripped so their bytes
+// survive intact.
+const TERMINAL_IMAGE_PATTERN = /\x1b_G[^\x1b\x07]*(?:\x1b\\|\x07)|\x1b]1337;[^\x07\x1b]*(?:\x07|\x1b\\)/g;
+const MASKED_IMAGE_PATTERN = /\uE000(\d+)\uE001/g;
+
+/** Strip control characters from model-authored Markdown except newlines, keeping terminal image sequences intact. */
+function stripUnsafeControlChars(text: string): string {
+	const images: string[] = [];
+	const masked = text.replace(TERMINAL_IMAGE_PATTERN, (sequence) => `\uE000${images.push(sequence) - 1}\uE001`);
+	return masked
+		.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
+		.replace(MASKED_IMAGE_PATTERN, (_match, index: string) => images[Number(index)] ?? "");
+}
+
 const markdownParser = new Marked();
 markdownParser.setOptions({
 	tokenizer: new MarkdownTokenizer(),
@@ -392,7 +407,12 @@ export class Markdown implements Component {
 		}
 
 		// Replace tabs with 3 spaces for consistent rendering
-		const normalizedText = text.replace(/\t/g, "   ");
+		// Strip control characters: the source is model-authored, and a raw ESC would inject
+		// terminal sequences (e.g. a forged OSC 8) into the rendered lines. Terminal image
+		// protocols (kitty APC, iTerm2 OSC 1337) are the one legitimate carrier of raw escapes
+		// and survive via masked passthrough. \n and \t keep their meaning; \r is left for the
+		// parser to normalize.
+		const normalizedText = stripUnsafeControlChars(text).replace(/\t/g, "   ");
 
 		// Parse markdown to HTML-like tokens
 		const cached = this.cachedTokens?.deref();
@@ -847,7 +867,11 @@ export class Markdown implements Component {
 				case "link": {
 					const linkText = this.renderInlineTokens(token.tokens || [], resolvedStyleContext);
 					const styledLink = this.theme.link(this.theme.underline(linkText));
-					if (getCapabilities().hyperlinks) {
+					// Markdown content is model-authored, and a clicked OSC 8 target goes to the host's
+					// openUrl and from there to the OS launcher. Wrap only schemes that are safe to open
+					// (control characters are already stripped from the source at render entry; same
+					// allowlist as export-html's ansi-to-html converter).
+					if (getCapabilities().hyperlinks && /^(?:https?:|mailto:)/i.test(token.href)) {
 						// OSC 8: render as a clickable hyperlink. The URL is not printed inline,
 						// so we always show only the link text regardless of whether it matches href.
 						result += hyperlink(styledLink, token.href) + stylePrefix;

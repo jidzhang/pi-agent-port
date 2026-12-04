@@ -8,6 +8,10 @@ import { spawn } from "node:child_process";
  * `start` runs, which would make attacker-controlled URLs injectable.
  */
 export function openBrowser(target: string): void {
+	// spawn never goes through a shell, but the launchers parse option flags: on macOS,
+	// `open -a Terminal ...` would pick a different application. A leading dash in the
+	// target can only be a flag injection attempt, never a URL or path.
+	if (target.startsWith("-")) return;
 	const [cmd, args]: [string, string[]] =
 		process.platform === "darwin"
 			? ["open", [target]]

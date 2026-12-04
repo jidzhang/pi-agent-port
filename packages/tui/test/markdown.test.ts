@@ -1925,6 +1925,26 @@ bar`,
 			assert.strictEqual(stripAnsi(output).replace(/\s/g, ""), url);
 		});
 
+		it("should not wrap unsafe schemes in OSC 8 hyperlinks", () => {
+			// Model-authored Markdown reaches openBrowser through a clicked OSC 8 target; only
+			// schemes that are safe to hand to the OS launcher may be wrapped.
+			setCapabilities({ images: null, trueColor: false, hyperlinks: true });
+			const source =
+				"[docs](file:///System/Applications/Calculator.app) [x](ssh://host.example/share) [y](javascript:alert(1)) [ok](https://example.com)";
+			const output = new Markdown(source, 0, 0, defaultMarkdownTheme).render(400).join("");
+			assert.ok(output.includes("\x1b]8;;https://example.com\x1b\\"), "safe scheme stays clickable");
+			assert.ok(!output.includes("\x1b]8;;file:"), "file: must not be clickable");
+			assert.ok(!output.includes("\x1b]8;;ssh:"), "ssh: must not be clickable");
+			assert.ok(!output.includes("\x1b]8;;javascript:"), "javascript: must not be clickable");
+		});
+
+		it("should strip control characters from link hrefs before wrapping", () => {
+			setCapabilities({ images: null, trueColor: false, hyperlinks: true });
+			const source = "[x](https://example.com\u001b]8;;evil\u001b\\)";
+			const output = new Markdown(source, 0, 0, defaultMarkdownTheme).render(200).join("");
+			assert.ok(!output.includes("\x1b]8;;evil"), "forged sequence must not survive");
+		});
+
 		it("should not duplicate URL for autolinked emails", () => {
 			// Hyperlinks capability does not affect the mailto: display check.
 			setCapabilities({ images: null, trueColor: false, hyperlinks: false });

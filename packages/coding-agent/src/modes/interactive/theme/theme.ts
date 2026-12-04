@@ -847,6 +847,11 @@ export function isLightTheme(themeName?: string): boolean {
  * Get explicit export colors from theme JSON, if specified.
  * Returns undefined for each color that isn't explicitly set.
  */
+// Theme JSON is untrusted input and export colors are interpolated into the exported HTML's
+// <style> block, so a value like `red; } </style><script>` could break out. Accept only
+// plain CSS color forms; anything else falls back to the derived defaults.
+const EXPORT_COLOR_PATTERN = /^(?:#[0-9a-fA-F]{3,8}|(?:rgb|rgba|hsl|hsla|oklch|okhsl)\([0-9a-fA-F#%.,\s+/]*\))$/;
+
 export function getThemeExportColors(themeName?: string): {
 	pageBg?: string;
 	cardBg?: string;
@@ -867,7 +872,7 @@ export function getThemeExportColors(themeName?: string): {
 			if (typeof resolved === "number") return colorToHex(indexedColor(resolved));
 			if (resolved === "") return undefined;
 			if (/^okhsl\(/i.test(resolved)) return colorToHex(parseColor(resolved));
-			return resolved;
+			return EXPORT_COLOR_PATTERN.test(resolved) ? resolved : undefined;
 		};
 
 		return {
