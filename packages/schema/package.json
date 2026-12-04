@@ -45,7 +45,7 @@
 		"directory": "packages/schema"
 	},
 	"engines": {
-		"node": ">=20.6.0"
+		"node": ">=20.10.0"
 	},
 	"devDependencies": {
 		"@cfworker/json-schema": "4.1.1",

@@ -7,7 +7,7 @@ A Node 20 port of the [pi coding agent](https://github.com/earendil-works/pi), t
 
 ## Why this exists
 
-Upstream pi (since v1.7.0) requires Node >= 22.19, and official Node 22 binaries require macOS >= 11.0. Machines stuck on macOS 10.15 (Catalina) — the last macOS for many 2013/2014 Intel Macs — cannot run any official Node 22 build. This repository backports pi to Node 20.6+ so those machines can run it.
+Upstream pi (since v1.7.0) requires Node >= 22.19, and official Node 22 binaries require macOS >= 11.0. Machines stuck on macOS 10.15 (Catalina) — the last macOS for many 2013/2014 Intel Macs — cannot run any official Node 22 build. This repository backports pi to Node 20.10+ so those machines can run it.
 
 Each upstream release is merged and re-ported; the fork version matches the upstream release it tracks (published npm versions are in lockstep with upstream). Tested on `Node 20.19.6`, `macOS 10.15.8 Catalina`, `MacBook Air (Early 2014, Intel x64, 4 GB RAM)`.
 
@@ -19,7 +19,7 @@ npm install -g @dc99-tech/pi-agent-port
 
 > npm registries in China mirror npmjs with a delay; if the package is not visible yet, install with `--registry=https://registry.npmjs.org`.
 
-Requires Node >= 20.6 (tested on 20.19.6). After install, the CLI is `pi`:
+Requires Node >= 20.10 (tested on 20.10.0 and 20.19.6). After install, the CLI is `pi`:
 
 ```sh
 pi          # start the TUI
@@ -32,7 +32,7 @@ The port carries a small, re-applied-on-every-sync patch set:
 
 | Area | Change |
 | --- | --- |
-| `engines` | `>=22.19.0` → `>=20.6.0` across the CLI dependency closure |
+| `engines` | `>=22.19.0` → `>=20.10.0` across the CLI dependency closure |
 | Dependencies | `chalk` 6 → 5.6.2, `undici` 8 → 7.30.2, `@types/node` 22 → 20, `esbuild` pinned to **0.20.2** (0.21+ darwin-x64 binaries are built for macOS 12+), `glob` added |
 | `fs.globSync` | Replaced with the `glob` package where upstream uses the Node 22+ API |
 | TS entry points | Scripts and workers that upstream runs with Node 22+ type stripping (`node foo.ts`) run through **jiti** instead |
@@ -46,7 +46,7 @@ The CLI feature set matches upstream; nothing else is dropped. See `git diff <up
 
 ## Build from source
 
-Requires Node >= 20.6 (developed and tested on 20.19.6).
+Requires Node >= 20.10 (developed and tested on 20.19.6, floor verified on 20.10.0).
 
 ```sh
 ./build-node20.sh             # build only

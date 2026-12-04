@@ -5,7 +5,7 @@
 #   ./build-node20.sh             build only
 #   ./build-node20.sh --install   build, npm pack, install to ~/.npm-global, refresh /usr/local/bin/pi
 #
-# Requires Node >= 20.6 (built and tested on 20.19.6 / macOS Catalina x64).
+# Requires Node >= 20.10 (built and tested on 20.19.6 / macOS Catalina x64; floor verified on 20.10.0).
 # No network needed for the build itself; step 2 fetches the published pi-ai
 # tarball only when model data is missing (fresh clone).
 set -eu
@@ -19,18 +19,21 @@ npm install --ignore-scripts --no-audit --no-fund
 echo "==> [2/6] restore model data if missing"
 if [ ! -f packages/ai/src/providers/data/.manifest.json ]; then
 	echo "    extracting from published @dc99-tech/pi-ai tarball (needs network)"
-	DEST=packages/ai/src/providers/data
-	mkdir -p "$DEST" /tmp/pi-modeldata
+	# Absolute paths: the extract subshell cds into the temp dir, so relative DESTs would
+	# resolve against it ("../../$DEST" landed on the read-only filesystem root on Catalina).
+	DEST="$(pwd)/packages/ai/src/providers/data"
+	TMP_MODELDATA="$(mktemp -d "${TMPDIR:-/tmp}/pi-modeldata.XXXXXX")"
+	mkdir -p "$DEST"
 	AI_VERSION=$(node -p "require('./packages/ai/package.json').version")
-	(cd /tmp/pi-modeldata && \
+	(cd "$TMP_MODELDATA" && \
 		npm pack "@dc99-tech/pi-ai@$AI_VERSION" --silent >/dev/null && \
 		rm -rf package && tar xzf dc99-tech-pi-ai-*.tgz && \
-		cp -R package/dist/providers/data/. "../../$DEST") || {
-		rm -rf /tmp/pi-modeldata
+		cp -R package/dist/providers/data/. "$DEST/") || {
+		rm -rf "$TMP_MODELDATA"
 		echo "ERROR: could not fetch model data; check network and retry" >&2
 		exit 1
 	}
-	rm -rf /tmp/pi-modeldata
+	rm -rf "$TMP_MODELDATA"
 fi
 
 echo "==> [3/6] build: schema, tui, codemode, mcp"

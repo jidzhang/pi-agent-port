@@ -14,7 +14,7 @@
 	"devDependencies": {
 		"@dc99-tech/pi-ai": "1.8.1",
 		"@dc99-tech/pi-agent-port": "1.8.1",
-		"@types/node": "22.19.19",
+		"@types/node": "20.19.43",
 		"@vitest-evals/core": "0.15.0",
 		"vitest": "4.1.12",
 		"vitest-evals": "0.15.0"
