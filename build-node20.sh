@@ -21,9 +21,10 @@ if [ ! -f packages/ai/src/providers/data/.manifest.json ]; then
 	echo "    extracting from published @dc99-tech/pi-ai tarball (needs network)"
 	DEST=packages/ai/src/providers/data
 	mkdir -p "$DEST" /tmp/pi-modeldata
+	AI_VERSION=$(node -p "require('./packages/ai/package.json').version")
 	(cd /tmp/pi-modeldata && \
-		npm pack @dc99-tech/pi-ai@1.7.0 --silent >/dev/null && \
-		rm -rf package && tar xzf earendil-works-pi-ai-*.tgz && \
+		npm pack "@dc99-tech/pi-ai@$AI_VERSION" --silent >/dev/null && \
+		rm -rf package && tar xzf dc99-tech-pi-ai-*.tgz && \
 		cp -R package/dist/providers/data/. "../../$DEST") || {
 		rm -rf /tmp/pi-modeldata
 		echo "ERROR: could not fetch model data; check network and retry" >&2
@@ -51,10 +52,13 @@ echo "==> [6/6] build: coding-agent (tsc + assets + esbuild bundle)"
 (cd packages/coding-agent && npm run build)
 
 if [ "${1:-}" = "--install" ]; then
-	echo "==> pack + install to ~/.npm-global"
+	echo "==> pack all 7 packages + install to ~/.npm-global"
+	rm -rf /tmp/pi-build
 	mkdir -p /tmp/pi-build
-	(cd packages/coding-agent && npm pack --pack-destination /tmp/pi-build --silent >/dev/null)
-	npm i -g /tmp/pi-build/earendil-works-pi-coding-agent-*.tgz \
+	for p in schema tui codemode mcp ai agent coding-agent; do
+		(cd "packages/$p" && npm pack --pack-destination /tmp/pi-build --silent >/dev/null)
+	done
+	npm i -g /tmp/pi-build/dc99-tech-*.tgz \
 		--prefix "$HOME/.npm-global" --ignore-scripts --no-audit --no-fund
 	if [ -w /usr/local/bin ]; then
 		ln -sf "$HOME/.npm-global/bin/pi" /usr/local/bin/pi
