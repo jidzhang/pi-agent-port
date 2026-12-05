@@ -28,6 +28,19 @@ export const isBunRuntime = !!process.versions.bun;
 declare const PI_BUNDLED_NODE: boolean;
 export const isBundledNode = typeof PI_BUNDLED_NODE !== "undefined" && PI_BUNDLED_NODE;
 
+/** PI_DEBUG=1 keeps Node warnings visible (see {@link silenceNodeWarnings}). */
+export const isPiDebugEnabled = !!process.env.PI_DEBUG;
+
+/**
+ * Node warnings are silenced by default so constant experimental-feature notices (e.g. the
+ * JSON module import notice on Node 20.x) stay out of the output; that also hides real
+ * diagnostics such as listener-leak and TLS warnings, so PI_DEBUG=1 restores them.
+ */
+export function silenceNodeWarnings(): void {
+	if (isPiDebugEnabled) return;
+	process.emitWarning = (() => {}) as typeof process.emitWarning;
+}
+
 // =============================================================================
 // Install Method Detection
 // =============================================================================
