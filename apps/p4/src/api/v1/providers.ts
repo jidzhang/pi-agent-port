@@ -2,8 +2,16 @@
 // process holds only the providers of the model providers it uses, never the whole catalog (all of them at once cost
 // about 12 MiB more per worker than one; slayer, Node 26, 2026-11-26).
 // The dynamic imports are the point (the one place p4 imports late): a module is loaded only when its provider is.
+// pi-ai's OAuth flows (a sign-in, and every request's auth of an OAuth credential) and Bedrock's request code load late
+// too, by literal imports registered here for every host that loads a provider: without them pi-ai loads them by a path
+// next to its own module, which a release's bundle (its chunks) does not have.
 
 import type { Provider } from "@dc99-tech/pi-ai";
+import { registerLazyBedrockProvider } from "@dc99-tech/pi-ai/lazy-bedrock-provider";
+import { registerLazyOAuthFlows } from "@dc99-tech/pi-ai/lazy-oauth";
+
+registerLazyOAuthFlows();
+registerLazyBedrockProvider();
 
 /** Built-in provider `id`, loaded and made on first use; `undefined` for an id pi-ai has no provider of. */
 export async function loadProvider(id: string): Promise<Provider | undefined> {
@@ -12,8 +20,7 @@ export async function loadProvider(id: string): Promise<Provider | undefined> {
 
 /** Each built-in provider's module, by provider id (the module's name), and its factory. */
 const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
-	"amazon-bedrock": async () =>
-		(await import("@dc99-tech/pi-ai/providers/amazon-bedrock")).amazonBedrockProvider(),
+	"amazon-bedrock": async () => (await import("@dc99-tech/pi-ai/providers/amazon-bedrock")).amazonBedrockProvider(),
 	"ant-ling": async () => (await import("@dc99-tech/pi-ai/providers/ant-ling")).antLingProvider(),
 	anthropic: async () => (await import("@dc99-tech/pi-ai/providers/anthropic")).anthropicProvider(),
 	azure: async () => (await import("@dc99-tech/pi-ai/providers/azure")).azureProvider(),
@@ -25,8 +32,7 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 		(await import("@dc99-tech/pi-ai/providers/cloudflare-workers-ai")).cloudflareWorkersAIProvider(),
 	deepseek: async () => (await import("@dc99-tech/pi-ai/providers/deepseek")).deepseekProvider(),
 	fireworks: async () => (await import("@dc99-tech/pi-ai/providers/fireworks")).fireworksProvider(),
-	"github-copilot": async () =>
-		(await import("@dc99-tech/pi-ai/providers/github-copilot")).githubCopilotProvider(),
+	"github-copilot": async () => (await import("@dc99-tech/pi-ai/providers/github-copilot")).githubCopilotProvider(),
 	google: async () => (await import("@dc99-tech/pi-ai/providers/google")).googleProvider(),
 	"google-vertex": async () => (await import("@dc99-tech/pi-ai/providers/google-vertex")).googleVertexProvider(),
 	groq: async () => (await import("@dc99-tech/pi-ai/providers/groq")).groqProvider(),
@@ -44,16 +50,13 @@ const BUILT_IN: Readonly<Record<string, () => Promise<Provider>>> = {
 	opencode: async () => (await import("@dc99-tech/pi-ai/providers/opencode")).opencodeProvider(),
 	"opencode-go": async () => (await import("@dc99-tech/pi-ai/providers/opencode-go")).opencodeGoProvider(),
 	openrouter: async () => (await import("@dc99-tech/pi-ai/providers/openrouter")).openrouterProvider(),
-	"qwen-token-plan": async () =>
-		(await import("@dc99-tech/pi-ai/providers/qwen-token-plan")).qwenTokenPlanProvider(),
+	"qwen-token-plan": async () => (await import("@dc99-tech/pi-ai/providers/qwen-token-plan")).qwenTokenPlanProvider(),
 	"qwen-token-plan-cn": async () =>
 		(await import("@dc99-tech/pi-ai/providers/qwen-token-plan-cn")).qwenTokenPlanCnProvider(),
 	"qwen-token-plan-individual": async () =>
 		(await import("@dc99-tech/pi-ai/providers/qwen-token-plan-individual")).qwenTokenPlanIndividualProvider(),
 	"qwen-token-plan-individual-cn": async () =>
-		(
-			await import("@dc99-tech/pi-ai/providers/qwen-token-plan-individual-cn")
-		).qwenTokenPlanIndividualCnProvider(),
+		(await import("@dc99-tech/pi-ai/providers/qwen-token-plan-individual-cn")).qwenTokenPlanIndividualCnProvider(),
 	radius: async () => (await import("@dc99-tech/pi-ai/providers/radius")).radiusProvider(),
 	together: async () => (await import("@dc99-tech/pi-ai/providers/together")).togetherProvider(),
 	typesafe: async () => (await import("@dc99-tech/pi-ai/providers/typesafe")).typesafeProvider(),

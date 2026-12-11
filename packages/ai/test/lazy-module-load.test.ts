@@ -1,7 +1,11 @@
 import { spawnSync } from "node:child_process";
+import * as nodeModule from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+
+// Synchronous module hooks are Node 22.15+; Node 20.x cannot observe the probe's loads.
+const hasRegisterHooks = "registerHooks" in nodeModule;
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const aiEntryUrl = new URL("../src/index.ts", import.meta.url).href;
@@ -56,7 +60,7 @@ function runProbe(action: string): ProbeResult {
 	return JSON.parse(lastLine) as ProbeResult;
 }
 
-describe("lazy provider module loading", () => {
+describe.skipIf(!hasRegisterHooks)("lazy provider module loading", () => {
 	it("does not load provider SDKs when importing the root barrel", () => {
 		const result = runProbe("");
 		expect(result.loadedSpecifiers).toEqual([]);

@@ -2,14 +2,12 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { ENV_AGENT_DIR } from "../src/config.ts";
 import { createAgentSessionServices } from "../src/core/agent-session-services.ts";
+import { sourceResolverImportArgs } from "./source-resolver-preload.ts";
 
 const cliPath = resolve(__dirname, "../src/cli.ts");
-// --import takes a module specifier, not a filesystem path.
-const sourceResolverUrl = pathToFileURL(resolve(__dirname, "../src/experimental/source-resolver.ts")).href;
 const tempDirs: string[] = [];
 
 afterEach(() => {
@@ -45,7 +43,7 @@ function createDirsWithInvalidModelsJson(): { agentDir: string; projectDir: stri
 /** Runs the CLI with an agent dir whose models.json is invalid, and returns its output. */
 async function runWithInvalidModelsJson(args: string[], input = ""): Promise<{ stdout: string; stderr: string }> {
 	const { agentDir, projectDir } = createDirsWithInvalidModelsJson();
-	const child = spawn(process.execPath, ["--import", sourceResolverUrl, cliPath, ...args], {
+	const child = spawn(process.execPath, [...sourceResolverImportArgs, cliPath, ...args], {
 		cwd: projectDir,
 		env: { ...process.env, [ENV_AGENT_DIR]: agentDir, PI_OFFLINE: "1" },
 		stdio: ["pipe", "pipe", "pipe"],

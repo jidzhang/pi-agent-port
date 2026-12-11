@@ -7,7 +7,7 @@
 @layer reset, elanor;
 
 @import "./reset.css" layer(reset);
-@import "@dc99-tech/elanor-react/elanor.min.css";
+@import "@earendil-works/elanor-react/elanor.min.css";
 
 /* The page signed out (signed-out.tsx) or in a browser too old for it (too-old.tsx): Elanor's empty state kept off the
  * window's edges on a phone. */

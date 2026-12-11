@@ -1,0 +1,7 @@
+// The mcp plugin's texts: every key has a text.
+import { it } from "node:test";
+import "@dc99-tech/p4/v1";
+import { checkCatalog } from "../../things/test/catalog.ts";
+import { messages } from "../messages.ts";
+
+it("has every text", () => checkCatalog(messages));

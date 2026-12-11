@@ -1,7 +1,7 @@
 {
-	"private": true,
 	"name": "@dc99-tech/pi-evals",
-	"version": "1.8.0",
+	"version": "1.9.1",
+	"private": true,
 	"type": "module",
 	"scripts": {
 		"clean": "node ../../scripts/package-files.mjs clean .eval",
@@ -12,8 +12,8 @@
 		"test": "vitest run --config vitest.test.config.ts"
 	},
 	"devDependencies": {
-		"@dc99-tech/pi-ai": "1.8.2",
-		"@dc99-tech/pi-agent-port": "1.8.2",
+		"@dc99-tech/pi-ai": "1.9.1",
+		"@dc99-tech/pi-agent-port": "1.9.1",
 		"@types/node": "20.19.43",
 		"@vitest-evals/core": "0.15.0",
 		"vitest": "4.1.12",

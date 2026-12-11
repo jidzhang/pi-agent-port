@@ -2,17 +2,15 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 import { createProjectTrustContext } from "../src/cli/project-trust.ts";
 import { ENV_AGENT_DIR } from "../src/config.ts";
 import { resolveProjectTrusted } from "../src/core/project-trust.ts";
 import { SettingsManager } from "../src/core/settings-manager.ts";
 import { ProjectTrustStore } from "../src/core/trust-manager.ts";
+import { sourceResolverImportArgs } from "./source-resolver-preload.ts";
 
 const cliPath = resolve(__dirname, "../src/cli.ts");
-// --import takes a module specifier, not a filesystem path.
-const sourceResolverUrl = pathToFileURL(resolve(__dirname, "../src/experimental/source-resolver.ts")).href;
 const tempDirs: string[] = [];
 
 afterEach(() => {
@@ -73,8 +71,7 @@ async function probeProjectTrust(dirs: Dirs): Promise<boolean> {
 	const child = spawn(
 		process.execPath,
 		[
-			"--import",
-			sourceResolverUrl,
+			...sourceResolverImportArgs,
 			cliPath,
 			"--no-session",
 			"-e",

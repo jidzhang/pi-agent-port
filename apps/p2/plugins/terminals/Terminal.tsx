@@ -943,7 +943,9 @@ class TerminalSession {
 		cancelAnimationFrame(this.#fling);
 		this.#vt?.scroll("bottom");
 		this.#schedule();
-		this.#socket.send(bytes);
+		// The ghostty key encoding is ArrayBuffer-backed; the view's wider `ArrayBufferLike` type is the Node 22
+		// typed-array generics, which this browser-side WebSocket send does not need.
+		this.#socket.send(bytes as Uint8Array<ArrayBuffer>);
 	}
 
 	/**

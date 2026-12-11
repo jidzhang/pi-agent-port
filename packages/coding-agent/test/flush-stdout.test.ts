@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { flushStdout } from "../src/utils/flush-stdout.ts";
+import { typeScriptImportArgs } from "./source-resolver-preload.ts";
 
 // #12133: process.exit() dropped queued terminal mode resets; exits now wait for stdout first.
 describe("flushStdout", () => {
@@ -49,7 +50,9 @@ describe("flushStdout before process.exit()", () => {
 	it("writes all queued output before exiting", async () => {
 		// More than a pipe buffer holds, so on POSIX the child's write is still queued when it exits.
 		const size = 4 * 1024 * 1024;
-		const child = spawn(process.execPath, [fixture, String(size)], { stdio: ["ignore", "pipe", "inherit"] });
+		const child = spawn(process.execPath, [...typeScriptImportArgs, fixture, String(size)], {
+			stdio: ["ignore", "pipe", "inherit"],
+		});
 		let output = "";
 		child.stdout.setEncoding("utf8");
 		child.stdout.on("data", (chunk: string) => {
@@ -62,7 +65,9 @@ describe("flushStdout before process.exit()", () => {
 	});
 
 	it("exits cleanly when stdout is closed", async () => {
-		const child = spawn(process.execPath, [fixture, "16"], { stdio: ["ignore", "pipe", "pipe"] });
+		const child = spawn(process.execPath, [...typeScriptImportArgs, fixture, "16"], {
+			stdio: ["ignore", "pipe", "pipe"],
+		});
 		child.stdout.destroy();
 		let stderr = "";
 		child.stderr.setEncoding("utf8");

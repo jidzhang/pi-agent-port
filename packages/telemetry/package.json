@@ -1,0 +1,17 @@
+{
+	"name": "@dc99-tech/pi-telemetry",
+	"version": "1.9.1",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./index.d.ts"
+		},
+		"./render": {
+			"types": "./index.d.ts"
+		},
+		"./testing": {
+			"types": "./index.d.ts"
+		}
+	}
+}

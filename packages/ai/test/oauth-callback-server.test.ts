@@ -181,7 +181,10 @@ describe.sequential("OAuth callback server", () => {
 			await once(spare, "connect");
 			const wait = first.wait().finally(() => first.close());
 			const response = await page(
-				await nativeFetch(callbackUrl(first.redirectUri, { code: "first", state: "state-1" })),
+				// Node 20's fetch keeps the socket alive; a later server on this port must not reuse it.
+				await nativeFetch(callbackUrl(first.redirectUri, { code: "first", state: "state-1" }), {
+					headers: { connection: "close" },
+				}),
 			);
 			// close() runs as soon as wait() settles; the page must still arrive in full.
 			expect(response.status).toBe(200);

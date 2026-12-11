@@ -2,7 +2,7 @@
 // Elanor's empty state on the canvas, as the page signed out shows itself, its words the page's messages. It renders in
 // the page's one React root without a host.
 
-import { EmptyState, Layout } from "@dc99-tech/elanor-react";
+import { EmptyState, Layout } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 
 /** What the page shows in a browser too old for it: a title and what to use instead. */

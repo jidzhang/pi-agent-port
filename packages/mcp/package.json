@@ -1,6 +1,6 @@
 {
 	"name": "@dc99-tech/pi-mcp",
-	"version": "1.8.2",
+	"version": "1.9.1",
 	"description": "Standalone Model Context Protocol client for pi and other applications",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -49,14 +49,14 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/jidzhang/pi-agent-port.git",
+		"url": "git+https://github.com/earendil-works/pi.git",
 		"directory": "packages/mcp"
 	},
 	"engines": {
 		"node": ">=20.10.0"
 	},
 	"dependencies": {
-		"@dc99-tech/pi-schema": "1.8.2",
+		"@dc99-tech/pi-schema": "1.9.1",
 		"cross-spawn": "7.1.2"
 	},
 	"devDependencies": {

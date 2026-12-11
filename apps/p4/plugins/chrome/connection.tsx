@@ -1,17 +1,11 @@
 // The page's connection to its server in the top bar: Elanor has no status indicator, so a soft chip in its semantic
 // colour with an icon (connected, connecting, offline) says it, its word its accessible name (a status takes its name
-// from its label, not from its text); on a phone nothing while connected, the chip with its word otherwise.
+// from its label, not from its text); on a phone and in an app's own bar (`ChromeMenu`) nothing while connected, the
+// chip with its word otherwise.
 
-import { Chip } from "@dc99-tech/elanor-react";
 import type { ConnectionState } from "@dc99-tech/p4/v1";
-import {
-	CheckIcon,
-	PageConnection,
-	RefreshIcon,
-	useMessages,
-	useRegistry,
-	WarningIcon,
-} from "@dc99-tech/p4/v1/web";
+import { CheckIcon, PageConnection, RefreshIcon, useMessages, useRegistry, WarningIcon } from "@dc99-tech/p4/v1/web";
+import { Chip } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 
 /** Each state's word, semantic colour and icon. */
@@ -21,11 +15,14 @@ const SHOWN = {
 	waiting: { word: "offline", semantic: "negative", Icon: WarningIcon },
 } as const;
 
-/** The connection's chip, with its word; on a phone (`narrow`) only while not connected. */
+/**
+ * The connection's chip, with its word; `narrow` (a phone's bar, an app's own bar) only while not connected. Nothing
+ * until the registry answers (a chip mounted again, a bar coming back, would else say "Connecting…" for a frame).
+ */
 export function ConnectionStatus({ narrow }: { readonly narrow: boolean }) {
 	const { t } = useMessages(messages);
-	const state: ConnectionState = useRegistry(PageConnection) ?? "connecting";
-	if (narrow && state === "connected") return null;
+	const state: ConnectionState | undefined = useRegistry(PageConnection);
+	if (state === undefined || (narrow && state === "connected")) return null;
 	const { word, semantic, Icon } = SHOWN[state];
 	return (
 		<Chip.Root

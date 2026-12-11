@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig, mergeConfig } from "vitest/config";
 import baseConfig, { workspaceSourcePaths } from "../../vitest.base.ts";
 
@@ -7,6 +8,7 @@ export default mergeConfig(
 		test: {
 			globals: true,
 			environment: "node",
+			setupFiles: [fileURLToPath(new URL("../../vitest.node20-setup.ts", import.meta.url))],
 			testTimeout: 30000,
 			// Tests run offline by default; opt in with allowNetwork() from test/test-network-env.ts.
 			env: { PI_OFFLINE: "1" },

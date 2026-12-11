@@ -48,6 +48,7 @@ test("publishes explicit per-type and total model counts", (t) => {
 	const result = spawnSync(
 		process.execPath,
 		[
+			fileURLToPath(new URL("../node_modules/jiti/lib/jiti-cli.mjs", import.meta.url)),
 			"scripts/publish-model-catalog.mjs",
 			"--input",
 			input,

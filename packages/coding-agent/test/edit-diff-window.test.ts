@@ -9,6 +9,7 @@ import {
 	generateUnifiedPatch,
 	type TextReplacement,
 } from "../src/core/tools/edit-diff.ts";
+import { sourceResolverImportArgs } from "./source-resolver-preload.ts";
 
 /** Small deterministic generator (mulberry32), using the high bits. */
 function createRandom(seed: number): (max: number) => number {
@@ -86,10 +87,11 @@ describe("generateEditDiff", () => {
 
 	it("diffs a small change in a 20 MB file with a 96 MB heap", () => {
 		// A child process, so a regression to diffing the whole file runs out of memory instead of passing.
-		const sourceResolverUrl = pathToFileURL(resolve(__dirname, "../src/experimental/source-resolver.ts")).href;
 		const editDiffUrl = pathToFileURL(resolve(__dirname, "../src/core/tools/edit-diff.ts")).href;
 		const script = `
-			import { generateEditDiff } from ${JSON.stringify(editDiffUrl)};
+			import * as editDiffModule from ${JSON.stringify(editDiffUrl)};
+			// jiti (Node 20) exposes a transpiled module through the default binding.
+			const { generateEditDiff } = editDiffModule.default ?? editDiffModule;
 			const filler = "x".repeat(99) + "\\n";
 			const half = filler.repeat(100000);
 			const base = half + "TARGET = 1\\n" + half;
@@ -100,7 +102,7 @@ describe("generateEditDiff", () => {
 		`;
 		const output = execFileSync(
 			process.execPath,
-			["--max-old-space-size=96", "--import", sourceResolverUrl, "--input-type=module", "--eval", script],
+			["--max-old-space-size=96", ...sourceResolverImportArgs, "--input-type=module", "--eval", script],
 			{ encoding: "utf-8", stdio: ["ignore", "pipe", "pipe"] },
 		);
 		expect(output).toBe("-100001 TARGET = 1\n+100001 TARGET = 2");

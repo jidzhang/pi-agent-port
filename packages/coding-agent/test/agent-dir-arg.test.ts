@@ -2,14 +2,12 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { applyAgentDirArg } from "../src/cli/agent-dir-arg.ts";
 import { ENV_AGENT_DIR, ENV_SESSION_DIR } from "../src/config.ts";
+import { sourceResolverImportArgs } from "./source-resolver-preload.ts";
 
 const cliPath = resolve(__dirname, "../src/cli.ts");
-// --import takes a module specifier, not a filesystem path.
-const sourceResolverUrl = pathToFileURL(resolve(__dirname, "../src/experimental/source-resolver.ts")).href;
 const originalAgentDir = process.env[ENV_AGENT_DIR];
 const tempDirs: string[] = [];
 
@@ -33,7 +31,7 @@ async function runNode(scriptPath: string, args: string[], cwd: string): Promise
 	const env: NodeJS.ProcessEnv = { ...process.env, PI_OFFLINE: "1" };
 	delete env[ENV_AGENT_DIR];
 	delete env[ENV_SESSION_DIR];
-	const child = spawn(process.execPath, ["--import", sourceResolverUrl, scriptPath, ...args], {
+	const child = spawn(process.execPath, [...sourceResolverImportArgs, scriptPath, ...args], {
 		cwd,
 		env,
 		stdio: ["ignore", "pipe", "pipe"],

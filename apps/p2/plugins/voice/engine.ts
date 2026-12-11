@@ -838,7 +838,9 @@ export class VoiceEngine {
 			this.#bargeInDetector.isStreaming() ||
 			(Date.now() >= this.#ignoreMicUntil && this.#bargeInDetector.shouldStreamMicNormally(phase))
 		)
-			socket.send(pcm);
+			// The PCM buffers are ArrayBuffer-backed; `ArrayBufferLike` is the Node 22 typed-array generics, which this
+			// browser-side WebSocket send does not need.
+			socket.send(pcm as Int16Array<ArrayBuffer>);
 	}
 
 	/**

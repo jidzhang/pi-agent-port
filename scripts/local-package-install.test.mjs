@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import { basename, dirname, join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { installConsumer, smokeTestNpmConsumer, wireConsumer } from "./local-package-install.mjs";
 import { produceArtifactSet } from "./package-artifacts.mjs";
@@ -191,7 +191,8 @@ test("wires and installs a pnpm consumer without registry fallbacks", (t) => {
 		assert.ok(workspace.overrides[artifact.name].endsWith(basename(artifact.tarballPath)), `${artifact.name} override must reference its artifact`);
 	}
 
-	const pnpmCli = fileURLToPath(new URL("../node_modules/pnpm/bin/pnpm.mjs", import.meta.url));
+	const pnpmRoot = dirname(createRequire(import.meta.url).resolve("pnpm"));
+	const pnpmCli = join(pnpmRoot, JSON.parse(readFileSync(join(pnpmRoot, "package.json"), "utf8")).bin.pnpm);
 	execFileSync(process.execPath, [pnpmCli, "install", "--prod", "--ignore-scripts", "--offline"], {
 		cwd: consumerDirectory,
 		stdio: "pipe",

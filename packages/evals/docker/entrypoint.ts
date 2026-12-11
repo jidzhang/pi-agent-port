@@ -101,7 +101,7 @@ for (const path of [
 }
 const codingAgentEntry = fileURLToPath(import.meta.resolve("@dc99-tech/pi-agent-port"));
 if (codingAgentEntry !== "/repo/node_modules/@dc99-tech/pi-agent-port/dist/index.js") {
-	throw new Error(`Eval does not resolve pi-agent-port from dist: ${codingAgentEntry}`);
+	throw new Error(`Eval does not resolve pi-coding-agent from dist: ${codingAgentEntry}`);
 }
 
 const agentDir = "/tmp/pi-eval-host-agent";

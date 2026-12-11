@@ -4,7 +4,11 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, mock, test } from "node:test";
-import { updateModelCatalogPin } from "./update-model-catalog-pin.mjs";
+import { createJiti } from "jiti";
+
+// Node 20 cannot strip types, and a plain import of a .mjs that imports .ts
+// exposes only its default export, so load the module through jiti.
+const { updateModelCatalogPin } = await createJiti(import.meta.url).import("./update-model-catalog-pin.mjs");
 
 const model = {
 	type: "chat",

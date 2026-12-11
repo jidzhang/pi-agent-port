@@ -44,6 +44,7 @@ npm install -g @dc99-tech/pi-agent-port@latest
 - **Runs on Node 20.6+** (upstream requires Node 22.19+, whose binaries need macOS 11+). The port carries a small patch set — Node 20 dependency pins, jiti for TS entry points, esbuild `target: node20` — re-applied on every upstream sync.
 - **No telemetry.** Upstream's telemetry package is removed entirely; nothing phones home except the model/provider APIs you configure.
 - **Self-update checks this fork's npm package**, not upstream's release feed.
+- **Google AI Ultra sign-in keeps upstream's OAuth client**, which Google approved for upstream pi only. Forks and other apps built on these packages must register their own client (see OAuth Providers in the `pi-ai` README).
 
 Everything else is upstream pi: an extensible agent harness with [extensions](docs/extensions.md), [skills](docs/skills.md), [prompt templates](docs/prompt-templates.md), [themes](docs/themes.md), [MCP support](docs/mcp.md), a built-in [codemode](docs/codemode.md) tool, and the [TypeScript SDK](docs/sdk.md). Use Pi [interactively](docs/usage.md), automate it in [print or JSON mode](docs/cli.md), or control it over [RPC](docs/rpc.md). See the [documentation](docs/index.md) for full setup and usage instructions.
 

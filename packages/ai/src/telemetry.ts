@@ -2,52 +2,93 @@ import type { LazyStreamObserver } from "./api/lazy.ts";
 import type { Api, Model } from "./types.ts";
 import { ownedSlice } from "./utils/text.ts";
 
-// Minimal local telemetry surface (replaces @dc99-tech/pi-telemetry).
-// Pi wires no telemetry adapter by default; every call lands in the noop
-// implementations below unless an embedding application passes its own span.
-export type AttributeValue = string | number | boolean;
+// Minimal local telemetry surface (replaces @dc99-tech/pi-telemetry, whose full upstream package stays in
+// packages/telemetry for chord and durable). The shapes follow the upstream surface so a span crosses the ai
+// boundary structurally. Pi wires no telemetry adapter by default; every call lands in the noop implementations
+// below unless an embedding application passes its own span.
+export type AttributeValue = string | number | boolean | readonly string[] | readonly number[] | readonly boolean[];
 
 export interface SpanAttributes {
 	[name: string]: AttributeValue | undefined;
+}
+
+/** Opaque, JSON-serializable adapter-owned propagation data. */
+export type TelemetryCarrier = Record<string, string>;
+
+/** Optional transport capability implemented by the application's telemetry adapter. */
+export interface TelemetryPropagation {
+	inject(context: TelemetryContext): TelemetryCarrier | undefined;
+	/** Absent or unknown carriers use the root; recognized identifiers are opaque strings. */
+	extract(carrier: TelemetryCarrier | undefined): TelemetryContext;
+}
+
+export interface InstrumentOptions {
+	description?: string;
+	unit?: string;
+}
+
+export interface HistogramOptions extends InstrumentOptions {
+	/** Bucket hints; callers supply finite, strictly increasing values. */
+	boundaries?: readonly number[];
 }
 
 export interface TelemetryCounter {
 	add(increment: number, attributes?: SpanAttributes): void;
 }
 
+export interface TelemetryUpDownCounter {
+	add(value: number, attributes?: SpanAttributes): void;
+}
+
 export interface TelemetryHistogram {
-	record(value: number, attributes?: SpanAttributes, span?: TelemetrySpan): void;
+	record(value: number, attributes?: SpanAttributes, context?: TelemetryContext): void;
 }
 
 export interface TelemetryMetrics {
-	counter(name: string): TelemetryCounter;
-	histogram(name: string): TelemetryHistogram;
+	counter(name: string, options?: InstrumentOptions): TelemetryCounter;
+	upDownCounter(name: string, options?: InstrumentOptions): TelemetryUpDownCounter;
+	histogram(name: string, options?: HistogramOptions): TelemetryHistogram;
+}
+
+export interface SpanLink {
+	context: TelemetryContext;
+	attributes?: SpanAttributes;
+}
+
+export interface SpanOptions {
+	name: string;
+	attributes?: SpanAttributes;
+	links?: readonly SpanLink[];
 }
 
 export type SpanStatus = { status: "ok" } | { status: "error"; error?: { name: string; message: string } };
 
-export interface TelemetrySpan {
-	metrics: TelemetryMetrics;
-	startSpan(
-		name: string,
-		options: { attributes?: SpanAttributes },
-		callback: (span: TelemetrySpan) => unknown,
-	): unknown;
+export interface TelemetryContext {
+	metrics?: TelemetryMetrics;
+	propagation?: TelemetryPropagation;
+	startSpan<T>(options: SpanOptions, callback: (span: TelemetrySpan) => T | Promise<T>): Promise<T>;
+}
+
+export interface TelemetrySpan extends TelemetryContext {
+	addLink(link: SpanLink): void;
 	addEvent(name: string, attributes?: SpanAttributes): void;
 	setAttributes(attributes: SpanAttributes): void;
 	setStatus(status: SpanStatus): void;
 }
 
 const noopCounter: TelemetryCounter = { add: () => {} };
+const noopUpDownCounter: TelemetryUpDownCounter = { add: () => {} };
 const noopHistogram: TelemetryHistogram = { record: () => {} };
 const noopMetrics: TelemetryMetrics = {
 	counter: () => noopCounter,
+	upDownCounter: () => noopUpDownCounter,
 	histogram: () => noopHistogram,
 };
 
 const noopSpan: TelemetrySpan = {
 	metrics: noopMetrics,
-	startSpan: (_name, _options, callback) => callback(noopSpan),
+	startSpan: (_options, callback) => Promise.resolve(callback(noopSpan)),
+	addLink: () => {},
 	addEvent: () => {},
 	setAttributes: () => {},
 	setStatus: () => {},
@@ -94,8 +135,8 @@ export function observeModelRequest(
 		api: requestedModel.api,
 		...(typeof options?.reasoning === "string" ? { reasoning: options.reasoning } : {}),
 	};
-	const start = (name: string, attrs: SpanAttributes, cb: (span: TelemetrySpan) => Promise<void>): unknown =>
-		(options?.telemetry ?? noopSpan).startSpan(name, { attributes: attrs }, cb);
+	const start = (name: string, attrs: SpanAttributes, cb: (span: TelemetrySpan) => Promise<void>): Promise<void> =>
+		(options?.telemetry ?? noopSpan).startSpan({ name, attributes: attrs }, cb);
 	if (poll) void start("pi.ai.poll", startAttributes, run);
 	else void start("pi.ai.request", startAttributes, run);
 

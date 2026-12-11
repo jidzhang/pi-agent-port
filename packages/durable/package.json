@@ -1,7 +1,7 @@
 {
-	"private": true,
 	"name": "@dc99-tech/pi-durable",
-	"version": "1.8.0",
+	"private": true,
+	"version": "1.9.1",
 	"description": "Durable conversation, task, and document runtime for Pi",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -184,12 +184,12 @@
 		"node": ">=22.19.0"
 	},
 	"dependencies": {
-		"@dc99-tech/chord": "1.8.0",
-		"@dc99-tech/pi-ai": "1.8.2",
-		"@dc99-tech/pi-codemode": "1.8.2",
+		"@dc99-tech/chord": "1.9.1",
+		"@dc99-tech/pi-ai": "1.9.1",
+		"@dc99-tech/pi-codemode": "1.9.1",
 		"@dc99-tech/pi-images": "0.1.1",
-		"@dc99-tech/pi-schema": "1.8.2",
-		"@dc99-tech/pi-telemetry": "1.8.0",
+		"@dc99-tech/pi-schema": "1.9.1",
+		"@dc99-tech/pi-telemetry": "1.9.1",
 		"@silvia-odwyer/photon": "0.3.3",
 		"diff": "8.0.4"
 	},

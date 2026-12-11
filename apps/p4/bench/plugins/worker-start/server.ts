@@ -2,7 +2,7 @@
 // `bench.start` starts the worker of a new session by holding its `BenchWorker` as the server (held until this object
 // ends), and `bench.versions` answers the version each held worker shows now.
 
-import { BACKGROUND_CONTEXT, contribute, defineFacet, type Reference, until } from "@dc99-tech/p4/v1";
+import { BACKGROUND_CONTEXT, contribute, defineFacet, type Reference, type SessionId, until } from "@dc99-tech/p4/v1";
 import { ServerCommands, ServerRuntime } from "@dc99-tech/p4/v1/server";
 import { BenchWorker } from "./contract.ts";
 
@@ -21,7 +21,7 @@ export default defineFacet((host) => {
 		self.contribute(ServerCommands, {
 			name: "bench.start",
 			run: async (ctx) => {
-				const session = `bench-${held.length + 1}`;
+				const session = `bench-${held.length + 1}` as SessionId;
 				// Held past the command's answer, until this object ends.
 				const worker = runtime.value.host.hold(BenchWorker, { session }, BACKGROUND_CONTEXT);
 				held.push(worker);

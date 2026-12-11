@@ -2,8 +2,8 @@
 // "Fewer ticks"): a lock and one neutral line, naming nothing (no name, kind or icon of the target reaches the page);
 // and the line for a person or group no view is registered for.
 
-import { EmptyState } from "@dc99-tech/elanor-react";
 import { LockIcon } from "@dc99-tech/p4/v1/web";
+import { EmptyState } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 import { useMessageText } from "./texts.ts";
 

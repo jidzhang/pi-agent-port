@@ -33,7 +33,7 @@ The port carries a small, re-applied-on-every-sync patch set:
 | Area | Change |
 | --- | --- |
 | `engines` | `>=22.19.0` → `>=20.10.0` across the CLI dependency closure |
-| Dependencies | `chalk` 6 → 5.6.2, `undici` 8 → 7.30.2, `@types/node` 22 → 20, `esbuild` pinned to **0.20.2** (0.21+ darwin-x64 binaries are built for macOS 12+), `glob` added |
+| Dependencies | `chalk` 6 → 5.6.2, `undici` 8 → 7.30.4, `@types/node` 22 → 20, `esbuild` pinned to **0.20.2** (0.21+ darwin-x64 binaries are built for macOS 12+), `glob` added |
 | `fs.globSync` | Replaced with the `glob` package where upstream uses the Node 22+ API |
 | TS entry points | Scripts and workers that upstream runs with Node 22+ type stripping (`node foo.ts`) run through **jiti** instead |
 | Bundle | esbuild `target: node20`; the CLI launcher lazy-loads `enableCompileCache()` (Node 22.1+) |
@@ -62,6 +62,7 @@ The script is fully offline once model data is present (on fresh clones it resto
 - `openai@7` and `@google/genai@3` declare `engines >= 22`. The chat-completions path (used by Zhipu/Z.AI and other OpenAI-compatible providers) works in practice on Node 20; official OpenAI/Google providers may not — downgrade those SDKs if you need them.
 - `@anthropic-ai/sdk` supports Node 18+ — Anthropic works normally.
 - Bundled model catalog data is only refreshed when a release is built with network access; it may lag models.dev by one release cycle.
+- Google AI Ultra sign-in uses upstream pi's Google OAuth client (`PI_GOOGLE_AI_ULTRA_CLIENT`), which Google approved for upstream pi only. The port keeps it so the feature still works; forks and other apps built on these packages must register their own client. See [OAuth Providers](packages/ai/README.md#oauth-providers).
 
 ## License
 

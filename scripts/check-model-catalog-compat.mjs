@@ -112,7 +112,7 @@ function main() {
 		}
 
 		console.log("Type-checking the release's pi-ai with the merged models...");
-		run(process.execPath, ["packages/ai/scripts/hydrate-model-catalog.ts", mergedPath], releaseDir);
+		run(process.execPath, ["--import", "jiti/register", "packages/ai/scripts/hydrate-model-catalog.ts", mergedPath], releaseDir);
 		try {
 			run(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "packages/ai/tsconfig.build.json", "--noEmit"], releaseDir);
 		} catch (error) {

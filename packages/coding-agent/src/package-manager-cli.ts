@@ -6,10 +6,12 @@ import {
 	readFileSync,
 	renameSync,
 	rmSync,
+	statSync,
 	writeFileSync,
 } from "node:fs";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { ModelsError } from "@dc99-tech/pi-ai";
+import { Markdown, type MarkdownTheme } from "@dc99-tech/pi-tui";
 import chalk from "chalk";
 import lockfile from "proper-lockfile";
 import { selectConfig } from "./cli/config-selector.ts";
@@ -270,6 +272,23 @@ async function runManagedSelfUpdate(managedRoot: string, version: string): Promi
 		await releaseLock();
 	}
 }
+
+const SELF_UPDATE_NOTE_MARKDOWN_THEME: MarkdownTheme = {
+	heading: (text) => chalk.bold(chalk.yellow(text)),
+	link: (text) => chalk.cyan(text),
+	linkUrl: (text) => chalk.dim(text),
+	code: (text) => chalk.yellow(text),
+	codeBlock: (text) => chalk.dim(text),
+	codeBlockBorder: (text) => chalk.dim(text),
+	quote: (text) => chalk.dim(text),
+	quoteBorder: (text) => chalk.dim(text),
+	hr: (text) => chalk.dim(text),
+	listBullet: (text) => chalk.yellow(text),
+	bold: (text) => chalk.bold(text),
+	italic: (text) => chalk.italic(text),
+	strikethrough: (text) => chalk.strikethrough(text),
+	underline: (text) => chalk.underline(text),
+};
 
 interface PackageCommandOptions {
 	command: PackageCommand;
@@ -680,11 +699,32 @@ function printPnpmSelfUpdateMetadataHint(): void {
 	console.error(chalk.yellow(`Run \`pnpm store prune\` and retry \`${APP_NAME} update --self\`.`));
 }
 
+function printSelfUpdateNote(note: string): void {
+	const trimmedNote = note.trim();
+	if (!trimmedNote) {
+		return;
+	}
+
+	console.log();
+	console.log(chalk.bold(chalk.yellow("Update note")));
+	try {
+		const width = Math.max(20, process.stdout.columns ?? 80);
+		const renderedLines = new Markdown(trimmedNote, 0, 0, SELF_UPDATE_NOTE_MARKDOWN_THEME)
+			.render(width)
+			.map((line) => line.trimEnd());
+		console.log(renderedLines.join("\n"));
+	} catch {
+		console.log(trimmedNote);
+	}
+	console.log();
+}
+
 interface SelfUpdatePlan {
 	packageName: string;
 	installSpec: string;
 	version: string;
 	shouldRun: boolean;
+	note?: string;
 }
 
 async function getSelfUpdatePlan(force: boolean): Promise<SelfUpdatePlan> {
@@ -700,10 +740,16 @@ async function getSelfUpdatePlan(force: boolean): Promise<SelfUpdatePlan> {
 		throw new Error(`Could not determine latest ${APP_NAME} version.`);
 	}
 
-	const packageName = PACKAGE_NAME;
+	const packageName = latestRelease.packageName ?? PACKAGE_NAME;
 	const installSpec = `${packageName}@${latestRelease.version}`;
-	if (force || isNewerPackageVersion(latestRelease.version, VERSION)) {
-		return { packageName, installSpec, version: latestRelease.version, shouldRun: true };
+	if (force || packageName !== PACKAGE_NAME || isNewerPackageVersion(latestRelease.version, VERSION)) {
+		return {
+			packageName,
+			installSpec,
+			version: latestRelease.version,
+			...(latestRelease.note ? { note: latestRelease.note } : {}),
+			shouldRun: true,
+		};
 	}
 
 	console.log(chalk.green(`${APP_NAME} is already up to date (v${VERSION})`));
@@ -736,6 +782,9 @@ async function runSelfUpdate(command: SelfUpdateCommand): Promise<void> {
 /** Run the user-configured self-update command, then report the version installed on disk. */
 async function runConfiguredSelfUpdate(argv: string[], plan: SelfUpdatePlan): Promise<void> {
 	const command = makeConfiguredSelfUpdateCommand(argv, plan);
+	if (plan.note) {
+		printSelfUpdateNote(plan.note);
+	}
 	try {
 		await runSelfUpdate(command);
 	} catch (error: unknown) {
@@ -770,6 +819,76 @@ function readVersionOnPath(): string | undefined {
 		env,
 	});
 	return result.status === 0 ? result.stdout.trim() || undefined : undefined;
+}
+
+/**
+ * Installed launcher (the package's `bin` entry) of the package `packageName` installed next to
+ * this one, or undefined when its package.json has none.
+ */
+function getInstalledLauncherPath(packageName: string): string | undefined {
+	const currentPackageDir = getPackageDir();
+	// Both packages live under the same node_modules root; scoped names add one directory level.
+	const nodeModulesRoot = resolve(currentPackageDir, ...PACKAGE_NAME.split("/").map(() => ".."));
+	const packageDir =
+		packageName === PACKAGE_NAME ? currentPackageDir : join(nodeModulesRoot, ...packageName.split("/"));
+	// package.json is file input: validate the bin field's shape.
+	const packageJson: { bin?: unknown } = JSON.parse(stripBom(readFileSync(join(packageDir, "package.json"), "utf8")));
+	const bin = packageJson.bin;
+	const relativePath =
+		typeof bin === "string"
+			? bin
+			: bin && typeof bin === "object"
+				? (bin as Record<string, unknown>)[APP_NAME]
+				: undefined;
+	return typeof relativePath === "string" ? join(packageDir, relativePath) : undefined;
+}
+
+/**
+ * The launcher's shebang when the user changed it to run pi on Bun (`#!/usr/bin/env bun`).
+ * A Bun global install keeps the published `#!/usr/bin/env node`, so such users edit it, and
+ * `bun install -g` replaces the file on every update.
+ */
+function readBunLauncherShebang(): string | undefined {
+	try {
+		const launcherPath = getInstalledLauncherPath(PACKAGE_NAME);
+		if (!launcherPath) return undefined;
+		const firstLine = readFileSync(launcherPath, "utf8").split("\n", 1)[0].replace(/\r$/, "");
+		return /^#!.*[/\s]bun(?:\s|$)/.test(firstLine) ? firstLine : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
+/** Put `shebang` back as the first line of the freshly installed launcher of `packageName`. */
+function restoreLauncherShebang(packageName: string, shebang: string): void {
+	let launcherPath: string | undefined;
+	try {
+		launcherPath = getInstalledLauncherPath(packageName);
+		if (!launcherPath) return;
+		const content = readFileSync(launcherPath, "utf8");
+		if (!content.startsWith("#!")) return;
+		const newlineIndex = content.indexOf("\n");
+		const firstLine = (newlineIndex === -1 ? content : content.slice(0, newlineIndex)).replace(/\r$/, "");
+		if (firstLine === shebang) return;
+		const rest = newlineIndex === -1 ? "\n" : content.slice(newlineIndex);
+		// Bun links installed files from its cache (hardlinks on Linux), so writing in place would
+		// change the cached copy too. Write a new file and rename it over the launcher instead.
+		const temporaryPath = `${launcherPath}.tmp.${process.pid}-${Date.now()}`;
+		try {
+			writeFileSync(temporaryPath, `${shebang}${rest}`, { mode: statSync(launcherPath).mode & 0o7777 });
+			renameSync(temporaryPath, launcherPath);
+		} finally {
+			rmSync(temporaryPath, { force: true });
+		}
+		console.log(chalk.dim(`Kept ${shebang} in ${launcherPath}`));
+	} catch (error: unknown) {
+		const message = error instanceof Error ? error.message : String(error);
+		console.error(
+			chalk.yellow(
+				`Warning: could not restore ${shebang} in ${launcherPath ?? `the ${packageName} launcher`}: ${message}`,
+			),
+		);
+	}
 }
 
 function prepareWindowsNpmSelfUpdate(): void {
@@ -1144,6 +1263,9 @@ export async function handlePackageCommand(
 						return true;
 					}
 					if (managedInstallRoot) {
+						if (selfUpdatePlan.note) {
+							printSelfUpdateNote(selfUpdatePlan.note);
+						}
 						try {
 							console.log(chalk.dim(`Updating managed ${APP_NAME} installation...`));
 							await runManagedSelfUpdate(managedInstallRoot, selfUpdatePlan.version);
@@ -1176,6 +1298,10 @@ export async function handlePackageCommand(
 						process.exitCode = 1;
 						return true;
 					}
+					if (selfUpdatePlan.note) {
+						printSelfUpdateNote(selfUpdatePlan.note);
+					}
+					const bunLauncherShebang = installMethod === "bun" ? readBunLauncherShebang() : undefined;
 					try {
 						if (installMethod === "npm") {
 							prepareWindowsNpmSelfUpdate();
@@ -1191,7 +1317,23 @@ export async function handlePackageCommand(
 						process.exitCode = 1;
 						return true;
 					}
+					if (bunLauncherShebang) {
+						restoreLauncherShebang(selfUpdatePlan.packageName, bunLauncherShebang);
+					}
 					console.log(chalk.green(`Updated ${APP_NAME} from ${VERSION} to ${selfUpdatePlan.version}`));
+					// The pi.dev installer migrates global npm installs to a managed install
+					// that pins all dependencies. It does not migrate pnpm, yarn, or bun installs.
+					if (installMethod === "npm") {
+						const installerCommand =
+							process.platform === "win32"
+								? 'powershell -c "irm https://pi.dev/install.ps1 | iex"'
+								: "curl -fsSL https://pi.dev/install.sh | sh";
+						console.log();
+						console.log(chalk.yellow(`This npm installation of ${APP_NAME} does not pin its dependencies.`));
+						console.log(chalk.yellow("Run the installer to migrate to a managed installation that does:"));
+						console.log();
+						console.log(`  ${chalk.bold(installerCommand)}`);
+					}
 				}
 				return true;
 			}

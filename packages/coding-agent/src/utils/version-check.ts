@@ -7,6 +7,10 @@ const DEFAULT_VERSION_CHECK_TIMEOUT_MS = 10000;
 
 export interface LatestPiRelease {
 	version: string;
+	/** The registry package the release belongs to; the fork's npmjs endpoint omits it (this package). */
+	packageName?: string;
+	/** Upstream's release note; the fork's npmjs endpoint does not provide one. */
+	note?: string;
 }
 
 export function getLatestPiReleaseUrl(packageName: string = PACKAGE_NAME): string {
@@ -72,12 +76,21 @@ export async function getLatestPiRelease(
 	if (!response.ok) return undefined;
 
 	const data = (await response.json()) as {
+		packageName?: unknown;
 		version?: unknown;
+		note?: unknown;
 	};
 	if (typeof data.version !== "string" || !data.version.trim()) {
 		return undefined;
 	}
-	return { version: data.version.trim() };
+	const packageName =
+		typeof data.packageName === "string" && data.packageName.trim() ? data.packageName.trim() : undefined;
+	const note = typeof data.note === "string" && data.note.trim() ? data.note.trim() : undefined;
+	return {
+		version: data.version.trim(),
+		packageName,
+		...(note ? { note } : {}),
+	};
 }
 
 export async function getLatestPiVersion(

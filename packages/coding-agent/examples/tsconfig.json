@@ -95,13 +95,13 @@
 				"../../chord/test/examples/38-watch-and-rollout/plugins/contracts/*.ts"
 			],
 			"@dc99-tech/pi-telemetry": [
-				"../../../packages/telemetry/src/index.ts"
+				"../../../packages/telemetry/index.d.ts"
 			],
 			"@dc99-tech/pi-telemetry/testing": [
-				"../../../packages/telemetry/src/testing/index.ts"
+				"../../../packages/telemetry/index.d.ts"
 			],
 			"@dc99-tech/pi-telemetry/render": [
-				"../../../packages/telemetry/src/render.ts"
+				"../../../packages/telemetry/index.d.ts"
 			],
 			"@dc99-tech/pi-codemode": [
 				"../../../packages/codemode/src/index.ts"
@@ -111,6 +111,9 @@
 			],
 			"@dc99-tech/pi-codemode/declarations": [
 				"../../../packages/codemode/src/declarations.ts"
+			],
+			"@dc99-tech/pi-codemode/discovery": [
+				"../../../packages/codemode/src/discovery.ts"
 			],
 			"@dc99-tech/pi-codemode/portable": [
 				"../../../packages/codemode/src/portable.ts"
@@ -129,6 +132,9 @@
 			],
 			"@dc99-tech/pi-mcp": [
 				"../../../packages/mcp/src/index.ts"
+			],
+			"@dc99-tech/pi-mcp/config-schema": [
+				"../../../packages/mcp/src/config-schema.ts"
 			],
 			"@dc99-tech/pi-mcp/oauth": [
 				"../../../packages/mcp/src/oauth/index.ts"

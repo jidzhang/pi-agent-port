@@ -3,14 +3,9 @@
 // one host-lifetime object that runs Durable for the session's agent (`runtime.ts`).
 
 import { contribute, defineFacet } from "@dc99-tech/p4/v1";
-import {
-	HarnessPlugins,
-	HarnessSettings,
-	HeldThings,
-	SessionHarness,
-	SessionSettings,
-} from "@dc99-tech/p4/v1/worker";
+import { HarnessPlugins, HarnessSettings, HeldThings, SessionHarness, SessionSettings } from "@dc99-tech/p4/v1/worker";
 import { onlyContribution, pluginsByName, runSettings } from "./compose.ts";
+import { harnessPlugin } from "./plugin.ts";
 import { harnessRuntime } from "./runtime.ts";
 
 export default defineFacet((host) => {
@@ -20,5 +15,5 @@ export default defineFacet((host) => {
 	host.serve(SessionSettings, { compose: onlyContribution });
 	// The harness object is the one contributor.
 	host.serve(SessionHarness, { compose: (table) => table[0]?.value });
-	contribute(host, "harness.runtime", harnessRuntime);
+	contribute(host, harnessPlugin.id("runtime"), harnessRuntime);
 });

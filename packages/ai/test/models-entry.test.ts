@@ -1,6 +1,10 @@
 import { spawnSync } from "node:child_process";
+import * as nodeModule from "node:module";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+
+// Synchronous module hooks are Node 22.15+; Node 20.x cannot run the preload probe.
+const hasRegisterHooks = "registerHooks" in nodeModule;
 
 const packageRoot = fileURLToPath(new URL("..", import.meta.url));
 const sourceEntry = new URL("../src/models.ts", import.meta.url).href;
@@ -28,7 +32,7 @@ const preload = `data:text/javascript,${encodeURIComponent(`
 `)}`;
 
 describe("lightweight models entry", () => {
-	it.each([sourceEntry, "@dc99-tech/pi-ai/models"])(
+	it.skipIf(!hasRegisterHooks).each([sourceEntry, "@dc99-tech/pi-ai/models"])(
 		"runs a faux completion without TypeBox, catalogs, or SDKs through %s",
 		(entry) => {
 			const script = `

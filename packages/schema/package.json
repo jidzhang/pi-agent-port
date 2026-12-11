@@ -1,6 +1,6 @@
 {
 	"name": "@dc99-tech/pi-schema",
-	"version": "1.8.2",
+	"version": "1.9.1",
 	"description": "JSON Schema validation without eval: drafts 2020-12 and 7, compiled into plain closures",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -41,7 +41,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/jidzhang/pi-agent-port.git",
+		"url": "git+https://github.com/earendil-works/pi.git",
 		"directory": "packages/schema"
 	},
 	"engines": {

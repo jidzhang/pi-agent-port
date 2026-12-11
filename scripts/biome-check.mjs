@@ -5,8 +5,9 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { matchesGlob, posix } from "node:path";
+import { posix } from "node:path";
 import { MemoryFileSystem, main, Workspace } from "@biomejs/wasm-nodejs";
+import { minimatch } from "minimatch";
 
 const write = process.argv.includes("--write");
 
@@ -36,8 +37,8 @@ const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclud
 		for (const pattern of patterns) {
 			if (pattern.startsWith("!")) {
 				const glob = pattern.replace(/^!+/, "");
-				if (matchesGlob(path, glob) || matchesGlob(path, `${glob}/**`)) included = false;
-			} else if (matchesGlob(path, pattern)) {
+				if (minimatch(path, glob) || minimatch(path, `${glob}/**`)) included = false;
+			} else if (minimatch(path, pattern)) {
 				included = true;
 			}
 		}

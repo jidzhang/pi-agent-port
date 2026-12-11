@@ -67,7 +67,7 @@ function generateCatalog(cwd, outputDir, pretty = false) {
 	const generator = existsSync(join(cwd, "packages/ai/catalog/generate.ts"))
 		? "packages/ai/catalog/generate.ts"
 		: "packages/ai/scripts/generate-models.ts";
-	const args = [generator, "--strict", "--json-only", "--json-output", outputDir];
+	const args = ["--import", "jiti/register", generator, "--strict", "--json-only", "--json-output", outputDir];
 	if (pretty) args.push("--pretty");
 	run(process.execPath, args, { cwd, capture: true });
 }
@@ -99,10 +99,16 @@ function readThinkingCatalog(outputDir, provider) {
 }
 
 function generateThinkingCatalog(cwd, catalogPath, outputDir) {
-	run(process.execPath, ["scripts/generate-thinking-capabilities.mjs", catalogPath, outputDir], {
-		cwd,
-		capture: true,
-	});
+	run(
+		process.execPath,
+		[
+			join(cwd, "node_modules/jiti/lib/jiti-cli.mjs"),
+			"scripts/generate-thinking-capabilities.mjs",
+			catalogPath,
+			outputDir,
+		],
+		{ cwd, capture: true },
+	);
 }
 
 const THINKING_LEVEL_ORDER = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
