@@ -17,24 +17,7 @@ echo "==> [1/6] install dependencies (no lifecycle scripts)"
 npm install --ignore-scripts --no-audit --no-fund
 
 echo "==> [2/6] restore model data if missing"
-if [ ! -f packages/ai/src/providers/data/.manifest.json ]; then
-	echo "    extracting from published @dc99-tech/pi-ai tarball (needs network)"
-	# Absolute paths: the extract subshell cds into the temp dir, so relative DESTs would
-	# resolve against it ("../../$DEST" landed on the read-only filesystem root on Catalina).
-	DEST="$(pwd)/packages/ai/src/providers/data"
-	TMP_MODELDATA="$(mktemp -d "${TMPDIR:-/tmp}/pi-modeldata.XXXXXX")"
-	mkdir -p "$DEST"
-	AI_VERSION=$(node -p "require('./packages/ai/package.json').version")
-	(cd "$TMP_MODELDATA" && \
-		npm pack "@dc99-tech/pi-ai@$AI_VERSION" --silent >/dev/null && \
-		rm -rf package && tar xzf dc99-tech-pi-ai-*.tgz && \
-		cp -R package/dist/providers/data/. "$DEST/") || {
-		rm -rf "$TMP_MODELDATA"
-		echo "ERROR: could not fetch model data; check network and retry" >&2
-		exit 1
-	}
-	rm -rf "$TMP_MODELDATA"
-fi
+./scripts/restore-model-data.sh
 
 echo "==> [3/6] build: schema, tui, codemode, mcp"
 for p in schema tui codemode mcp; do

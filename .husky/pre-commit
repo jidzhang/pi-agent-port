@@ -42,7 +42,10 @@ fi
 # Restage files that were previously staged and may have been modified by formatting
 for file in $STAGED_FILES; do
   if [ -f "$file" ]; then
-    git add "$file"
+    # Best-effort: git-add refuses ignored paths (e.g. generated model data that
+    # is staged as a deletion), and aborting here would only lose a re-stage of
+    # formatting the checks above already applied.
+    git add "$file" 2>/dev/null || true
   fi
 done
 
