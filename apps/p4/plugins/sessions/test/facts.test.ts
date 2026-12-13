@@ -11,8 +11,9 @@ import { type Context, BACKGROUND_CONTEXT as context, type SessionId, type Thing
 import { Things } from "@dc99-tech/p4/v1/server";
 import { ids } from "@dc99-tech/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
-import { OwnAgent, type Report, type RunState } from "../contract.ts";
+import type { RunState } from "../contract.ts";
 import { FactsPublisher, factsOf, healFacts, sameFacts } from "../facts.ts";
+import { OwnAgent, type Report } from "../own.ts";
 import { asWorker, SESSIONS, type SessionsServer, sessionsServer } from "./sessions.ts";
 
 const ROW = {

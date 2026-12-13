@@ -26,11 +26,11 @@ import {
 import { NodeExecutionEnv } from "@dc99-tech/p4/v1/server";
 import { ids } from "@dc99-tech/p4/v1/testing";
 import type { SyncFileSystem } from "@dc99-tech/p4/v1/worker";
+import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
 import { type BackupStatus, BackupTargetId } from "../contract.ts";
 import { StoreUploads } from "../store-uploads.ts";
 import type { BackupUploader } from "../uploader.ts";
-import { storeWithWriter } from "./store-with-writer.ts";
 
 const backupTestPlugin = plugin("backup-test");
 

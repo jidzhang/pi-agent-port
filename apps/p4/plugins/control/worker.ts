@@ -19,7 +19,8 @@ import {
 	sleep,
 	union,
 } from "@dc99-tech/p4/v1";
-import { answered, chord, defineExtension, defineTool, HarnessPlugins, WorkerRuntime } from "@dc99-tech/p4/v1/worker";
+import { chord, defineExtension, WorkerRuntime } from "@dc99-tech/p4/v1/worker";
+import { answered, defineTool, HarnessPlugins } from "@dc99-tech/p4/v1/worker/harness";
 import { type AgentApplied, AgentPlugins, APPLIED } from "./agent-contract.ts";
 import { applyAnswer } from "./answer.ts";
 import { controlPlugin } from "./plugin.ts";

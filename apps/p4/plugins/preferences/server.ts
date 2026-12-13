@@ -1,10 +1,9 @@
 // Serves the preference registry and the signed-in person's effective value and writes.
 
-import { allow, checkValue, constant, defineFacet, deny } from "@dc99-tech/p4/v1";
+import { allow, checkValue, collectedByKey, constant, defineFacet, deny, type Preference } from "@dc99-tech/p4/v1";
 import { isJsonValue } from "@dc99-tech/p4/v1/server";
-import { collectedByKey } from "../things/collect.ts";
 import { Preferences } from "./contract.server.ts";
-import { MyPreferences, type Preference, PreferenceKey } from "./contract.ts";
+import { MyPreferences, PreferenceKey } from "./contract.ts";
 import { PreferenceStore, serveStore } from "./store.ts";
 
 export default defineFacet((host) => {

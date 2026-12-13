@@ -7,17 +7,18 @@
 // session's header items as for the main one. Its ⋯ archives it, or restores an archived one, with the reader's
 // Archive; stopping it is its composer's, as for the main one.
 
-import { type ConversationKey, type SessionId, withTicks } from "@dc99-tech/p4/v1";
+import { IconButton } from "@earendil-works/elanor-react";
+import { type SessionId, withTicks } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
 import {
 	ChevronLeftIcon,
 	ChevronRightIcon,
 	useAction,
 	useMessages,
-	useOpenConversation,
 	useWatch,
 	useWorkspace,
 } from "@dc99-tech/p4/v1/web";
-import { IconButton } from "@earendil-works/elanor-react";
+import { useOpenConversation } from "@dc99-tech/p4/v1/web/transcript";
 import { ArchiveMenu } from "./agent-list.tsx";
 import { useAgents } from "./agents.ts";
 import { messages } from "./messages.ts";

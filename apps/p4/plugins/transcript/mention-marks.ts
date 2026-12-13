@@ -10,8 +10,9 @@
 // chips changes; a failed ask keeps the marks and the answers as they were (a recheck cut short is owed: the next ask
 // asks about every chip). No `check`: nothing is asked, nothing marked.
 
-import { BACKGROUND_CONTEXT, MENTIONS_MAX, type MentionAvailability, withCancel } from "@dc99-tech/p4/v1";
 import { Composer } from "@earendil-works/elanor-react";
+import { BACKGROUND_CONTEXT, withCancel } from "@dc99-tech/p4/v1";
+import { MENTIONS_MAX, type MentionAvailability } from "@dc99-tech/p4/v1/mentions";
 import type { Message, MessageChip } from "./chips.tsx";
 import type { ComposerProps } from "./contract.web.ts";
 

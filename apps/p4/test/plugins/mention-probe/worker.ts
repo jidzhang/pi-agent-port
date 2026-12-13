@@ -2,7 +2,7 @@
 // as its id.
 
 import { defineFacet } from "@dc99-tech/p4/v1";
-import { mentionExpander } from "@dc99-tech/p4/v1/worker";
+import { mentionExpander } from "@dc99-tech/p4/v1/worker/mentions";
 import { PlanMention, SlowMention } from "./contract.ts";
 
 export default defineFacet((_host, self) => {

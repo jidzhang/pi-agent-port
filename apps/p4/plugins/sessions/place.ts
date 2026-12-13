@@ -3,20 +3,10 @@
 // agents' tools take it (`pi__sessions__session__edit`, the subagent tool's spawn and configure; `/v1/worker`), and its
 // resolution to a `Location` with the machine's name. The server's checks decide the rest (Work there).
 
-import {
-	type Ctx,
-	invalid,
-	type Location,
-	Machines,
-	nul,
-	obj,
-	opt,
-	type P4Principal,
-	type Static,
-	str,
-	union,
-} from "@dc99-tech/p4/v1";
-import type { SessionObjects } from "@dc99-tech/p4/v1/worker";
+import { type Ctx, invalid, nul, obj, opt, type P4Principal, type Static, str, union } from "@dc99-tech/p4/v1";
+import { Machines } from "@dc99-tech/p4/v1/environments";
+import type { Location } from "@dc99-tech/p4/v1/harness";
+import type { SessionObjects } from "@dc99-tech/p4/v1/worker/harness";
 
 /** Where an agent asks to work: a full path and a machine's id or name (left out: the one it works on); `null`: nowhere. */
 export const PlaceInput = union([

@@ -6,14 +6,8 @@
 import { connect, type Socket } from "node:net";
 import { join } from "node:path";
 import { contribute, defineFacet, plugin, until, untilAborted } from "@dc99-tech/p4/v1";
-import {
-	defineExtension,
-	defineTask,
-	HarnessPlugins,
-	ROOT_CONVERSATION_ID,
-	SessionHarness,
-	WorkerRuntime,
-} from "@dc99-tech/p4/v1/worker";
+import { defineExtension, defineTask, ROOT_CONVERSATION_ID, WorkerRuntime } from "@dc99-tech/p4/v1/worker";
+import { HarnessPlugins, SessionHarness } from "@dc99-tech/p4/v1/worker/harness";
 
 /** The maker of the fixture's names. */
 const runnerTestJoiningPlugin = plugin("p4-runner-test-joining");

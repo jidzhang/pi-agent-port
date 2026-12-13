@@ -5,7 +5,10 @@
 // Its deletion reaches the plugin through the source (`gone`).
 
 import { bool, contribute, type FacetHost, method, obj, type P4Principal } from "@dc99-tech/p4/v1";
-import { McpServerId, McpServerKind, McpSignInSources, makeThing, RadiusAccess, Things } from "@dc99-tech/p4/v1/server";
+import { McpServerId, McpServerKind } from "@dc99-tech/p4/v1/mcp";
+import { makeThing, Things } from "@dc99-tech/p4/v1/server";
+import { McpSignInSources } from "@dc99-tech/p4/v1/server/mcp";
+import { RadiusAccess } from "./contract.server.ts";
 import { FIRST_KEPT, Kept, keepOne } from "./kept-thing.ts";
 import { messages } from "./messages.ts";
 import { radiusPlugin } from "./plugin.ts";

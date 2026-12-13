@@ -10,7 +10,8 @@
 // dotted (`dotted`), as in `search.ts`; otherwise the daemon's order.
 
 import { awaitWithContext, BACKGROUND_CONTEXT, type Context } from "@dc99-tech/p4/v1";
-import type { ExecutionEnv, FileError, MachineHost, Result } from "@dc99-tech/p4/v1/server";
+import type { ExecutionEnv, FileError, Result } from "@dc99-tech/p4/v1/server";
+import type { MachineHost } from "@dc99-tech/p4/v1/server/environments";
 import type { FilesFound } from "./contract.ts";
 import { dotted } from "./dotted.ts";
 import { must } from "./places.ts";

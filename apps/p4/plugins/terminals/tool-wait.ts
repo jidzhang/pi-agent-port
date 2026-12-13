@@ -4,7 +4,7 @@
 // as `ignoreCase`.
 
 import { bool, described, invalid, num, oneOf, opt, str } from "@dc99-tech/p4/v1";
-import type { TerminalWait } from "./contract.ts";
+import type { TerminalWait } from "./own.ts";
 
 /** A tool's wait arguments, as its parameters declare them (`WAIT_FIELDS`). */
 export type WaitArgs = {

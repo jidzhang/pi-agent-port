@@ -14,7 +14,7 @@
 // change, and of a loading bound passing.
 
 import type { Context, NativeWatchable } from "@dc99-tech/p4/v1";
-import type { Holding } from "@dc99-tech/p4/v1/worker";
+import type { Holding } from "./contract.worker.ts";
 import { follow } from "./follow.ts";
 
 /** One reference of a pair. */

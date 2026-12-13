@@ -4,13 +4,11 @@
 // calls `onClose`, which is the owner's `sheet.close()`: the frame never closes itself, the owner's `useSheet` decides,
 // so Back and the close button are one path.
 
-import { CloseIcon, useNarrowViewport } from "@dc99-tech/p4/v1/web";
 import { Drawer, IconButton, Modal, Stack } from "@earendil-works/elanor-react";
+import { thingsMessages as messages } from "@dc99-tech/p4/v1";
+import { CloseIcon, type SheetFrameProps, useMessageText, useNarrowViewport } from "@dc99-tech/p4/v1/web";
 import type { ComponentType, ReactElement, ReactNode } from "react";
-import type { SheetFrameProps } from "./contract.web.ts";
-import { messages } from "./messages.ts";
 import styles from "./sheet-frame.module.css";
-import { useMessageText } from "./texts.ts";
 
 /** A sheet's frame: a modal on a wide viewport, a full-screen drawer on a phone. */
 export function FramedSheet({ title, onClose, children }: SheetFrameProps) {

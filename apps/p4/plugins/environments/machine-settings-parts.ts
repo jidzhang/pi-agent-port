@@ -5,9 +5,10 @@
 // person its own objects don't admit. Through `/v1/web`: a machine kind's web facet and a contributing plugin's import
 // it from there.
 
-import type { ComposeContext, MachineId, RegistryTable, WorkspaceId } from "@dc99-tech/p4/v1";
+import type { ComposeContext, RegistryTable, WorkspaceId } from "@dc99-tech/p4/v1";
 import { useRegistry } from "@dc99-tech/p4/v1/web";
 import { type ComponentType, createElement, Fragment } from "react";
+import type { MachineId } from "./contract.ts";
 import { environmentsPlugin } from "./plugin.ts";
 
 /** What a machine's Settings part hands each added part. */

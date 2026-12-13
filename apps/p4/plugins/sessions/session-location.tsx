@@ -12,14 +12,9 @@
 // desktop, a sheet on a phone that Back closes first): the machine and the folder as settings rows, the full path
 // under them. Nothing while it loads, for a session working nowhere, or a reader not let in on its agent thing.
 
-import {
-	type ConversationKey,
-	type FolderPath,
-	type Location,
-	type SessionId,
-	ThisDevice,
-	withTicks,
-} from "@dc99-tech/p4/v1";
+import { type FolderPath, type SessionId, withTicks } from "@dc99-tech/p4/v1";
+import { ThisDevice } from "@dc99-tech/p4/v1/environments";
+import type { ConversationKey, Location } from "@dc99-tech/p4/v1/harness";
 import {
 	ComputerIcon,
 	ErrorLine,
@@ -29,11 +24,11 @@ import {
 	RowList,
 	RowNote,
 	useAction,
-	useMachines,
 	useMessages,
 	useThings,
 	ValueRow,
 } from "@dc99-tech/p4/v1/web";
+import { useMachines } from "@dc99-tech/p4/v1/web/environments";
 import { LocationPicker } from "./contract.web.ts";
 import { useConversationLocation } from "./conversation-location.ts";
 import { HOME, shortened, useHome } from "./location-words.tsx";

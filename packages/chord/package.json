@@ -1,7 +1,7 @@
 {
 	"name": "@dc99-tech/chord",
 	"private": true,
-	"version": "1.9.1",
+	"version": "1.10.0",
 	"description": "Object runtime for apps across processes: contracts, documents, a store, links, plugins with hot reload, HTTP, workers, web and terminal clients",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -168,11 +168,11 @@
 		"directory": "packages/chord"
 	},
 	"engines": {
-		"node": ">=22.19.0"
+		"node": ">=20.10.0"
 	},
 	"dependencies": {
-		"@dc99-tech/pi-schema": "1.9.1",
-		"@dc99-tech/pi-telemetry": "1.9.1"
+		"@dc99-tech/pi-schema": "1.10.0",
+		"@dc99-tech/pi-telemetry": "1.10.0"
 	},
 	"peerDependencies": {
 		"esbuild": "^0.28.2",

@@ -8,9 +8,9 @@
 // (Use only) sees none of it: all of it is Edit's. Then, for everyone, what other plugins add to every machine's
 // Settings (`MachineSettingsExtras`). One column, desktop and phone alike.
 
+import { Button, Heading, Stack, Text } from "@earendil-works/elanor-react";
 import { type WithTicks, withTicks } from "@dc99-tech/p4/v1";
 import {
-	MachineSettingsExtras,
 	type ThingSettingsProps,
 	useAction,
 	useHeld,
@@ -19,11 +19,12 @@ import {
 	useMessageText,
 	useWatch,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Heading, Stack, Text } from "@earendil-works/elanor-react";
+import { MachineSettingsExtras } from "@dc99-tech/p4/v1/web/environments";
 import { useRef, useState } from "react";
 import { type AddressDraft, AddressFields, addressOf } from "./address-fields.tsx";
-import { type SignInView, type SshAddress, SshDraft, type SshHost, type TestArgs } from "./contract.ts";
+import type { SignInView, SshAddress, SshHost } from "./contract.ts";
 import { messages } from "./messages.ts";
+import { SshDraft, type TestArgs } from "./own.ts";
 import { freshSignIn, PublicKey, readySignIn, SignInFields, signInComplete } from "./sign-in-fields.tsx";
 import { Details, TestPanel } from "./test-panel.tsx";
 

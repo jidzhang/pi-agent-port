@@ -7,7 +7,7 @@
 // harness closes, or the waiter's context ends (also before it waited).
 
 import type { Context, ThingId } from "@dc99-tech/p4/v1";
-import type { GivenAnswer, HeldThing } from "@dc99-tech/p4/v1/worker";
+import type { GivenAnswer, HeldThing } from "./harness-part.ts";
 
 /** The things of `kind`'s give whose extension is installed now; `undefined`: none is. */
 export type InstalledGive = (kind: string) => readonly HeldThing[] | undefined;

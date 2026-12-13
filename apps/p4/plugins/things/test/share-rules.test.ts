@@ -7,10 +7,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import "@dc99-tech/p4/v1";
-import type { Rung, ShareRow, ThingListRow } from "@dc99-tech/p4/v1";
+import type { KindView, Rung, ShareRow, ThingListRow } from "@dc99-tech/p4/v1";
 import { ids } from "@dc99-tech/p4/v1/testing";
 import { previewLines } from "../invite-preview.ts";
-import type { KindView } from "../kinds-view.ts";
 import { hereFirst, inheritedChoice, isHere, leavingOnPrivate, shareOrder } from "../share-order.ts";
 
 const P = ids.workspace("p");

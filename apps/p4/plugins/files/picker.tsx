@@ -16,7 +16,8 @@
 // notes. Its own sheet (`SheetFrame`: a full-screen sheet on a phone, a modal on a desktop) unless the caller's
 // popover or sheet holds it.
 
-import { BACKGROUND_CONTEXT, withCancel } from "@dc99-tech/p4/v1";
+import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
+import { BACKGROUND_CONTEXT, matchesWords, withCancel } from "@dc99-tech/p4/v1";
 import {
 	CheckIcon,
 	ChevronRightIcon,
@@ -25,7 +26,6 @@ import {
 	DescriptionIcon,
 	FolderIcon,
 	LinkIcon,
-	matchesWords,
 	SheetFrame,
 	useErrorText,
 	useHeldOutcome,
@@ -34,7 +34,6 @@ import {
 	useRefState,
 	useSheet,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Input, Stack, Text } from "@earendil-works/elanor-react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { type FileEntry, Files, type FilesCursor } from "./contract.ts";
 import type { BrowseProps, PickerProps } from "./contract.web.ts";

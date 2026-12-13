@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, SIGN_IN_STORAGE, type SignInId } from "@dc99-tech/p4/v1";
-import { SignIns } from "@dc99-tech/p4/v1/server";
+import { SignIns } from "@dc99-tech/p4/v1/server/sign-in";
 import { BROWSER_SKIP, DESKTOP, ids, type OpenedPage, openPage } from "@dc99-tech/p4/v1/testing";
 
 const TOKEN = `localStorage.getItem(${JSON.stringify(SIGN_IN_STORAGE)})`;

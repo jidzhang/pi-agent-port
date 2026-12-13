@@ -11,20 +11,12 @@
 // it there with the focus, or closes it when open; then the gear (the session's settings sheet, in the app). No model
 // chip: the composer's pickers are the one place to see and set the model.
 
-import type { ConversationKey, SessionId, Workspace } from "@dc99-tech/p4/v1";
-import {
-	ChatBubbleIcon,
-	markOf,
-	type RowStatus,
-	SessionLocation,
-	SessionMark,
-	SubagentTitle,
-	type ThingHold,
-	useMessageText,
-	useWatch,
-	WorkspaceTitle,
-} from "@dc99-tech/p4/v1/web";
 import { IconButton, Tooltip } from "@earendil-works/elanor-react";
+import type { SessionId, Workspace } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
+import { ChatBubbleIcon, type ThingHold, useMessageText, useWatch, WorkspaceTitle } from "@dc99-tech/p4/v1/web";
+import { markOf, type RowStatus, SessionLocation, SessionMark } from "@dc99-tech/p4/v1/web/sessions";
+import { SubagentTitle } from "@dc99-tech/p4/v1/web/subagents";
 import { type ReactNode, useContext } from "react";
 import styles from "./coding.module.css";
 import { MainHeader } from "./main-header.tsx";

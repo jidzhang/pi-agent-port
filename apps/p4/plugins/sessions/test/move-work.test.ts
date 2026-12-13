@@ -4,7 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ConversationKey, BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
 import { ids, ROOT_CONVERSATION } from "@dc99-tech/p4/v1/testing";
 import { moveWork } from "../move-work.ts";
 

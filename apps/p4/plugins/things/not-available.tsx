@@ -2,10 +2,9 @@
 // "Fewer ticks"): a lock and one neutral line, naming nothing (no name, kind or icon of the target reaches the page);
 // and the line for a person or group no view is registered for.
 
-import { LockIcon } from "@dc99-tech/p4/v1/web";
 import { EmptyState } from "@earendil-works/elanor-react";
-import { messages } from "./messages.ts";
-import { useMessageText } from "./texts.ts";
+import { thingsMessages as messages } from "@dc99-tech/p4/v1";
+import { LockIcon, useMessageText } from "@dc99-tech/p4/v1/web";
 
 /** The neutral "Not available" state, with its lock. */
 export function NotAvailable() {

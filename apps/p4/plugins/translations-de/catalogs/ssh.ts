@@ -1,7 +1,7 @@
 // German catalog for pi.ssh.
 
 import type { MessagesOf, Translation } from "@dc99-tech/p4/v1";
-import type { messages } from "../../ssh/messages.ts";
+import type { messages } from "@dc99-tech/p4/v1/ssh";
 
 export const catalog = {
 	namespace: "pi.ssh",

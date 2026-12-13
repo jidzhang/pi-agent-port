@@ -4,9 +4,7 @@
 import assert from "node:assert/strict";
 import { BACKGROUND_CONTEXT as context, type ThingId, until } from "@dc99-tech/p4/v1";
 import { OneThing } from "@dc99-tech/p4/v1/server";
-import { ids } from "@dc99-tech/p4/v1/testing";
-import { within } from "../../../test/until.ts";
-import type { PageWorld } from "../../things/test/page-world.ts";
+import { ids, type PageWorld, within } from "@dc99-tech/p4/v1/testing";
 import { CODING_TOOLS, type CodingTool, type CodingToolsId, CodingToolsKind } from "../contract.ts";
 import { CodingToolsStore } from "../server.ts";
 

@@ -2,34 +2,32 @@
 // column, the label at the start, the end); the file's head there says what each row is. The things plugin's own
 // views draw these directly.
 
+import { Checkbox, IconButton, Input, Menu, Switch } from "@earendil-works/elanor-react";
 import { QUERY_MAX } from "@dc99-tech/p4/v1";
 import {
+	type ActionRowProps,
 	CheckIcon,
+	type CheckRowProps,
 	ChevronRightIcon,
+	type ChoiceRowProps,
+	type InputRowProps,
+	type More,
 	MoreHorizIcon,
+	type PickOption,
+	type PickRowProps,
+	type RowData,
+	type RowListProps,
+	type RowNoteProps,
+	type SearchFieldProps,
+	type SwitchRowProps,
+	type TextRowProps,
 	useLinkHref,
 	useNarrowViewport,
 	usePopup,
+	type ValueRowProps,
 } from "@dc99-tech/p4/v1/web";
-import { Checkbox, IconButton, Input, Menu, Switch } from "@earendil-works/elanor-react";
 import { type ComponentType, type CSSProperties, type ReactNode, useId, useState } from "react";
 import { SmallSheet } from "./row-sheet.tsx";
-import type {
-	ActionRowProps,
-	CheckRowProps,
-	ChoiceRowProps,
-	InputRowProps,
-	More,
-	PickOption,
-	PickRowProps,
-	RowData,
-	RowListProps,
-	RowNoteProps,
-	SearchFieldProps,
-	SwitchRowProps,
-	TextRowProps,
-	ValueRowProps,
-} from "./row-tokens.ts";
 import styles from "./rows.module.css";
 
 /** A list of rows. */

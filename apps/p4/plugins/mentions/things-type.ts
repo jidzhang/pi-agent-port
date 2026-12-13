@@ -17,7 +17,7 @@ import {
 	type Reference,
 	type ThingKind,
 } from "@dc99-tech/p4/v1";
-import { getThing } from "@dc99-tech/p4/v1/worker";
+import { getThing } from "@dc99-tech/p4/v1/worker/harness";
 import type { ImageContent, TextContent } from "@dc99-tech/pi-ai";
 import { defineMentionType } from "./contract.ts";
 import { type Availability, type Budget, mentionExpander } from "./contract.worker.ts";

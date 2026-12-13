@@ -7,13 +7,14 @@
 // trigger reads only the chosen place (its hold's info); the list is held only while it shows, so the places below the
 // root and their changes reach the page only then.
 
-import { type KindName, Pi, SessionWorkspace, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { Button, Stack } from "@earendil-works/elanor-react";
+import { type KindName, matchesWords, Pi, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { SessionWorkspace } from "@dc99-tech/p4/v1/sessions";
 import {
 	CheckIcon,
 	ChoiceList,
 	ChoiceRow,
 	KeyboardArrowDownIcon,
-	matchesWords,
 	PickerShell,
 	SearchField,
 	useKindIcon,
@@ -23,7 +24,6 @@ import {
 	useWatch,
 	useWorkspace,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Stack } from "@earendil-works/elanor-react";
 import { useMemo, useState } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

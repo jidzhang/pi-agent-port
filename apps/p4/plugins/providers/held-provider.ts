@@ -7,9 +7,18 @@
 // `authorize` gives at that request (as the agent: Use taken back refuses the next request; the value lives in memory
 // for that request only). A model no longer held is refused, never sent.
 
-import { type Api, BACKGROUND_CONTEXT, type KindName, type Model, PluginError, type Provider } from "@dc99-tech/p4/v1";
-import { type InterfaceHeld, lazyStream } from "@dc99-tech/p4/v1/worker";
-import { type ModelProviderV1, NOT_OFFERED, type ProviderId } from "./contract.ts";
+import {
+	type Api,
+	BACKGROUND_CONTEXT,
+	type KindName,
+	type Model,
+	PluginError,
+	type Provider,
+} from "@dc99-tech/p4/v1";
+import { lazyStream } from "@dc99-tech/p4/v1/worker";
+import type { InterfaceHeld } from "@dc99-tech/p4/v1/worker/harness";
+import type { ModelProviderV1, ProviderId } from "./contract.ts";
+import { NOT_OFFERED } from "./own.ts";
 
 /** What a held provider reads of the session: its definitions now, and its kind's request code (loaded once). */
 export type ProviderSource = {

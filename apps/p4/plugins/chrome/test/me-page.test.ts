@@ -10,7 +10,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, type PersonId, SIGN_IN_STORAGE } from "@dc99-tech/p4/v1";
-import { SignIns } from "@dc99-tech/p4/v1/server";
+import { SignIns } from "@dc99-tech/p4/v1/server/sign-in";
 import { BROWSER_SKIP, DESKTOP, PHONE } from "@dc99-tech/p4/v1/testing";
 import { chromePage, ERROR_TEXT, ownerPage, SIGN_OUT_FAILED } from "./chrome-page.ts";
 

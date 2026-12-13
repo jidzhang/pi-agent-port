@@ -5,7 +5,8 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { contribute, defineFacet, NotesKind, type PluginName, plugin, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { contribute, defineFacet, type PluginName, plugin, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { NotesKind } from "@dc99-tech/p4/v1/notes";
 import { makeThing, ServerCommands, ServerRuntime, Things } from "@dc99-tech/p4/v1/server";
 
 export default defineFacet((host) => {

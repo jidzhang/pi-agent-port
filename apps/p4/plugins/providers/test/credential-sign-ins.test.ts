@@ -6,13 +6,18 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, type JsonValue, type Provider, until } from "@dc99-tech/p4/v1";
-import { ids } from "@dc99-tech/p4/v1/testing";
+import {
+	BACKGROUND_CONTEXT as context,
+	defineFacet,
+	type JsonValue,
+	type Provider,
+	until,
+} from "@dc99-tech/p4/v1";
+import { type Attempt, type AttemptId, flowOf } from "@dc99-tech/p4/v1/auth";
+import { CredentialFlows, CredentialSignIns } from "@dc99-tech/p4/v1/server/auth";
+import { ids, refused, within } from "@dc99-tech/p4/v1/testing";
 import { fauxProvider } from "@dc99-tech/p4/v1/worker";
-import { within } from "../../../test/until.ts";
-import { refused } from "../../things/test/kind-server.ts";
-import { CredentialFlows, CredentialSignIns } from "../contract.server.ts";
-import { type Attempt, type AttemptId, BUILT_IN_MODEL_PROVIDERS, flowOf } from "../contract.ts";
+import { BUILT_IN_MODEL_PROVIDERS } from "../contract.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";
 

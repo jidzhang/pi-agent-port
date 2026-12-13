@@ -5,17 +5,12 @@
 // object owns and closes at its end.
 
 import { contribute, defineFacet } from "@dc99-tech/p4/v1";
-import {
-	chord,
-	MachineEnvs,
-	openProcess,
-	piEnvDaemons,
-	RemoteExecutionEnv,
-	sshConnection,
-	thingHarness,
-} from "@dc99-tech/p4/v1/worker";
-import { SshHost, type SshHostId, SshTargets } from "./contract.ts";
+import { chord, openProcess, piEnvDaemons, RemoteExecutionEnv, sshConnection } from "@dc99-tech/p4/v1/worker";
+import { MachineEnvs } from "@dc99-tech/p4/v1/worker/environments";
+import { thingHarness } from "@dc99-tech/p4/v1/worker/harness";
+import { SshHost, type SshHostId } from "./contract.ts";
 import { HostConnections } from "./host-connections.ts";
+import { SshTargets } from "./own.ts";
 import { sshPlugin } from "./plugin.ts";
 
 export default defineFacet((host, self) => {

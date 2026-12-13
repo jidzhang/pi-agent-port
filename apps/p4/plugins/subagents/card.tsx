@@ -5,8 +5,9 @@
 // host's `useOpenConversation`); plain text while the call runs, for a result that keeps none, or where no host opens
 // conversations.
 
-import type { ConversationKey } from "@dc99-tech/p4/v1";
-import { type ToolCall, type ToolCard, useMessages, useOpenConversation } from "@dc99-tech/p4/v1/web";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
+import { useMessages } from "@dc99-tech/p4/v1/web";
+import { type ToolCall, type ToolCard, useOpenConversation } from "@dc99-tech/p4/v1/web/transcript";
 import { wordsOf } from "./card-words.ts";
 import { messages } from "./messages.ts";
 import styles from "./subagents.module.css";

@@ -6,6 +6,7 @@
 // list, its ⋯ the row's one sheet: the rows open through a view host of its own around them; anything else a row
 // opens (a Settings face) goes to the page's host. Settings' Here stays the place to manage them.
 
+import { Button, Popover } from "@earendil-works/elanor-react";
 import type { ManagedRow, SessionId, WorkspaceId } from "@dc99-tech/p4/v1";
 import {
 	HereRows,
@@ -15,13 +16,12 @@ import {
 	useMessages,
 	useNarrowViewport,
 	usePopup,
-	useSessionSide,
 	useSheet,
 	useViewHost,
 	type ViewHost,
 	ViewHostProvider,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Popover } from "@earendil-works/elanor-react";
+import { useSessionSide } from "@dc99-tech/p4/v1/web/transcript";
 import { useMemo } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

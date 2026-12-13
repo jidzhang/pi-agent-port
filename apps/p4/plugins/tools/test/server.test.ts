@@ -9,9 +9,8 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, withTicks } from "@dc99-tech/p4/v1";
-import { ids } from "@dc99-tech/p4/v1/testing";
+import { ids, refused } from "@dc99-tech/p4/v1/testing";
 import { eventually } from "../../../test/until.ts";
-import { refused } from "../../things/test/kind-server.ts";
 import { CodingToolsStore } from "../server.ts";
 import { seeded, stored, switchOff, type ToolsWorld, toolsWorld } from "./tools-world.ts";
 

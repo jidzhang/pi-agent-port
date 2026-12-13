@@ -8,26 +8,27 @@
 // keeps its screen until removed. No terminal: one New (`empty-pane.tsx`). The pane says when the session works nowhere,
 // and shows a refused hold's or an action's refusal.
 
+import { Text } from "@earendil-works/elanor-react";
 import type { ConnectionState, Reference, SessionId } from "@dc99-tech/p4/v1";
 import {
 	ConfirmSheet,
 	ErrorLine,
-	type SidePartProps,
 	useErrorText,
 	useHeldOutcome,
 	useLive,
-	useMachines,
 	useMessages,
 	useNarrowViewport,
 	useRefState,
 	useWatch,
 	type ViewRoute,
 } from "@dc99-tech/p4/v1/web";
-import { Text } from "@earendil-works/elanor-react";
+import { useMachines } from "@dc99-tech/p4/v1/web/environments";
+import type { SidePartProps } from "@dc99-tech/p4/v1/web/transcript";
 import { useRef, useState } from "react";
-import { type TerminalId, type TerminalRow, Terminals } from "./contract.ts";
+import type { TerminalId } from "./contract.ts";
 import { EmptyPane } from "./empty-pane.tsx";
 import { messages } from "./messages.ts";
+import { type TerminalRow, Terminals } from "./own.ts";
 import styles from "./pane.module.css";
 import { usePaneControls } from "./pane-controls.ts";
 import { useSessionWhere } from "./session-location.ts";

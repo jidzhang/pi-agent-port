@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, type PersonId, SIGN_IN_STORAGE } from "@dc99-tech/p4/v1";
-import { SignIns } from "@dc99-tech/p4/v1/server";
+import { SignIns } from "@dc99-tech/p4/v1/server/sign-in";
 import { BROWSER_SKIP, Browser, DESKTOP, type OpenedPage, PHONE } from "@dc99-tech/p4/v1/testing";
 import { Theme } from "../preferences.ts";
 import { chromePage } from "./chrome-page.ts";

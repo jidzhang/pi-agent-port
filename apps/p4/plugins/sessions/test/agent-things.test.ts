@@ -5,10 +5,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, until } from "@dc99-tech/p4/v1";
-import { ids } from "@dc99-tech/p4/v1/testing";
-import { within } from "../../../test/until.ts";
-import { DEVICES, Device, Local } from "../../things/test/devices.ts";
-import { AgentThings } from "../contract.ts";
+import { ids, within } from "@dc99-tech/p4/v1/testing";
+import { DEVICES, Device, Local } from "../../../test/things/devices.ts";
+import { AgentThings } from "../own.ts";
 import { type SessionsServer, sessionsServer } from "./sessions.ts";
 
 let s: SessionsServer;

@@ -5,8 +5,6 @@
 // `SshDraft` stages them, each under a one-time handle (`readySignIn`), never in a make's input or a method's argument.
 // Shared by the Make form and Settings' Sign-in section.
 
-import type { Context, Reference } from "@dc99-tech/p4/v1";
-import { useMe, useMessages } from "@dc99-tech/p4/v1/web";
 import {
 	Button,
 	Checkbox,
@@ -20,8 +18,11 @@ import {
 	Text,
 	TextArea,
 } from "@earendil-works/elanor-react";
-import type { SignInChoice, SshDraft, TestArgs } from "./contract.ts";
+import type { Context, Reference } from "@dc99-tech/p4/v1";
+import { useMe, useMessages } from "@dc99-tech/p4/v1/web";
+import type { SignInChoice } from "./contract.ts";
 import { messages } from "./messages.ts";
+import type { SshDraft, TestArgs } from "./own.ts";
 
 /** A staged key: its handle, public key, type and fingerprint. */
 export type StagedKey = {

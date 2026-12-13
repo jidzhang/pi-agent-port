@@ -6,11 +6,11 @@
 // A person below Editor sees none of it. Then, for everyone, what other plugins add to every machine's Settings
 // (`MachineSettingsExtras`). One column, desktop and phone alike.
 
+import { InlineCode, Text } from "@earendil-works/elanor-react";
 import { BACKGROUND_CONTEXT, formatTime, withTicks } from "@dc99-tech/p4/v1";
 import {
 	ActionRow,
 	ConfirmSheet,
-	MachineSettingsExtras,
 	RowHeading,
 	RowList,
 	RowNote,
@@ -22,10 +22,11 @@ import {
 	useWatch,
 	ValueRow,
 } from "@dc99-tech/p4/v1/web";
-import { InlineCode, Text } from "@earendil-works/elanor-react";
+import { MachineSettingsExtras } from "@dc99-tech/p4/v1/web/environments";
 import { useEffect, useState } from "react";
-import { type ListedMachine, type RadiusMachine, RadiusMachines } from "./contract.ts";
+import type { ListedMachine, RadiusMachine } from "./contract.ts";
 import { messages } from "./messages.ts";
+import { RadiusMachines } from "./own.ts";
 import { ProblemNotice } from "./problem-notice.tsx";
 import styles from "./settings.module.css";
 

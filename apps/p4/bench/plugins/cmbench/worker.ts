@@ -9,40 +9,41 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import {
-	AgentKind,
 	type Context,
 	constant,
 	contribute,
-	conversationKey,
 	defineFacet,
 	idOf,
-	type ModelId,
 	obj,
-	type ProviderId,
 	str,
 	type ThingId,
 	ThingsList,
 	until,
 	Workspace,
 } from "@dc99-tech/p4/v1";
+import { conversationKey } from "@dc99-tech/p4/v1/harness";
+import type { ModelId, ProviderId } from "@dc99-tech/p4/v1/providers";
+import { AgentKind } from "@dc99-tech/p4/v1/sessions";
 import {
 	type Conversation,
-	defineTool,
 	fauxAssistantMessage,
 	fauxProvider,
 	fauxText,
 	fauxToolCall,
+	ROOT_CONVERSATION_ID,
+	WorkerRuntime,
+} from "@dc99-tech/p4/v1/worker";
+import {
+	defineTool,
 	type HeldThing,
 	HeldThings,
 	type Holding,
 	type OpenHarness,
-	ROOT_CONVERSATION_ID,
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
 	thingTools,
-	WorkerRuntime,
-} from "@dc99-tech/p4/v1/worker";
+} from "@dc99-tech/p4/v1/worker/harness";
 import { CmBench } from "./contract.ts";
 import { cmbenchPlugin } from "./plugin.ts";
 import { scriptGave, textOf } from "./result.ts";

@@ -16,19 +16,17 @@
 // - Discovery's problems, and the last apply (its sheet: each step's hosts and their outcome) after the list.
 // Anyone but an owner sees nothing (the object admits only an owner, so nobody else holds it).
 
-import {
-	type ApplyRecord,
-	type ControlPlugins,
-	failingPlugins,
-	type HostFailures,
-	type PluginMarks,
-	type PluginPath,
-	type PluginRow,
-	type PluginState,
-	pluginState,
-	type Reference,
-	type RunningHost,
+import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
+import type {
+	ApplyRecord,
+	HostFailures,
+	PluginMarks,
+	PluginPath,
+	PluginRow,
+	Reference,
+	RunningHost,
 } from "@dc99-tech/p4/v1";
+import { type ControlPlugins, failingPlugins, type PluginState, pluginState } from "@dc99-tech/p4/v1/control";
 import {
 	ConfirmSheet,
 	ErrorLine,
@@ -48,7 +46,6 @@ import {
 	ValueRow,
 	WarningIcon,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Heading, InlineCode, Stack, Text } from "@earendil-works/elanor-react";
 import { type ComponentType, useState } from "react";
 import { messages } from "./messages.ts";
 import { PLUGINS_PAGE, useOwnerPlugins, usePluginsChip } from "./plugins-chip.tsx";

@@ -8,7 +8,8 @@
 // Sign out for this browser's, End for another's (that sign-in's links close). Between their groups and the sign-ins,
 // the editors contributed to `PreferenceViews` (target §16), each under its title. Only they see it.
 
-import { type Context, type MySignIn, MySignIns } from "@dc99-tech/p4/v1";
+import type { Context } from "@dc99-tech/p4/v1";
+import { type MySignIn, MySignIns } from "@dc99-tech/p4/v1/sign-in";
 import {
 	ActionRow,
 	ComputerIcon,
@@ -17,8 +18,6 @@ import {
 	PersonDetails,
 	PersonIcon,
 	PersonName,
-	PreferenceViews,
-	pageSignIn,
 	RowHeading,
 	RowList,
 	RowNote,
@@ -33,6 +32,8 @@ import {
 	useWatch,
 	ValueRow,
 } from "@dc99-tech/p4/v1/web";
+import { PreferenceViews } from "@dc99-tech/p4/v1/web/preferences";
+import { pageSignIn } from "@dc99-tech/p4/v1/web/sign-in";
 import { useState } from "react";
 
 import styles from "./me-page.module.css";

@@ -1,7 +1,7 @@
 // German catalog for pi.notes.
 
 import { formatTime, type MessagesOf, type Translation } from "@dc99-tech/p4/v1";
-import type { messages } from "../../notes/messages.ts";
+import type { messages } from "@dc99-tech/p4/v1/notes";
 
 const WRITTEN: Intl.DateTimeFormatOptions = { dateStyle: "medium", timeStyle: "short" };
 

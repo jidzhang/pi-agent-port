@@ -5,8 +5,9 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, withCancel } from "@dc99-tech/p4/v1";
-import { type SessionObjects, withChordHost } from "@dc99-tech/p4/v1/worker";
-import { within } from "../../../test/until.ts";
+import { within } from "@dc99-tech/p4/v1/testing";
+import { withChordHost } from "@dc99-tech/p4/v1/worker";
+import type { SessionObjects } from "@dc99-tech/p4/v1/worker/harness";
 import { BUILT_IN_MODEL_PROVIDERS } from "../contract.ts";
 import { ModelsInUse } from "../models-in-use.ts";
 import { modelsTool } from "../tools.ts";

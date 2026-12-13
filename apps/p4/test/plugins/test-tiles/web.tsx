@@ -2,7 +2,8 @@
 // page it draws, as a launcher shows them.
 
 import { defineFacet, Translations } from "@dc99-tech/p4/v1";
-import { AppsIcon, AppTiles, appView, useComponent, usePageView } from "@dc99-tech/p4/v1/web";
+import { AppsIcon, appView, useComponent, usePageView } from "@dc99-tech/p4/v1/web";
+import { AppTiles } from "@dc99-tech/p4/v1/web/chrome";
 import { testTilesPlugin } from "./plugin.ts";
 
 /** The app's title, a catalog of its own, so a page that renders it (the switcher) reports nothing. */

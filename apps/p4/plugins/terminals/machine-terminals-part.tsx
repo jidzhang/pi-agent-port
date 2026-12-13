@@ -5,10 +5,11 @@
 // Each row: its number and name, then where it opened and since when, or how it ended; Kill unless read only, asking
 // first. Nothing for a person the object doesn't admit (no Use on the machine), or while it loads.
 
-import { formatTime, type MachineId, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { Button, Link } from "@earendil-works/elanor-react";
+import { formatTime, type WorkspaceId } from "@dc99-tech/p4/v1";
+import type { MachineId } from "@dc99-tech/p4/v1/environments";
 import {
 	ConfirmSheet,
-	type MachineSettingsPartProps,
 	RowHeading,
 	RowList,
 	RowNote,
@@ -22,12 +23,12 @@ import {
 	useWatch,
 	ValueRow,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Link } from "@earendil-works/elanor-react";
+import type { MachineSettingsPartProps } from "@dc99-tech/p4/v1/web/environments";
 import { useState } from "react";
-import { type KeptOwnerRow, type MachineTerminalRow, MachineTerminals } from "./contract.ts";
 import { useFolderWords } from "./location-words.ts";
 import styles from "./machine-terminals.module.css";
 import { messages } from "./messages.ts";
+import { type KeptOwnerRow, type MachineTerminalRow, MachineTerminals } from "./own.ts";
 
 /** What the part's hold follows: the machine's list, in its first answer. */
 const FOLLOW = ["terminals"] as const;

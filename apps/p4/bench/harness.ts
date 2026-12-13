@@ -38,14 +38,9 @@ import { setFlagsFromString } from "node:v8";
 import { runInNewContext } from "node:vm";
 import { agentTool, BACKGROUND_CONTEXT as context, plugin, type TableItem } from "@dc99-tech/p4/v1";
 import { ids } from "@dc99-tech/p4/v1/testing";
-import {
-	createRegistry,
-	defineTool,
-	type HarnessEffects,
-	type Holding as Held,
-	type HeldThing,
-	type ThingHarness,
-} from "@dc99-tech/p4/v1/worker";
+import { createRegistry } from "@dc99-tech/p4/v1/worker";
+import type { HarnessEffects, Holding as Held, HeldThing, ThingHarness } from "@dc99-tech/p4/v1/worker/harness";
+import { defineTool } from "@dc99-tech/p4/v1/worker/harness";
 import { obj } from "@dc99-tech/pi-schema";
 import { build } from "esbuild";
 import { AgentParts } from "../plugins/harness/agent-parts.ts";
@@ -65,7 +60,9 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 
 /** Node's arguments that run `p4`: the release installed in `--release`, else this checkout's source. */
 const P4 =
-	release === undefined ? COMMAND : [join(release, "install", "node_modules", "@dc99-tech", "p4", "dist", "p4.js")];
+	release === undefined
+		? COMMAND
+		: [join(release, "install", "node_modules", "@dc99-tech", "p4", "dist", "p4.js")];
 console.log(`p4 from ${release === undefined ? "source" : `the release in ${release}`}, Node ${process.versions.node}`);
 
 const results = benchResults("harness");

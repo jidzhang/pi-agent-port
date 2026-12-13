@@ -4,7 +4,7 @@
 // section naming each held counter's count.
 
 import { agentTool, arr, bool, defineFacet, forbidden, int, invalid, obj, withTicks } from "@dc99-tech/p4/v1";
-import { defineTool, type HeldThing, thingHarness } from "@dc99-tech/p4/v1/worker";
+import { defineTool, type HeldThing, thingHarness } from "@dc99-tech/p4/v1/worker/harness";
 import { CounterId, CounterKind } from "./contract.ts";
 
 /** A counter the agent holds. */

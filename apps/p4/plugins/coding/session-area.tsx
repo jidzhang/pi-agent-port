@@ -7,15 +7,14 @@
 // the reader may not see it. A view's title is its entry's, or the thing's name (its path rows' last); its tab's icon
 // the transcript's, an entry's own, none for a thing; a view shown to the person is no longer unseen.
 
-import type { ConversationKey, SessionId, ThingId } from "@dc99-tech/p4/v1";
+import { Skeleton } from "@earendil-works/elanor-react";
+import type { SessionId, ThingId } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
 import {
 	ChatBubbleIcon,
 	HostedView,
 	NotAvailable,
 	type OnPiece,
-	type Pane,
-	type PaneId,
-	PaneLayout,
 	Settings,
 	type Target,
 	useMessages,
@@ -23,7 +22,7 @@ import {
 	usePathRows,
 	useViewOrder,
 } from "@dc99-tech/p4/v1/web";
-import { Skeleton } from "@earendil-works/elanor-react";
+import { type Pane, type PaneId, PaneLayout } from "@dc99-tech/p4/v1/web/layout";
 import { memo, type ReactNode, useCallback, useEffect, useState } from "react";
 import { TRANSCRIPT, viewEntries } from "./area-grid.ts";
 import type { AreaActions, AreaMoves } from "./area-moves.ts";
@@ -31,6 +30,7 @@ import styles from "./coding.module.css";
 import { messages } from "./messages.ts";
 import type { SidePart } from "./session-parts.ts";
 import { SessionStrip } from "./session-strip.tsx";
+import { CODING_MANAGE } from "./settings-route.tsx";
 import { useThingPlace } from "./thing-place.ts";
 
 /**
@@ -220,7 +220,7 @@ function PlacedThing({
 }) {
 	const pick = useViewOrder(target, { where: "tab" });
 	if (pick.kind === "loading") return <Skeleton data-coding-view-loading="" />;
-	if (pick.kind === "settings") return <Settings target={target} titled="host" />;
+	if (pick.kind === "settings") return <Settings manage={CODING_MANAGE} target={target} titled="host" />;
 	if (pick.kind !== "view") return <NotAvailable />;
 	return <HostedView onPiece={onPiece} piece={piece} target={target} view={pick.shown.entry.view} />;
 }

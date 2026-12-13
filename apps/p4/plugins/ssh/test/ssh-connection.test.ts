@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import "@dc99-tech/p4/v1";
 import type { RemotePlatform, SshConnectOptions } from "@dc99-tech/p4/v1/worker";
-import type { SshTarget } from "../contract.ts";
+import type { SshTarget } from "../own.ts";
 import { connectTo } from "../ssh-connection.ts";
 
 const TARGET: SshTarget = {

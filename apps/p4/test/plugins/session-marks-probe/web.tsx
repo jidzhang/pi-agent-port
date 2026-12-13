@@ -8,7 +8,6 @@ import { defineFacet, type Host, type P4Principal, type WorkspaceId } from "@dc9
 import {
 	Components,
 	PageRoot,
-	SessionMark,
 	useComponent,
 	useHost,
 	useRoute,
@@ -16,6 +15,7 @@ import {
 	useWatch,
 	useWorkspace,
 } from "@dc99-tech/p4/v1/web";
+import { SessionMark } from "@dc99-tech/p4/v1/web/sessions";
 import { AllSessions } from "./views.ts";
 
 export default defineFacet((_host, self) => {

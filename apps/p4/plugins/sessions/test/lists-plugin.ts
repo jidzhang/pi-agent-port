@@ -12,13 +12,11 @@ import {
 	type P4Principal,
 	type PluginFacet,
 	plugin,
-	ReadAt,
 	type SelectionSpec,
-	SessionSummary,
-	SessionWorkspace,
 	unread,
 } from "@dc99-tech/p4/v1";
 import { serveMarks, serveSelections } from "@dc99-tech/p4/v1/server";
+import { ReadAt, SessionSummary, SessionWorkspace } from "../contract.ts";
 
 const testNames = plugin("test");
 

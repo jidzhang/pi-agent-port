@@ -2,7 +2,8 @@
 // test sees when the frame mounts its composer (whichever composer `Components` has).
 
 import { defineFacet } from "@dc99-tech/p4/v1";
-import { Components, componentOf, SessionComposer, type SessionComposerProps } from "@dc99-tech/p4/v1/web";
+import { Components, componentOf } from "@dc99-tech/p4/v1/web";
+import { SessionComposer, type SessionComposerProps } from "@dc99-tech/p4/v1/web/transcript";
 
 /** Marks the session it is mounted for. */
 function MountedComposer({ session }: SessionComposerProps) {

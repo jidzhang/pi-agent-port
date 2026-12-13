@@ -4,22 +4,30 @@
 // agent finds tallies with `pi__things__workspace__things`. A gate on `add`, installed with the tools: a big count
 // waits for a person's yes. A mentioned tally's expansion: its count and goal, read as the agents (the tally opened for
 // the call, as a tool opens it).
-import { agentTool, bool, defineFacet, int, obj, opt, str, Workspace, WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
+import {
+	agentTool,
+	bool,
+	defineFacet,
+	int,
+	obj,
+	opt,
+	str,
+	Workspace,
+	WorkspaceId,
+	withTicks,
+} from "@dc99-tech/p4/v1";
+import { chord, defineSignal, hook, ToolTask } from "@dc99-tech/p4/v1/worker";
 import {
 	answered,
-	chord,
-	defineSignal,
 	defineTool,
 	getThingWith,
-	hook,
 	MAKER_NOTE,
 	makeAsAgents,
 	type SessionObjects,
-	ToolTask,
-	thingMention,
 	thingTools,
 	WORKSPACE_FROM,
-} from "@dc99-tech/p4/v1/worker";
+} from "@dc99-tech/p4/v1/worker/harness";
+import { thingMention } from "@dc99-tech/p4/v1/worker/mentions";
 import { ADD_TOOL, TallyId, TallyKind } from "./contract.ts";
 import { tallyPlugin } from "./plugin.ts";
 

@@ -26,13 +26,13 @@ import {
 } from "@dc99-tech/chord/plugins";
 import { type SurfaceBuilt, webSurface } from "@dc99-tech/chord/surfaces";
 import { epochNow, type HostFailures, until } from "@dc99-tech/p4/v1";
-import { ids } from "@dc99-tech/p4/v1/testing";
+import { ids, within } from "@dc99-tech/p4/v1/testing";
 import { ApplyRecords } from "../src/apply-records.ts";
 import { Applying } from "../src/applying.ts";
 import { BASE_RECORD_MS, BaseRecords, type BaseRecordsOptions, type Bases, INSTALLED_BASES } from "../src/base-code.ts";
 import { PluginFailures } from "../src/plugin-failures.ts";
 import { recording } from "./observer.ts";
-import { deadlines, eventually, within } from "./until.ts";
+import { deadlines, eventually } from "./until.ts";
 
 /** A reload report with `changed` reloaded and `failed` failing. */
 const report = (changed: readonly string[], failed: readonly string[] = []) => ({

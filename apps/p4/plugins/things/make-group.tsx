@@ -4,13 +4,15 @@
 // the group (`Workspace.makeGroup`), then gives it the role here (`setRole`), then opens the group's page; a refused
 // role leaves the group made, its page opening all the same (its role row there sets one).
 
-import { type GroupId, type Rung, type WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
+import { Button, Text } from "@earendil-works/elanor-react";
+import { type GroupId, RUNGS, type Rung, type WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
 import {
 	GroupIcon,
 	PickRow,
 	RowList,
 	SheetFrame,
 	useAction,
+	useDialog,
 	useMessages,
 	useNames,
 	useNarrowViewport,
@@ -18,14 +20,11 @@ import {
 	useWatch,
 	useWorkspace,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Text } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { NameInPlace } from "./add-thing.tsx";
-import { useDialog } from "./dialog.ts";
 import { ErrorLine } from "./error-line.tsx";
 import makeStyles from "./make-step.module.css";
 import { page, RUNG_WORD } from "./page-messages.ts";
-import { RUNGS } from "./rungs.ts";
 
 /** The Make group sheet of `workspace` (see the file's head). */
 export function MakeGroup({ workspace, onClose }: { readonly workspace: WorkspaceId; readonly onClose: () => void }) {

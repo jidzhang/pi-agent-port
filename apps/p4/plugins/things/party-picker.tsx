@@ -5,14 +5,14 @@
 // keystroke. The sessions' agents are read a page at a time (`useAgentsPicker`), the query debounced, More while pages
 // follow.
 
+import { Stack } from "@earendil-works/elanor-react";
 import type { Context, PickerRow, WorkspaceId } from "@dc99-tech/p4/v1";
+import { compareNames, matchesWords } from "@dc99-tech/p4/v1";
 import {
 	ActionRow,
 	CheckIcon,
 	ChoiceList,
 	ChoiceRow,
-	compareNames,
-	matchesWords,
 	RowNote,
 	SearchField,
 	useAction,
@@ -21,7 +21,6 @@ import {
 	usePicker,
 	type WholeHold,
 } from "@dc99-tech/p4/v1/web";
-import { Stack } from "@earendil-works/elanor-react";
 import { type ReactNode, useMemo, useState } from "react";
 import { useDebounced } from "./debounced.ts";
 import { ErrorLine } from "./error-line.tsx";

@@ -2,7 +2,8 @@
 // its wait, and a conversation's agent. Nothing that asks for progress: a submit or a wait enables Durable's
 // scheduling, and effects run before work resumes.
 
-import type { Harness, HarnessEffects } from "@dc99-tech/p4/v1/worker";
+import type { Harness } from "@dc99-tech/p4/v1/worker";
+import type { HarnessEffects } from "./harness-part.ts";
 
 /** `durable`'s effects for the parts. */
 export function effectsOf(durable: Harness): HarnessEffects {

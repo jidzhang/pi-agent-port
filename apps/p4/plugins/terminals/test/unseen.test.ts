@@ -5,8 +5,11 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { EpochMs, Location, MachineId } from "@dc99-tech/p4/v1";
-import type { TerminalId, TerminalRow, TerminalScreen } from "../contract.ts";
+import type { EpochMs } from "@dc99-tech/p4/v1";
+import type { MachineId } from "@dc99-tech/p4/v1/environments";
+import type { Location } from "@dc99-tech/p4/v1/harness";
+import type { TerminalId } from "../contract.ts";
+import type { TerminalRow, TerminalScreen } from "../own.ts";
 import { GRACE_MS, type Looked, noteLooked, unseenOf } from "../unseen.ts";
 
 const at = (ms: number) => ms as EpochMs;

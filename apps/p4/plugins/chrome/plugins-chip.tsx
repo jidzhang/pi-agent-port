@@ -6,7 +6,10 @@
 // another plugin's files, so it builds the addresses from the apps' ids and pieces as data. A person who isn't an
 // owner never holds the object (the frame's page hold asks only for an owner).
 
-import { CodingApp, ControlPlugins, type Reference } from "@dc99-tech/p4/v1";
+import { Chip, Link } from "@earendil-works/elanor-react";
+import type { Reference } from "@dc99-tech/p4/v1";
+import { CodingApp } from "@dc99-tech/p4/v1/coding";
+import { ControlPlugins } from "@dc99-tech/p4/v1/control";
 import {
 	ErrorIcon,
 	homePath,
@@ -18,7 +21,6 @@ import {
 	useWatch,
 	WarningIcon,
 } from "@dc99-tech/p4/v1/web";
-import { Chip, Link } from "@earendil-works/elanor-react";
 import { type ChipState, chipState } from "./chip-state.ts";
 import { messages } from "./messages.ts";
 

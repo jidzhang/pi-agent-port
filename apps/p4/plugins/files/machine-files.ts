@@ -2,7 +2,8 @@
 // a part shows them: under way, refused (no Use on the machine, or withdrawn: the hold's refusal, its end, or its
 // denied or broken failure), or ready with its live reference.
 
-import type { MachineId, Reference, SessionId } from "@dc99-tech/p4/v1";
+import type { Reference, SessionId } from "@dc99-tech/p4/v1";
+import type { MachineId } from "@dc99-tech/p4/v1/environments";
 import { useHeldOutcome, useLive, useRefState } from "@dc99-tech/p4/v1/web";
 import { Files } from "./contract.ts";
 

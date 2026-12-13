@@ -4,8 +4,7 @@
 // kind's ticks the answer holds, lowest rung first ("Plan: Read, Write"). Data only.
 
 import type { ThingId, ThingListRow } from "@dc99-tech/p4/v1";
-import type { KindView } from "./kinds-view.ts";
-import { RUNGS } from "./rungs.ts";
+import { type KindView, RUNGS } from "@dc99-tech/p4/v1";
 
 /** One previewed thing: its row and the ticks (with their labels) the newcomer would have on it. */
 export type PreviewLine = {

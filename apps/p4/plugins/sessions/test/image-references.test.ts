@@ -7,7 +7,7 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { INPUT_ENTRY, saidParts } from "@dc99-tech/p4/v1";
+import { INPUT_ENTRY, saidParts } from "@dc99-tech/p4/v1/harness";
 import { ids } from "@dc99-tech/p4/v1/testing";
 import type { ConversationView, EntryRecord } from "@dc99-tech/p4/v1/worker";
 import type { ImageReference } from "../contract.ts";

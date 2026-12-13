@@ -1,21 +1,11 @@
 // The tally plugin on the page: the kind's title, icon, view with its piece, and Settings part; tallies as mentions
 // (`@` in a composer) and a composer button that asks to count; the add tool's card in transcripts (keyed by its
 // installed name, `ADD_TOOL`, as nested script calls carry it) and its note entries' renderer; its texts.
-
-import { defineFacet, Translations } from "@dc99-tech/p4/v1";
-import {
-	BuildIcon,
-	type ComposerButtonProps,
-	composerPart,
-	entryRenderer,
-	HowToVoteIcon,
-	pluginTitle,
-	thingMention,
-	thingPage,
-	toolCard,
-	useMessages,
-} from "@dc99-tech/p4/v1/web";
 import { IconButton } from "@earendil-works/elanor-react";
+import { defineFacet, Translations } from "@dc99-tech/p4/v1";
+import { BuildIcon, HowToVoteIcon, pluginTitle, thingPage, useMessages } from "@dc99-tech/p4/v1/web";
+import { thingMention } from "@dc99-tech/p4/v1/web/mentions";
+import { type ComposerButtonProps, composerPart, entryRenderer, toolCard } from "@dc99-tech/p4/v1/web/transcript";
 import { ADD_TOOL, TallyKind, TallyNote, TallyView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { tallyPlugin } from "./plugin.ts";

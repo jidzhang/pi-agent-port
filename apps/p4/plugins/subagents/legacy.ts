@@ -7,7 +7,8 @@
 // agent's stop quiet; a one-shot archived after. Migrated by what the checkpoint holds: a pending one-shot, a
 // settlement to read, an ask, a report or a hand-over finishes here, a plain delivery on today's path.
 
-import { type Context, type ConversationKey, conversationId, conversationKey, num, obj, until } from "@dc99-tech/p4/v1";
+import { type Context, num, obj, until } from "@dc99-tech/p4/v1";
+import { type ConversationKey, conversationId, conversationKey } from "@dc99-tech/p4/v1/harness";
 import {
 	defineSignal,
 	type SettledSubmissionRecord,

@@ -3,9 +3,10 @@
 // subagent's opens its view on a press where the host opens conversations (`useOpenConversation`: the session's own
 // view, the coding app's frame), an archived one's too.
 
-import { SmartToyIcon, useMessages, useOpenConversation } from "@dc99-tech/p4/v1/web";
 import { Message } from "@earendil-works/elanor-react";
+import { SmartToyIcon, useMessages } from "@dc99-tech/p4/v1/web";
 import type { SenderLineProps } from "./contract.web.ts";
+import { useOpenConversation } from "./contract.web.ts";
 import { messages } from "./messages.ts";
 import styles from "./transcript.module.css";
 

@@ -24,7 +24,7 @@ import {
 } from "@dc99-tech/p4/v1";
 import { ids } from "@dc99-tech/p4/v1/testing";
 import { useThing } from "@dc99-tech/p4/v1/web";
-import type { HeldThing } from "@dc99-tech/p4/v1/worker";
+import type { HeldThing } from "@dc99-tech/p4/v1/worker/harness";
 import type { EntryId } from "@dc99-tech/pi-durable";
 
 const testNames = plugin("test");

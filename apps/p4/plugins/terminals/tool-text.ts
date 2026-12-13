@@ -3,7 +3,7 @@
 // left out, the output, and on a timeout what still runs.
 
 import type { Static } from "@dc99-tech/p4/v1";
-import type { ToolRead, ToolWindow } from "./contract.ts";
+import type { ToolRead, ToolWindow } from "./own.ts";
 import type { ListAnswer } from "./tool-answers.ts";
 
 /** One window as `list` answers it. */

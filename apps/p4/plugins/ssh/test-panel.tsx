@@ -3,7 +3,6 @@
 // matches the server user's `~/.ssh/known_hosts`), and for a changed key a red warning naming both fingerprints with
 // an explicit "Trust the new key". Shared by the Make form and Settings.
 
-import { useMessages, useMessageText } from "@dc99-tech/p4/v1/web";
 import {
 	Button,
 	CodeSnippet,
@@ -14,8 +13,9 @@ import {
 	Stack,
 	Text,
 } from "@earendil-works/elanor-react";
-import type { TestRun } from "./contract.ts";
+import { useMessages, useMessageText } from "@dc99-tech/p4/v1/web";
 import { messages } from "./messages.ts";
+import type { TestRun } from "./own.ts";
 
 /** The step labels, by step. */
 const STEP_LABELS = {

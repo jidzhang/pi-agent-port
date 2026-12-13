@@ -1,10 +1,10 @@
 // The team's own view (`acme.team.board`): its notebooks (whole, live), a new one by sheet, Invite and the team's
 // Settings (through the view host: the face of the place, Back returns); the grid's columns follow the pane's width
 // (a container query).
-
-import { NotesKind, NotesView, type ThingId, type ThingListRow } from "@dc99-tech/p4/v1";
+import { Button, IconButton, Stack, Text } from "@earendil-works/elanor-react";
+import { compareNames, type ThingId, type ThingListRow } from "@dc99-tech/p4/v1";
+import { NotesKind, NotesView } from "@dc99-tech/p4/v1/notes";
 import {
-	compareNames,
 	SettingsIcon,
 	useMessages,
 	useNarrowViewport,
@@ -12,7 +12,6 @@ import {
 	useViewHost,
 	type WorkspaceViewProps,
 } from "@dc99-tech/p4/v1/web";
-import { Button, IconButton, Stack, Text } from "@earendil-works/elanor-react";
 import { memo, useMemo } from "react";
 import { InviteButton } from "./invite-button.tsx";
 import { messages } from "./messages.ts";

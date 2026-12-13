@@ -1,11 +1,10 @@
 // The overview on every workspace (an all-workspace view) and the teams' home app: the workspaces right below, or the
 // reader's topmost ones, each opening in its own view; the overview adds the built-in Share (its people; a Share
 // holder's role menus, invites and links).
-
-import { PI_WORKSPACE, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
+import { compareNames, PI_WORKSPACE, type WorkspaceId } from "@dc99-tech/p4/v1";
 import {
 	type AppProps,
-	compareNames,
 	Share,
 	useMessages,
 	useViewHost,
@@ -13,7 +12,6 @@ import {
 	useWorkspace,
 	type WorkspaceViewProps,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { messages } from "./messages.ts";
 
 /** Every workspace's overview: the workspaces right below that the reader is present in, and who is here. */

@@ -22,11 +22,13 @@ import {
 	type WorkspaceId,
 	withTicks,
 } from "@dc99-tech/p4/v1";
-import { Connection, MachineConnections, reachMachine, Things } from "@dc99-tech/p4/v1/server";
-import { ids, person } from "@dc99-tech/p4/v1/testing";
-import { eventually, within } from "../../../test/until.ts";
-import { RadiusMachine, type RadiusMachineId, RadiusMachines, type RadiusTarget, RadiusTargets } from "../contract.ts";
+import { Connection, Things } from "@dc99-tech/p4/v1/server";
+import { MachineConnections, reachMachine } from "@dc99-tech/p4/v1/server/environments";
+import { ids, person, within } from "@dc99-tech/p4/v1/testing";
+import { eventually } from "../../../test/until.ts";
+import { RadiusMachine, type RadiusMachineId } from "../contract.ts";
 import { RadiusChannels } from "../machine-channels.ts";
+import { RadiusMachines, type RadiusTarget, RadiusTargets } from "../own.ts";
 import { relayed } from "../relayed.ts";
 import { RadiusStore } from "../store.ts";
 import { DAEMON_SKIP } from "./radius.ts";

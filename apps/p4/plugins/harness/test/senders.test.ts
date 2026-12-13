@@ -6,17 +6,12 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, INPUT_ENTRY, obj, plugin, untilAborted } from "@dc99-tech/p4/v1";
-import {
-	defineTool,
-	fauxAssistantMessage,
-	fauxText,
-	fauxToolCall,
-	type OpenHarness,
-	type SubmissionId,
-	section,
-} from "@dc99-tech/p4/v1/worker";
+import { BACKGROUND_CONTEXT as context, obj, plugin, untilAborted } from "@dc99-tech/p4/v1";
+import { fauxAssistantMessage, fauxText, fauxToolCall, type SubmissionId, section } from "@dc99-tech/p4/v1/worker";
 import type { EntryRecord } from "@dc99-tech/pi-durable";
+import { INPUT_ENTRY } from "../contract.ts";
+import type { OpenHarness } from "../contract.worker.ts";
+import { defineTool } from "../harness-part.ts";
 import { SENDERS_TEXT } from "../senders.ts";
 import {
 	FAUX,

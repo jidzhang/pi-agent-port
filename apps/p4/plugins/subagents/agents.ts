@@ -4,8 +4,10 @@
 // view's order: the bar's pills, the list); the archived ones are A's
 // `archivedConversations`, followed only while a fold shows them. Nothing here wakes the session's worker.
 
-import { type ConversationKey, type ListOf, type SessionId, type Watchable, withTicks } from "@dc99-tech/p4/v1";
-import { useSessionAgent, useWatch } from "@dc99-tech/p4/v1/web";
+import { type ListOf, type SessionId, type Watchable, withTicks } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
+import { useWatch } from "@dc99-tech/p4/v1/web";
+import { useSessionAgent } from "@dc99-tech/p4/v1/web/sessions";
 import { useMemo } from "react";
 
 /** The session's agent thing as the page holds it. */

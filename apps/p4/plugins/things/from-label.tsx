@@ -2,13 +2,12 @@
 // above it comes from, on the reader's own path (they are present or inert there, so its name is theirs to see: its
 // hold's `info.name`, the root's word for the root); "from above" while that hold loads.
 
-import type { WorkspaceId } from "@dc99-tech/p4/v1";
-import { useMessages, useNames, useWatch } from "@dc99-tech/p4/v1/web";
 import { Text } from "@earendil-works/elanor-react";
+import type { WorkspaceId } from "@dc99-tech/p4/v1";
+import { Workspace } from "@dc99-tech/p4/v1";
+import { useMessages, useNames, useThingHold, useWatch } from "@dc99-tech/p4/v1/web";
 import { page } from "./page-messages.ts";
 import styles from "./page-parts.module.css";
-import { useThingHold } from "./thing-page.ts";
-import { Workspace } from "./workspace.ts";
 
 /** Where something comes from, in words: `from` the workspace's id, `null` for here. */
 export function FromLabel({ from }: { readonly from: WorkspaceId | null }) {

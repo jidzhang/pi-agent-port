@@ -9,13 +9,9 @@
 
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	conversationKey,
-	MachineV1,
-	type ModelChoice,
-	ModelProviderV1,
-} from "@dc99-tech/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
+import { MachineV1 } from "@dc99-tech/p4/v1/environments";
+import { ModelProviderV1 } from "@dc99-tech/p4/v1/providers";
 import { ids, ROOT_CONVERSATION } from "@dc99-tech/p4/v1/testing";
 import {
 	AgentDoc,
@@ -23,12 +19,13 @@ import {
 	createModels,
 	createRegistry,
 	fauxProvider,
-	type KnownSettings,
 	type Models,
 	ROOT_CONVERSATION_ID,
 } from "@dc99-tech/p4/v1/worker";
 import { defineExtension, defineTask, defineTool, Harness, MemoryStorage } from "@dc99-tech/pi-durable";
 import { obj } from "@dc99-tech/pi-schema";
+import { conversationKey, type ModelChoice } from "../contract.ts";
+import type { KnownSettings } from "../contract.worker.ts";
 import { ConversationSettings, locationsOf } from "../settings.ts";
 
 /** The test's model-provider thing `provider-1` gives a provider under its id, with models `m1` and `m2`. */

@@ -3,8 +3,9 @@
 // while the reader may read them. What a make form prefills from (the defaults' own make step, the coding app's start
 // screen and `ProjectMake`), and where the coding app's project screen finds its folder.
 
-import { SessionDefaultsKind, type WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
+import { type WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
 import { useHeld, useLive, useThings, useWatch } from "@dc99-tech/p4/v1/web";
+import { SessionDefaultsKind } from "./contract.ts";
 
 /**
  * The nearest defaults' row (`from` null: living right here) and values, each `undefined` until known; `known` once

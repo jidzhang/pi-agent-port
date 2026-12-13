@@ -10,8 +10,8 @@ import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
 import { ServerRuntime } from "@dc99-tech/p4/v1/server";
 import { eventually } from "../../../test/until.ts";
-import { SessionBackup } from "../contract.ts";
 import { BackupDevice } from "../device.ts";
+import { SessionBackup } from "../own.ts";
 import {
 	asOwner,
 	type BackupWorld,

@@ -9,12 +9,13 @@
 // about four lines under Show more (rows.module.css, `.agentText`); the main agent's messages to a subagent show whole
 // in its transcript, as its instructions.
 
-import { type EpochMs, epochOf, type MentionWhere, type SentMention } from "@dc99-tech/p4/v1";
-import { type EntryRecord, useNarrowViewport, usePopup } from "@dc99-tech/p4/v1/web";
 import { IconButton, Menu, Message } from "@earendil-works/elanor-react";
+import { type EpochMs, epochOf } from "@dc99-tech/p4/v1";
+import type { SentMention } from "@dc99-tech/p4/v1/harness";
+import type { MentionWhere } from "@dc99-tech/p4/v1/mentions";
+import { type EntryRecord, useNarrowViewport, usePopup } from "@dc99-tech/p4/v1/web";
 import { Fragment, type ReactNode, use, useMemo } from "react";
-import { KnownMentionsContext } from "../answer-chips.tsx";
-import { blocksOf } from "../blocks.ts";
+import { AnswerMarkdown } from "../answer-markdown.tsx";
 import { imagesOf, saidOf, textOf } from "../content.ts";
 import { SenderLine } from "../contract.web.ts";
 import { MentionChipView } from "../mention-chip.tsx";
@@ -22,7 +23,6 @@ import { useMessageLabels } from "../message-labels.ts";
 import { useMessageTime } from "../message-time.ts";
 import { messageParts, plainText, type QuotedLine } from "../quote-text.ts";
 import { type Sender, SendersContext, senderOf } from "../senders.ts";
-import { Markdown } from "../stand-ins/markdown.tsx";
 import { TranscriptContext } from "../transcript-context.ts";
 import { Images } from "./images.tsx";
 import styles from "./rows.module.css";
@@ -191,10 +191,9 @@ function BubbleMenu(props: { readonly actions: readonly MessageAction[]; readonl
 
 const NO_MENTIONS: readonly SentMention[] = [];
 
-/** Another agent's output as Markdown, an answer's look and mentions, lexed once per text. */
+/** Another agent's output as Markdown, an answer's look and mentions. */
 function AgentText({ text }: { readonly text: string }) {
-	const blocks = useMemo(() => blocksOf(text), [text]);
-	return <Markdown blocks={blocks} mentions={use(KnownMentionsContext)} />;
+	return <AnswerMarkdown text={text} />;
 }
 
 /**

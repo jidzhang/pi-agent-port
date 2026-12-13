@@ -14,17 +14,15 @@ import {
 	invalid,
 	type JsonValue,
 	lit,
-	type MachineId,
-	Machines,
 	type MessageData,
 	obj,
 	opt,
 	type P4Principal,
 	type Static,
 	str,
-	ThisDevice,
 	union,
 } from "@dc99-tech/p4/v1";
+import { type MachineId, Machines, ThisDevice } from "@dc99-tech/p4/v1/environments";
 import { OneThing, ServerCommands, ServerRuntime, Things } from "@dc99-tech/p4/v1/server";
 import type { TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";

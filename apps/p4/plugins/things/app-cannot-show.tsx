@@ -6,10 +6,10 @@
 // same app again. The place's name is its path rows' (`usePathRows`: the `Locate` the page holds already), under the
 // rule that names a reader's own path. Elanor's `EmptyState`; 48 px targets below 48rem of the viewport.
 
+import { Button, EmptyState, Text } from "@earendil-works/elanor-react";
 import type { PathRow, ViewId } from "@dc99-tech/p4/v1";
 import {
 	Apps,
-	AppTiles,
 	redirect,
 	type Target,
 	targetPath,
@@ -21,11 +21,11 @@ import {
 	usePathRows,
 	useRegistry,
 	useViewOrder,
+	type ViewPick,
 } from "@dc99-tech/p4/v1/web";
-import { Button, EmptyState, Text } from "@earendil-works/elanor-react";
+import { AppTiles } from "@dc99-tech/p4/v1/web/chrome";
 import { page } from "./page-messages.ts";
 import styles from "./page-parts.module.css";
-import type { ViewPick } from "./use-view-order.ts";
 
 /** "<App> can't show <place>." for `target`, app `app` drawing the page, with the ways on (see the file's head). */
 export function AppCannotShowView({ target, app }: { readonly target: Target; readonly app: ViewId }) {

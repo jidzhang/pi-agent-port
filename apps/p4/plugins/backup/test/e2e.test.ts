@@ -14,25 +14,25 @@ import { fileURLToPath } from "node:url";
 import { openNodeSqliteDatabase } from "@dc99-tech/chord/sqlite/node";
 import { FileSyncStateStore, pullSession } from "@dc99-tech/chord/sync";
 import {
-	BackupKind,
 	type Context,
 	BACKGROUND_CONTEXT as context,
 	type Host,
 	type P4Principal,
 	type SessionId,
-	SessionWorkspace,
 	sessionOf,
 	sqliteBackend,
-	ThisDevice,
 	until,
 	type WithTicks,
 	withTicks,
 } from "@dc99-tech/p4/v1";
+import { ThisDevice } from "@dc99-tech/p4/v1/environments";
 import { FileSystemSyncRemote, makeWorkspace, NodeExecutionEnv, Things } from "@dc99-tech/p4/v1/server";
-import { ids, owner as machineOwner, type TestServer, testServer } from "@dc99-tech/p4/v1/testing";
+import { SessionWorkspace } from "@dc99-tech/p4/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, within } from "@dc99-tech/p4/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
-import { eventually, within } from "../../../test/until.ts";
-import { BackupsList, type TargetChoice } from "../contract.ts";
+import { eventually } from "../../../test/until.ts";
+import { BackupKind, type TargetChoice } from "../contract.ts";
+import { BackupsList } from "../own.ts";
 import { backupOf, oneOf } from "./backup-world.ts";
 
 /**

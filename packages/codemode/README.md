@@ -265,10 +265,10 @@ Property descriptions become `//` comments. Constraints the type cannot express 
 
 ## Discovery
 
-With many tools, list namespaces in the prompt and let scripts look up the rest. `@earendil-works/pi-codemode/discovery` answers the discovery globals over a catalog of tools and namespaces; register them as spread globals:
+With many tools, list namespaces in the prompt and let scripts look up the rest. `@dc99-tech/pi-codemode/discovery` answers the discovery globals over a catalog of tools and namespaces; register them as spread globals:
 
 ```ts
-import { DISCOVERY_GLOBALS, discover } from "@earendil-works/pi-codemode/discovery";
+import { DISCOVERY_GLOBALS, discover } from "@dc99-tech/pi-codemode/discovery";
 
 const catalog = {
   namespaces: [{ name: "mcp__github", instructions: "Repositories are owner/name." }],

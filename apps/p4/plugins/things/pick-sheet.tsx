@@ -3,16 +3,9 @@
 // choices a search over their labels first (the server's word rule, `matchesWords`). Its owner opens it with
 // `useSheet` and renders it while that sheet is open, so Back closes it.
 
-import {
-	CheckIcon,
-	ChoiceList,
-	ChoiceRow,
-	matchesWords,
-	SearchField,
-	SheetFrame,
-	useMessages,
-} from "@dc99-tech/p4/v1/web";
 import { Stack, Text } from "@earendil-works/elanor-react";
+import { matchesWords } from "@dc99-tech/p4/v1";
+import { CheckIcon, ChoiceList, ChoiceRow, SearchField, SheetFrame, useMessages } from "@dc99-tech/p4/v1/web";
 import { type ComponentType, useState } from "react";
 import { page } from "./page-messages.ts";
 

@@ -7,7 +7,14 @@
 
 import { randomBytes } from "node:crypto";
 import { join } from "node:path";
-import { BACKGROUND_CONTEXT, type ChordStore, type Context, checkValue, epochNow, PluginError } from "@dc99-tech/p4/v1";
+import {
+	BACKGROUND_CONTEXT,
+	type ChordStore,
+	type Context,
+	checkValue,
+	epochNow,
+	PluginError,
+} from "@dc99-tech/p4/v1";
 // Types only: a module both facets use loads neither facet's API at run time (the server's may not load `/v1/worker`);
 // the functions come with `sync`.
 import type {
@@ -18,17 +25,8 @@ import type {
 	UploadResult,
 	uploadSession,
 } from "@dc99-tech/p4/v1/worker";
-import {
-	type BackupState,
-	type BackupStatus,
-	type BackupTargetId,
-	CopyId,
-	copyName,
-	type DeviceId,
-	INVALID_TARGET,
-	NO_TARGET,
-	SESSION_GONE,
-} from "./contract.ts";
+import type { BackupState, BackupStatus, BackupTargetId } from "./contract.ts";
+import { CopyId, copyName, type DeviceId, INVALID_TARGET, NO_TARGET, SESSION_GONE } from "./own.ts";
 
 /** Chord's upload pieces, from the facet's own API: `/v1/worker` on a session's worker, `/v1/server` on the server. */
 export type SyncKit = {

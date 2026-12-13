@@ -7,16 +7,12 @@
 // the composer); on a phone the pills scroll sideways in their line. All of it is A's, read on the server: the bar
 // never wakes the session's worker.
 
-import type { ConversationKey, SessionId } from "@dc99-tech/p4/v1";
-import {
-	markOf,
-	SessionMark,
-	useMessages,
-	useNarrowViewport,
-	useOpenConversation,
-	usePopup,
-} from "@dc99-tech/p4/v1/web";
 import { Chip, Popover } from "@earendil-works/elanor-react";
+import type { SessionId } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
+import { useMessages, useNarrowViewport, usePopup } from "@dc99-tech/p4/v1/web";
+import { markOf, SessionMark } from "@dc99-tech/p4/v1/web/sessions";
+import { useOpenConversation } from "@dc99-tech/p4/v1/web/transcript";
 import { type RefObject, useLayoutEffect, useRef, useState } from "react";
 import { AgentList, runMark } from "./agent-list.tsx";
 import { type Agents, type Subagent, useAgents } from "./agents.ts";

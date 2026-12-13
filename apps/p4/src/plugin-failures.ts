@@ -18,7 +18,7 @@
 
 import type { FailedPlugin, HostFailures, LoadReport, RunningHost } from "@dc99-tech/p4/v1";
 import type { WorkerIncarnation, WorkerPluginsReport } from "@dc99-tech/p4/v1/server";
-import type { SessionId } from "./api/v1/ids.ts";
+import type { SessionId } from "./api/v1/shared/ids.ts";
 import { failedPlugins } from "./failure-lines.ts";
 import { FollowedValue } from "./followed-value.ts";
 

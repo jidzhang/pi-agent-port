@@ -8,19 +8,17 @@
 // people with a role), given who is here (`here`) from `SessionHere`, held only while the sheet shows and read to its
 // end a page at a time, so the people here now come first in it with a mark and the reader's row says "(you)".
 
+import { Tooltip } from "@earendil-works/elanor-react";
 import {
 	BACKGROUND_CONTEXT,
-	SessionHere as Here,
 	type PersonId,
-	type PresentPerson,
 	reportError,
 	type SessionId,
-	SessionPresence,
 	type WorkspaceId,
 } from "@dc99-tech/p4/v1";
+import { SessionHere as Here, type PresentPerson, SessionPresence } from "@dc99-tech/p4/v1/sessions";
 import {
 	GroupIcon,
-	PersonInitial,
 	Share,
 	SheetFrame,
 	useHeld,
@@ -30,7 +28,7 @@ import {
 	useSheet,
 	useWatch,
 } from "@dc99-tech/p4/v1/web";
-import { Tooltip } from "@earendil-works/elanor-react";
+import { PersonInitial } from "@dc99-tech/p4/v1/web/chrome";
 import { useEffect, useMemo } from "react";
 import styles from "./coding.module.css";
 import { messages } from "./messages.ts";

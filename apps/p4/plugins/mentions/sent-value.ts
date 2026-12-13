@@ -2,7 +2,7 @@
 // positions the input stored (`data.mentions`' `at` and `end`), never by reading the text. The inverse of a send:
 // what recalling or resending a message starts from.
 
-import { INPUT_ENTRY, inputMentions, saidParts } from "@dc99-tech/p4/v1";
+import { INPUT_ENTRY, inputMentions, saidParts } from "@dc99-tech/p4/v1/harness";
 import type { EntryRecord } from "@dc99-tech/p4/v1/web";
 import type { MentionChip } from "./contract.web.ts";
 

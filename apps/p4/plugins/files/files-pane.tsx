@@ -14,16 +14,12 @@
 //   here…" first in the folder. Each upload a card under its folder until it landed; a landing reads its folder again.
 // The tree's open folders, their listings, its root and its current row stay while the pane moves between its spots.
 
-import {
-	BACKGROUND_CONTEXT,
-	type Context,
-	type ConversationKey,
-	type MachineId,
-	type Reference,
-	type SessionId,
-} from "@dc99-tech/p4/v1";
-import { type SidePartProps, useMessages, useNarrowViewport, useSessionSide } from "@dc99-tech/p4/v1/web";
 import { Text } from "@earendil-works/elanor-react";
+import { BACKGROUND_CONTEXT, type Context, type Reference, type SessionId } from "@dc99-tech/p4/v1";
+import type { MachineId } from "@dc99-tech/p4/v1/environments";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
+import { useMessages, useNarrowViewport } from "@dc99-tech/p4/v1/web";
+import { type SidePartProps, useSessionSide } from "@dc99-tech/p4/v1/web/transcript";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Answered, HeldPart, Spot, useAnswer } from "./answer.tsx";
 import type { FileEntry, Files } from "./contract.ts";

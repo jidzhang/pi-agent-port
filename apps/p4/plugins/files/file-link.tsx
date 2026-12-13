@@ -2,9 +2,10 @@
 // machine (its location's, else This device) and, when relative, in its location's folder; plain text where the pane
 // can't open (no side pane here) or the path can't be placed (relative without a location, or from `~`).
 
-import type { SessionId } from "@dc99-tech/p4/v1";
-import { type SessionSide, useMessages, useSessionSide } from "@dc99-tech/p4/v1/web";
 import { Button, Text } from "@earendil-works/elanor-react";
+import type { SessionId } from "@dc99-tech/p4/v1";
+import { useMessages } from "@dc99-tech/p4/v1/web";
+import { type SessionSide, useSessionSide } from "@dc99-tech/p4/v1/web/transcript";
 import { FilePane } from "./contract.web.ts";
 import styles from "./files.module.css";
 import { messages } from "./messages.ts";

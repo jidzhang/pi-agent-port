@@ -6,7 +6,8 @@
 // top-level call ends with its result entry (its details), not before; only the tools asked for are followed.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { InputAuthor, SessionId } from "@dc99-tech/p4/v1";
+import type { SessionId } from "@dc99-tech/p4/v1";
+import type { InputAuthor } from "@dc99-tech/p4/v1/harness";
 import type { EntryRecord, TranscriptItem } from "@dc99-tech/p4/v1/web";
 import { Arrivals } from "../arrivals.ts";
 import type { ArrivedCall } from "../contract.web.ts";

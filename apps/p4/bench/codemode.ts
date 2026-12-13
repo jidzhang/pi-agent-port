@@ -30,13 +30,13 @@ import {
 	createModels,
 	createRegistry,
 	defineExtension,
-	defineTool,
 	fauxAssistantMessage,
 	fauxProvider,
 	fauxText,
 	fauxToolCall,
 	Harness,
 } from "@dc99-tech/p4/v1/worker";
+import { defineTool } from "@dc99-tech/p4/v1/worker/harness";
 import { openNodeSqliteStorage } from "@dc99-tech/pi-durable/storage/sqlite/node";
 import { sessionCodemode, workerSandbox } from "../plugins/harness/codemode.ts";
 import { COMMAND } from "../src/install.ts";
@@ -48,7 +48,9 @@ const { release } = parseArgs({ options: { release: { type: "string" } } }).valu
 
 /** Node's arguments that run `p4`: the release installed in `--release`, else this checkout's source. */
 const P4 =
-	release === undefined ? COMMAND : [join(release, "install", "node_modules", "@dc99-tech", "p4", "dist", "p4.js")];
+	release === undefined
+		? COMMAND
+		: [join(release, "install", "node_modules", "@dc99-tech", "p4", "dist", "p4.js")];
 /** The checkout's head commit, and whether its tree differs from it: the run's numbers are that commit's only if clean. */
 const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const head = `${git("rev-parse", "--short", "HEAD")} (${git("status", "--porcelain").length === 0 ? "clean" : "modified"})`;

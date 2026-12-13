@@ -4,8 +4,10 @@
 // a pick is written to `data-picker-probe-picked` on the document and closes the sheet; `data-picker-probe` marks it
 // ready.
 
-import { defineFacet, type MachineId, type WorkspaceId } from "@dc99-tech/p4/v1";
-import { FilePicker, FolderPicker, pageHold, useComponent, useSheet } from "@dc99-tech/p4/v1/web";
+import { defineFacet, type WorkspaceId } from "@dc99-tech/p4/v1";
+import type { MachineId } from "@dc99-tech/p4/v1/environments";
+import { pageHold, useComponent, useSheet } from "@dc99-tech/p4/v1/web";
+import { FilePicker, FolderPicker } from "@dc99-tech/p4/v1/web/files";
 import { useEffect, useState } from "react";
 
 export default defineFacet((_host, self) => {

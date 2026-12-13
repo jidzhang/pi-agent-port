@@ -6,10 +6,11 @@
 // and come back (`PageConnection`: the server restarted, as the restored Pi) and reloads the page into it. Nothing for
 // anyone else, and nothing once the Pi is in use: a restore replaces the Pi whole.
 
-import { type Location, PI_WORKSPACE, type WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
+import { Button, Card, Heading, Stack, Text } from "@earendil-works/elanor-react";
+import { PI_WORKSPACE, type WorkspaceId, withTicks } from "@dc99-tech/p4/v1";
+import type { Location } from "@dc99-tech/p4/v1/harness";
 import {
 	ErrorLine,
-	LocationPicker,
 	PageConnection,
 	useAction,
 	useHeld,
@@ -21,7 +22,7 @@ import {
 	useWatch,
 	useWorkspace,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Card, Heading, Stack, Text } from "@earendil-works/elanor-react";
+import { LocationPicker } from "@dc99-tech/p4/v1/web/sessions";
 import { useEffect, useState } from "react";
 import { BackupKind, type PiBackup, type TargetChoice } from "./contract.ts";
 import { messages } from "./messages.ts";

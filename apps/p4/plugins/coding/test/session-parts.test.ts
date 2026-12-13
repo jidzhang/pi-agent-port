@@ -4,7 +4,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DescriptionIcon, plugin, type SessionPart, sidePart } from "@dc99-tech/p4/v1/web";
+import { DescriptionIcon, plugin } from "@dc99-tech/p4/v1/web";
+import { type SessionPart, sidePart } from "@dc99-tech/p4/v1/web/transcript";
 import { messages } from "../messages.ts";
 import { frameParts } from "../session-parts.ts";
 

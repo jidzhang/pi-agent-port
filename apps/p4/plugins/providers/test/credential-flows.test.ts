@@ -6,9 +6,9 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, defineFacet, type Provider } from "@dc99-tech/p4/v1";
+import type { FlowName } from "@dc99-tech/p4/v1/auth";
+import { type CredentialFlow, CredentialFlows } from "@dc99-tech/p4/v1/server/auth";
 import { fauxProvider } from "@dc99-tech/p4/v1/worker";
-import { type CredentialFlow, CredentialFlows } from "../contract.server.ts";
-import type { FlowName } from "../contract.ts";
 import { modelProviderFlow } from "../credential-flows.ts";
 import { own } from "./own-ids.ts";
 import { type ProvidersServer, providersServer } from "./server-world.ts";

@@ -1,7 +1,7 @@
 // German catalog for pi.subagents.
 
 import type { MessagesOf, Translation } from "@dc99-tech/p4/v1";
-import type { messages } from "../../subagents/messages.ts";
+import type { messages } from "@dc99-tech/p4/v1/subagents";
 
 export const catalog = {
 	namespace: "pi.subagents",

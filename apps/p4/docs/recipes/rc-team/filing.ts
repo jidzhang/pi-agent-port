@@ -1,6 +1,6 @@
 // Server code making things: a notebook filed in a workspace the plugin was told about, as the plugin.
-import type { Context, NotebookId, Reference, Source, WorkspaceId } from "@dc99-tech/p4/v1";
-import { NotesKind } from "@dc99-tech/p4/v1";
+import type { Context, Reference, Source, WorkspaceId } from "@dc99-tech/p4/v1";
+import { type NotebookId, NotesKind } from "@dc99-tech/p4/v1/notes";
 import { makeThing, type Things } from "@dc99-tech/p4/v1/server";
 import { teamPlugin } from "./plugin.ts";
 

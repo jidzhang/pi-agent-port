@@ -1,4 +1,4 @@
-// Types-only shim for `@dc99-tech/pi-telemetry` (upstream `@earendil-works/pi-telemetry@1.9.0`): the fork strips
+// Types-only shim for `@dc99-tech/pi-telemetry` (upstream `@dc99-tech/pi-telemetry@1.9.0`): the fork strips
 // telemetry from what it ships — pi's CLI runs on the local noop surface in `packages/ai/src/telemetry.ts` — so this
 // file carries only the declarations chord, durable and the apps need to type-check against the published package's
 // public surface, verbatim. Nothing here has a runtime: chord and durable are never built or run in this repository,

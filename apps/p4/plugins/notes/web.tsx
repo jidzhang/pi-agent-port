@@ -2,7 +2,8 @@
 // part), its notebooks as mentions (`@` in a composer), the plugin's heading in the add dialog, and its texts.
 
 import { defineFacet, Translations } from "@dc99-tech/p4/v1";
-import { DescriptionIcon, pluginTitle, thingMention, thingPage } from "@dc99-tech/p4/v1/web";
+import { DescriptionIcon, pluginTitle, thingPage } from "@dc99-tech/p4/v1/web";
+import { thingMention } from "@dc99-tech/p4/v1/web/mentions";
 import { NotesKind, NotesView } from "./contract.ts";
 import { messages } from "./messages.ts";
 import { NotesSettings } from "./notes-settings.tsx";

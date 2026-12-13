@@ -4,15 +4,13 @@
 // Participant here". Who set it is named under the hidden-names rule (`ShareBy`): an agent the reader may not name is "an
 // agent", someone since removed "someone removed". The party's sheet shows the line (`share-rows.tsx`).
 
-import type { RoleValue, ShareRow, ShareSetter, WorkspaceId } from "@dc99-tech/p4/v1";
-import { useMessages, useMessageText, useNames, useWatch } from "@dc99-tech/p4/v1/web";
 import { Text } from "@earendil-works/elanor-react";
-import { messages } from "./messages.ts";
+import type { RoleValue, ShareRow, ShareSetter, WorkspaceId } from "@dc99-tech/p4/v1";
+import { thingsMessages as messages, Workspace } from "@dc99-tech/p4/v1";
+import { useMessages, useMessageText, useNames, useThingHold, useWatch } from "@dc99-tech/p4/v1/web";
 import { page, RUNG_WORD } from "./page-messages.ts";
 import styles from "./page-parts.module.css";
 import { roleText } from "./share.ts";
-import { useThingHold } from "./thing-page.ts";
-import { Workspace } from "./workspace.ts";
 
 /** The words of `row`'s Why? (see the file's head). */
 export function WhyLine({

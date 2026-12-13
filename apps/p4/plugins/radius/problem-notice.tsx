@@ -1,9 +1,9 @@
 // A problem on the page: its plain words in a notice, and Radius's or pi-env's own words behind Details with a copy
 // button, never the main message.
 
-import { useMessages, useMessageText } from "@dc99-tech/p4/v1/web";
 import { CodeSnippet, Collapsible, CopyButton, Notice, Stack } from "@earendil-works/elanor-react";
-import type { Problem } from "./contract.ts";
+import type { Problem } from "@dc99-tech/p4/v1";
+import { useMessages, useMessageText } from "@dc99-tech/p4/v1/web";
 import { messages } from "./messages.ts";
 
 /** The notice for `problem`. */

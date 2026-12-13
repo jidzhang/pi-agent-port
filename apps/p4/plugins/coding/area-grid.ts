@@ -11,7 +11,8 @@
 // placement rule), what a drag changes (`arranged`), what a close leaves (`closeViews`), what the address's focused
 // view makes of the grid (`withFocused`).
 
-import type { ConversationKey, SessionId, ThingId } from "@dc99-tech/p4/v1";
+import type { SessionId, ThingId } from "@dc99-tech/p4/v1";
+import type { ConversationKey } from "@dc99-tech/p4/v1/harness";
 import {
 	activatePane,
 	closePanes,
@@ -25,9 +26,9 @@ import {
 	panesOf,
 	paneTree,
 	parsePaneTree,
-	type SidePlacement,
 	splitPane,
-} from "@dc99-tech/p4/v1/web";
+} from "@dc99-tech/p4/v1/web/layout";
+import type { SidePlacement } from "@dc99-tech/p4/v1/web/transcript";
 import { codingPlugin } from "./plugin.ts";
 
 /** A view of the area other than the transcript, with its last piece. */

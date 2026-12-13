@@ -4,9 +4,10 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { type ExpandedMention, INPUT_ENTRY, inputDraft, type MentionTypeName } from "@dc99-tech/p4/v1";
+import { type ExpandedMention, INPUT_ENTRY, inputDraft } from "@dc99-tech/p4/v1/harness";
 import { ids } from "@dc99-tech/p4/v1/testing";
 import type { EntryRecord } from "@dc99-tech/p4/v1/web";
+import type { MentionTypeName } from "../contract.ts";
 import { sentValue } from "../sent-value.ts";
 
 const ANN = { kind: "person", person: ids.person("p1"), name: "Ann" } as const;

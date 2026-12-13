@@ -30,6 +30,7 @@ import {
 	sqliteBackend,
 	str,
 } from "@dc99-tech/p4/v1";
+import type { BackupStatus } from "@dc99-tech/p4/v1/backup";
 import {
 	FileSyncStateStore,
 	FileSystemSyncRemote,
@@ -38,7 +39,7 @@ import {
 	uploadSession,
 } from "@dc99-tech/p4/v1/server";
 import { ids } from "@dc99-tech/p4/v1/testing";
-import type { BackupStatus, DeviceId } from "../plugins/backup/contract.ts";
+import type { DeviceId } from "../plugins/backup/own.ts";
 import { StreamedUpload } from "../plugins/backup/streamed-upload.ts";
 import { BackupUploader } from "../plugins/backup/uploader.ts";
 import { benchResults } from "./support/result.ts";

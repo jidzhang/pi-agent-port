@@ -8,20 +8,18 @@
 // (`ChipsProvider`): a long transcript mounts no tooltip per chip. A chip's text, as copied and read aloud, is the
 // said text's `@<label>`.
 
-import { checkValue, type JsonValue, type MentionTypeName, type MentionWhere, type TableItem } from "@dc99-tech/p4/v1";
+import { Chip, Tooltip, type TooltipHandle } from "@earendil-works/elanor-react";
+import { checkValue, type JsonValue, type TableItem } from "@dc99-tech/p4/v1";
+import type { MentionTypeName, MentionWhere } from "@dc99-tech/p4/v1/mentions";
+import { useMessages, useMessageText, useRegistry, useViewHost } from "@dc99-tech/p4/v1/web";
 import {
 	type ChipProps,
 	type MentionOutcome,
 	type MentionTypeEntry,
 	MentionTypes,
-	useMessages,
-	useMessageText,
-	useRegistry,
-	useSessionSide,
-	useViewHost,
-} from "@dc99-tech/p4/v1/web";
-import { Chip, Tooltip, type TooltipHandle } from "@earendil-works/elanor-react";
+} from "@dc99-tech/p4/v1/web/mentions";
 import { cloneElement, createContext, type ReactElement, type ReactNode, use, useMemo, useState } from "react";
+import { useSessionSide } from "./contract.web.ts";
 import styles from "./mention-chip.module.css";
 import { messages } from "./messages.ts";
 
@@ -90,7 +88,7 @@ function Known(
 	const Own = entry.page.Chip;
 	const chip: ChipProps<JsonValue> = { subject, label, where, place, outcome, WithTooltip };
 	const drawn = Own === undefined ? <GenericChip {...chip} entry={entry} /> : <Own {...chip} />;
-	const at = place === "transcript" ? entry.page.open?.(subject, where) : undefined;
+	const at = place === "transcript" ? entry.page.open?.(subject, label, where) : undefined;
 	// A side entry opens only where the session shows with a side pane.
 	if (at === undefined || (at.kind === "side" && side === undefined)) return drawn;
 	const what = text(entry.page.describe?.(subject) ?? entry.page.title);

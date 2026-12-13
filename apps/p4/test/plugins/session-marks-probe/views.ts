@@ -1,6 +1,6 @@
 // The session marks probe's Selection (`session-mark.test.ts`): every session anywhere below a workspace, by name.
 
-import { SessionWorkspace } from "@dc99-tech/p4/v1";
+import { SessionWorkspace } from "@dc99-tech/p4/v1/sessions";
 import { sessionMarksProbePlugin } from "./plugin.ts";
 
 /** Every session anywhere below, by name. */

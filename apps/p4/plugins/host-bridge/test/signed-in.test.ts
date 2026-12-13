@@ -5,11 +5,11 @@
 import assert from "node:assert/strict";
 import { after, before, beforeEach, describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
+import { MyPreferences } from "@dc99-tech/p4/v1/preferences";
 import { BROWSER_SKIP, type Browser, DESKTOP, owner, PHONE } from "@dc99-tech/p4/v1/testing";
+import { Theme } from "@dc99-tech/p4/v1/web/chrome";
+import { recordFrames } from "../../../test/page-tools.ts";
 import { eventually } from "../../../test/until.ts";
-import { Theme } from "../../chrome/preferences.ts";
-import { MyPreferences } from "../../preferences/contract.ts";
-import { recordFrames } from "../../things/test/page-world.ts";
 import type { Appearance } from "../spec/schemas.ts";
 import { VERSION } from "../spec/wire.ts";
 import { AppPage, areas, change, expected, READY, show } from "./app-page.ts";

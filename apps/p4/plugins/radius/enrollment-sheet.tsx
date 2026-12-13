@@ -3,11 +3,11 @@
 // its label, and "New code"; once the agent runs, the sync adds the machine to Pi. A modal on a desktop, a drawer on a
 // phone.
 
+import { Button, CodeSnippet, CopyButton, Stack, Text } from "@earendil-works/elanor-react";
 import { formatTime } from "@dc99-tech/p4/v1";
 import { ErrorLine, SheetFrame, useMessages } from "@dc99-tech/p4/v1/web";
-import { Button, CodeSnippet, CopyButton, Stack, Text } from "@earendil-works/elanor-react";
-import type { Enrollment } from "./contract.ts";
 import { messages } from "./messages.ts";
+import type { Enrollment } from "./own.ts";
 
 /** What the sheet shows: the code once it came, whether one is being asked for, why the last ask failed. */
 export type EnrollmentSheetProps = {

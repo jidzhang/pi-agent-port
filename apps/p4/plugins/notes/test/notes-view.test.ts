@@ -12,15 +12,17 @@ import { join, relative, sep } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { BACKGROUND_CONTEXT as context, NotesKind } from "@dc99-tech/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
 import { makeThing, Things } from "@dc99-tech/p4/v1/server";
 import { BROWSER_SKIP, SHOTS } from "@dc99-tech/p4/v1/testing";
 import { transform } from "esbuild";
 import * as React from "react";
 import * as jsx from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BY, closeChecked, type HooksWorld, hooksWorld } from "../../things/test/hooks-world.ts";
-import { LOOKS, type Look } from "../../things/test/page-world.ts";
+import { closeChecked, type HooksWorld, hooksWorld } from "../../../test/hooks-world.ts";
+import { LOOKS, type Look } from "../../../test/page-tools.ts";
+import { BY } from "../../../test/things/kind-server.ts";
+import { NotesKind } from "../contract.ts";
 import { NotesStore } from "../store.ts";
 
 /** A module of this repository compiled to CommonJS and run with `modules` as what it imports (by specifier). */
@@ -55,8 +57,8 @@ it("a note added leaves every other row's props as they were, its callbacks incl
 		"@dc99-tech/p4/v1": { hostLanguage: () => language, withTicks: (ref: unknown) => ref },
 		"@dc99-tech/p4/v1/web": web,
 	};
-	modules["./texts.ts"] = await load("../../things/texts.ts", modules);
-	web.useAction = (await load("../../things/contract.web.ts", modules)).useAction;
+	modules["./texts.ts"] = await load("../../../src/things/texts.ts", modules);
+	web.useAction = (await load("../../../src/things/contract.web.ts", modules)).useAction;
 	const NotesScreen = (await load("../notes-view.tsx", modules)).NotesScreen as (props: unknown) => {
 		props: { children: ({ type?: unknown; props: { children: RowElement[] } } | undefined)[] };
 	};

@@ -19,8 +19,8 @@ import type { MessageData } from "@dc99-tech/p4/v1";
 import { piEnvDaemons } from "@dc99-tech/p4/v1/server";
 import { eventually } from "../../../test/until.ts";
 import { AskpassBroker } from "../askpass.ts";
-import type { TestRun } from "../contract.ts";
 import { fingerprintOf } from "../fingerprint.ts";
+import type { TestRun } from "../own.ts";
 import { runTest, type TestPlan, type TestSignIn } from "../tester.ts";
 import { freePort, SSHD_SKIP, type Sshd, startSshd } from "./sshd.ts";
 

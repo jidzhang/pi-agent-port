@@ -8,8 +8,9 @@
 // shown one: Chat shows, in place). The transcript stays mounted while a view shows. The same stored area as the
 // desktop's grid, read flat.
 
-import { type Pane, type PaneId, type PaneNode, panesOf, useMessages } from "@dc99-tech/p4/v1/web";
 import { Chip } from "@earendil-works/elanor-react";
+import { useMessages } from "@dc99-tech/p4/v1/web";
+import { type Pane, type PaneId, type PaneNode, panesOf } from "@dc99-tech/p4/v1/web/layout";
 import { type ReactNode, type RefObject, useEffect, useRef } from "react";
 import { TRANSCRIPT } from "./area-grid.ts";
 import type { AreaActions } from "./area-moves.ts";

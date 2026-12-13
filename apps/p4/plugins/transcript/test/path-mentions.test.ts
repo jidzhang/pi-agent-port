@@ -5,7 +5,8 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import type { JsonValue, MentionTypeName } from "@dc99-tech/p4/v1";
+import type { JsonValue } from "@dc99-tech/p4/v1";
+import type { MentionTypeName } from "@dc99-tech/p4/v1/mentions";
 import { PathMentions } from "../path-mentions.ts";
 
 const FILE = "pi.files.file" as MentionTypeName;

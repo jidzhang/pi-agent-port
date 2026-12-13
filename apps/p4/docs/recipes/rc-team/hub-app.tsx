@@ -3,12 +3,12 @@
 // only); its main area shows the focus's own view by the view order, hosted with the rest of the app's piece, or a
 // level's Settings under `~settings`. Named where no place opening with it is above the target (the switcher's pick),
 // it can't show the target and says so (`AppCannotShow`).
-
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import type { PathRow, WorkspaceId } from "@dc99-tech/p4/v1";
+import { compareNames } from "@dc99-tech/p4/v1";
 import {
 	AppCannotShow,
 	type AppProps,
-	compareNames,
 	HostedView,
 	Settings,
 	type Target,
@@ -19,7 +19,6 @@ import {
 	useWorkspace,
 	type ViewRoute,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
 import { useMemo } from "react";
 import { HubApp, Team } from "./contract.ts";
 import type { HubMode } from "./hub-route.ts";

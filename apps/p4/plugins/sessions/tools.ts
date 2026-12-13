@@ -17,9 +17,9 @@ import {
 	WorkspaceId,
 	withTicks,
 } from "@dc99-tech/p4/v1";
+import { chord } from "@dc99-tech/p4/v1/worker";
 import {
 	answered,
-	chord,
 	defineTool,
 	getThingWith,
 	inEffectAt,
@@ -30,7 +30,7 @@ import {
 	thingTools,
 	WORKSPACE_FROM,
 	workspaceTools,
-} from "@dc99-tech/p4/v1/worker";
+} from "@dc99-tech/p4/v1/worker/harness";
 import {
 	DefaultsFields,
 	FIRST_DEFAULTS,

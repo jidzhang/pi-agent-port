@@ -9,10 +9,11 @@ import { mkdir, readFile, realpath, rm, symlink, writeFile } from "node:fs/promi
 import { join } from "node:path";
 import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, withAbortSignal } from "@dc99-tech/p4/v1";
-import { FileError, type MachineHost } from "@dc99-tech/p4/v1/server";
+import { FileError } from "@dc99-tech/p4/v1/server";
+import type { MachineHost } from "@dc99-tech/p4/v1/server/environments";
 import { ids } from "@dc99-tech/p4/v1/testing";
-import type { DeviceId } from "../contract.ts";
 import { folderTarget } from "../folder.ts";
+import type { DeviceId } from "../own.ts";
 import { BackupTargets } from "../targets.ts";
 import { opened, withBackup } from "./backup-world.ts";
 

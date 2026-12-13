@@ -3,12 +3,12 @@
 // machine out of reach, or how its program ended), and once it ended Start again here (a small link-style button: a new
 // terminal where it ran, in its place).
 
+import { Button, Text } from "@earendil-works/elanor-react";
 import type { ConnectionState } from "@dc99-tech/p4/v1";
 import { useMessages, useNarrowViewport } from "@dc99-tech/p4/v1/web";
-import { Button, Text } from "@earendil-works/elanor-react";
-import type { TerminalRow } from "./contract.ts";
 import { useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";
+import type { TerminalRow } from "./own.ts";
 import styles from "./pane.module.css";
 import type { PaneControls } from "./pane-controls.ts";
 

@@ -8,13 +8,8 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, it } from "node:test";
-import {
-	BACKGROUND_CONTEXT as context,
-	conversationKey,
-	type InputAuthor,
-	inputAuthor,
-	inputDraft,
-} from "@dc99-tech/p4/v1";
+import { BACKGROUND_CONTEXT as context } from "@dc99-tech/p4/v1";
+import { conversationKey, type InputAuthor, inputAuthor, inputDraft } from "@dc99-tech/p4/v1/harness";
 import { createModels } from "@dc99-tech/pi-ai";
 import { createRegistry, defineDoc, defineExtension, defineTask, Harness } from "@dc99-tech/pi-durable";
 import { openNodeSqliteStorage } from "@dc99-tech/pi-durable/storage/sqlite/node";

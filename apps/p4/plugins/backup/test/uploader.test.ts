@@ -10,11 +10,17 @@ import { join } from "node:path";
 import { describe, it } from "node:test";
 import { BACKGROUND_CONTEXT as context, PluginError } from "@dc99-tech/p4/v1";
 import { FileSystemSyncRemote, NodeExecutionEnv } from "@dc99-tech/p4/v1/server";
-import { FileSyncStateStore, FlushScheduler, type SessionSyncUploader, uploadSession } from "@dc99-tech/p4/v1/worker";
+import {
+	FileSyncStateStore,
+	FlushScheduler,
+	type SessionSyncUploader,
+	uploadSession,
+} from "@dc99-tech/p4/v1/worker";
+import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
-import { type BackupStatus, type DeviceId, INVALID_TARGET, NO_TARGET, SESSION_GONE } from "../contract.ts";
+import type { BackupStatus } from "../contract.ts";
+import { type DeviceId, INVALID_TARGET, NO_TARGET, SESSION_GONE } from "../own.ts";
 import { BackupUploader } from "../uploader.ts";
-import { storeWithWriter } from "./store-with-writer.ts";
 
 /** Two Pi servers' device ids: the backup's own brand, made here for the test. */
 const DEV_A = "dev-a" as DeviceId;

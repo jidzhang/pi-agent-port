@@ -3,7 +3,8 @@
 // settings).
 
 import type { ComposeContext, RegistryTable, TableItem } from "@dc99-tech/p4/v1";
-import type { Extension, RunSettings } from "@dc99-tech/p4/v1/worker";
+import type { Extension } from "@dc99-tech/p4/v1/worker";
+import type { RunSettings } from "./contract.worker.ts";
 
 /**
  * `HarnessPlugins`' value: every contribution's extensions by name, in table order (by plugin name); a name taken

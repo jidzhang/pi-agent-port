@@ -1,7 +1,7 @@
 // German catalog for pi.home.
 
 import type { MessagesOf, Translation } from "@dc99-tech/p4/v1";
-import type { messages } from "../../home/messages.ts";
+import type { messages } from "@dc99-tech/p4/v1/home";
 
 export const catalog = {
 	namespace: "pi.home",

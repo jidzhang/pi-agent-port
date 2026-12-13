@@ -7,7 +7,10 @@
 // machine's name; its "Use …" picks the folder it shows. Without the files plugin there is no Browse…. Browsing is a
 // state of the sheet, not a history step: its Back returns to the choosing state, the page's Back closes the sheet.
 
-import { type FolderPath, type Location, type MachineId, ThisDevice, type WorkspaceId } from "@dc99-tech/p4/v1";
+import { Button, Stack, Text } from "@earendil-works/elanor-react";
+import type { FolderPath, WorkspaceId } from "@dc99-tech/p4/v1";
+import { type MachineId, ThisDevice } from "@dc99-tech/p4/v1/environments";
+import type { Location } from "@dc99-tech/p4/v1/harness";
 import {
 	CheckIcon,
 	ChevronLeftIcon,
@@ -16,24 +19,23 @@ import {
 	ChoiceRow,
 	ComputerIcon,
 	FolderOpenIcon,
-	FolderPicker,
 	HistoryIcon,
 	HomeIcon,
 	RowHeading,
 	useComponent,
 	useHeld,
 	useLive,
-	useMachines,
 	useMessages,
 	useThings,
 	useWatch,
 } from "@dc99-tech/p4/v1/web";
-import { Button, Stack, Text } from "@earendil-works/elanor-react";
+import { useMachines } from "@dc99-tech/p4/v1/web/environments";
+import { FolderPicker } from "@dc99-tech/p4/v1/web/files";
 import { useState } from "react";
-import { RecentFolders } from "./contract.ts";
 import styles from "./location-picker.module.css";
 import { shortened, useHome } from "./location-words.tsx";
 import { messages } from "./messages.ts";
+import { RecentFolders } from "./own.ts";
 
 /**
  * The choices (see the file's head): `onPick` gets the folder picked; `nullIsHome`, whether a `null` value is This

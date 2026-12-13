@@ -4,9 +4,10 @@
 // button keeps the focus in the field, so the caret stays where it was (`keepFocus` around each entry: the field's own
 // controls have Elanor's): the More menu takes no focus either, and a pick in it closes it.
 
-import type { MentionWhere, TableItem } from "@dc99-tech/p4/v1";
-import { MoreHorizIcon, useMessages, useNarrowViewport, usePopup, useRegistry } from "@dc99-tech/p4/v1/web";
 import { Composer, IconButton, Popover } from "@earendil-works/elanor-react";
+import type { TableItem } from "@dc99-tech/p4/v1";
+import type { MentionWhere } from "@dc99-tech/p4/v1/mentions";
+import { MoreHorizIcon, useMessages, useNarrowViewport, usePopup, useRegistry } from "@dc99-tech/p4/v1/web";
 import { type MouseEvent, useMemo } from "react";
 import type { MessageChip } from "./chips.tsx";
 import styles from "./composer.module.css";

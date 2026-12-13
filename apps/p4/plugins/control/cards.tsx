@@ -4,9 +4,10 @@
 // failed", "Restart failed") and its lines: its output while its script runs, its error once it settled (a settled
 // script keeps only its calls' errors).
 
-import type { MessageData } from "@dc99-tech/p4/v1";
-import { type CardCall, type NestedCall, type ToolCard, useMessageText } from "@dc99-tech/p4/v1/web";
 import { Text } from "@earendil-works/elanor-react";
+import type { MessageData } from "@dc99-tech/p4/v1";
+import { useMessageText } from "@dc99-tech/p4/v1/web";
+import type { CardCall, NestedCall, ToolCard } from "@dc99-tech/p4/v1/web/transcript";
 import { messages } from "./messages.ts";
 
 /** The apply's card: applying, applied, or failed with what failed. */

@@ -9,19 +9,17 @@
 
 import { agentTool, defineFacet, Translations } from "@dc99-tech/p4/v1";
 import {
-	type CardCall,
 	ChatBubbleIcon,
 	Components,
 	componentOf,
-	type Label,
 	moveOption,
 	pluginTitle,
 	SettingsIcon,
 	SmartToyIcon,
 	thingPage,
-	toolCard,
 	workspacePage,
 } from "@dc99-tech/p4/v1/web";
+import { type CardCall, type Label, toolCard } from "@dc99-tech/p4/v1/web/transcript";
 import { AgentKind, SessionDefaultsKind, SessionWorkspace } from "./contract.ts";
 import { FirstLogin, LocationPicker, SessionLocation, SessionMark, StartLocationPicker } from "./contract.web.ts";
 import { DefaultsMake, DefaultsSettings } from "./defaults-form.tsx";

@@ -20,25 +20,30 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { encodeSnapshot } from "@dc99-tech/chord/sync";
 import {
-	BackupKind,
 	BACKGROUND_CONTEXT as context,
 	type P4Principal,
 	type SessionId,
-	SessionWorkspace,
 	sessionOf,
-	ThisDevice,
 	type WithTicks,
 	withTicks,
 } from "@dc99-tech/p4/v1";
-import { FileSystemSyncRemote, makeWorkspace, NodeExecutionEnv, ServerRuntime, Things } from "@dc99-tech/p4/v1/server";
-import { ids, type TestServer, testServer } from "@dc99-tech/p4/v1/testing";
+import { ThisDevice } from "@dc99-tech/p4/v1/environments";
+import {
+	FileSystemSyncRemote,
+	makeWorkspace,
+	NodeExecutionEnv,
+	ServerRuntime,
+	Things,
+} from "@dc99-tech/p4/v1/server";
+import { SessionWorkspace } from "@dc99-tech/p4/v1/sessions";
+import { ids, owner as machineOwner, type TestServer, testServer, thingsStore } from "@dc99-tech/p4/v1/testing";
 import { BackupProbe } from "../../../test/plugins/backup-probe/contract.ts";
+import { storeWithWriter } from "../../../test/store-with-writer.ts";
 import { eventually } from "../../../test/until.ts";
-import { ThingsStore } from "../../things/contract.server.ts";
+import { BackupKind } from "../contract.ts";
 import { BackupDevice } from "../device.ts";
 import { backupsAt, RestoreRefused, restorePi } from "../restore.ts";
 import { oneOf } from "./backup-world.ts";
-import { storeWithWriter } from "./store-with-writer.ts";
 
 /** The probe plugin: a session worker's writer. */
 const PROBE = fileURLToPath(new URL("../../../test/plugins/backup-probe/", import.meta.url));
@@ -58,7 +63,7 @@ async function asOwner<T>(
 	t: TestServer,
 	fn: (backup: WithTicks<typeof BackupKind.contract, ["manage"]>) => Promise<T>,
 ): Promise<T> {
-	const { person, name } = await (await t.host.get(ThingsStore, {}, context)).machineOwner({}, context);
+	const { person, name } = await machineOwner(t, context);
 	const owner: P4Principal = { kind: "person", person: person, name };
 	const client = await t.client(owner, context);
 	try {
@@ -117,7 +122,7 @@ describe("a Pi restored", () => {
 				sessions.push(session);
 			}
 			const [one, two, gone] = sessions as [SessionId, SessionId, SessionId];
-			await (await first.host.get(ThingsStore, {}, context)).removeWorkspace({ workspace: gone }, context);
+			await (await thingsStore(first.host, context)).removeWorkspace({ workspace: gone }, context);
 			await eventually(
 				() => existsSync(join(folder, gone)),
 				(there) => !there,

@@ -4,7 +4,9 @@
 // terminal's id, which the call's `details` carry: a top-level call and a running script's call have them; a settled
 // script keeps only its calls' cut arguments, so its calls show their line alone.
 
+import { Button, CodeSnippet, Text } from "@earendil-works/elanor-react";
 import type { FacetSelf } from "@dc99-tech/p4/v1";
+import { useMessages } from "@dc99-tech/p4/v1/web";
 import {
 	type CardCall,
 	type Label,
@@ -12,10 +14,8 @@ import {
 	type ToolCall,
 	type ToolCard,
 	toolCard,
-	useMessages,
 	useSessionSide,
-} from "@dc99-tech/p4/v1/web";
-import { Button, CodeSnippet, Text } from "@earendil-works/elanor-react";
+} from "@dc99-tech/p4/v1/web/transcript";
 import { CALL_LINES, callLine, type LineOf, type UsedTerminal, usedTerminal } from "./call-line.ts";
 import { TerminalsPane } from "./contract.web.ts";
 import { messages } from "./messages.ts";

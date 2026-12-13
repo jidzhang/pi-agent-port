@@ -4,7 +4,8 @@
 // comes down from Pi), where signing in happens: the provider has no sign-in of its own. For everyone let in on it: it
 // shows only what its plain `info` says.
 
-import type { ModelInfo } from "@dc99-tech/p4/v1";
+import { Search, Stack, Text } from "@earendil-works/elanor-react";
+import type { ModelInfo } from "@dc99-tech/p4/v1/providers";
 import {
 	ActionRow,
 	RowList,
@@ -17,7 +18,6 @@ import {
 	useWatch,
 	ValueRow,
 } from "@dc99-tech/p4/v1/web";
-import { Search, Stack, Text } from "@earendil-works/elanor-react";
 import { useState } from "react";
 import { RadiusAccount, type RadiusModelProvider } from "./contract.ts";
 import { messages } from "./messages.ts";

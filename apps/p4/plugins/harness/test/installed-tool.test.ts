@@ -10,13 +10,13 @@ import { BACKGROUND_CONTEXT as context, defineFacet, obj, plugin, str } from "@d
 import {
 	type ConversationId,
 	defineExtension,
-	defineTool,
 	fauxAssistantMessage,
 	fauxText,
 	fauxToolCall,
-	HarnessPlugins,
 	ROOT_CONVERSATION_ID,
 } from "@dc99-tech/p4/v1/worker";
+import { HarnessPlugins } from "../contract.worker.ts";
+import { defineTool } from "../harness-part.ts";
 import { installedTool } from "../installed-tool.ts";
 import {
 	FAUX,

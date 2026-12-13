@@ -6,24 +6,13 @@
 // (`ModelProviderCode`): pi-ai's Radius provider, whose requests go out with the auth the server's `authorize` gave.
 
 import { contribute, defineFacet } from "@dc99-tech/p4/v1";
-import {
-	Connection,
-	chord,
-	loadProvider,
-	MachineEnvs,
-	ModelProviderCode,
-	openProcess,
-	RemoteExecutionEnv,
-	thingHarness,
-} from "@dc99-tech/p4/v1/worker";
-import {
-	RADIUS_PROVIDER,
-	RadiusMachine,
-	type RadiusMachineId,
-	RadiusModelProvider,
-	RadiusTargets,
-} from "./contract.ts";
+import { Connection, chord, loadProvider, openProcess, RemoteExecutionEnv } from "@dc99-tech/p4/v1/worker";
+import { MachineEnvs } from "@dc99-tech/p4/v1/worker/environments";
+import { thingHarness } from "@dc99-tech/p4/v1/worker/harness";
+import { ModelProviderCode } from "@dc99-tech/p4/v1/worker/providers";
+import { RadiusMachine, type RadiusMachineId, RadiusModelProvider } from "./contract.ts";
 import { MachineConnections } from "./machine-connections.ts";
+import { RADIUS_PROVIDER, RadiusTargets } from "./own.ts";
 import { radiusPlugin } from "./plugin.ts";
 
 export default defineFacet((host, self) => {

@@ -22,8 +22,9 @@ import { type Context, BACKGROUND_CONTEXT as context, withCancel } from "@dc99-t
 import { createPlugins, type Plugins } from "@dc99-tech/chord/plugins";
 import { nodeBaseInputs, type SurfaceBuilt, webSurface } from "@dc99-tech/chord/surfaces";
 import { type EpochMs, epochNow, type ServerBase, until } from "@dc99-tech/p4/v1";
+import { within } from "@dc99-tech/p4/v1/testing";
 import { BASE_RECORD_MS, BaseRecords, type BaseRecordsOptions, INSTALLED_BASES } from "../src/base-code.ts";
-import { deadlines, eventually, within } from "./until.ts";
+import { deadlines, eventually } from "./until.ts";
 
 /** What a test made: closed after it. */
 const made: (() => Promise<void> | void)[] = [];

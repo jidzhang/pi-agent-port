@@ -2,10 +2,18 @@
 
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { BACKGROUND_CONTEXT as context, defineFacet, int, isChordError, plugin, str, until } from "@dc99-tech/p4/v1";
-import { Preferences } from "@dc99-tech/p4/v1/server";
+import {
+	BACKGROUND_CONTEXT as context,
+	defineFacet,
+	int,
+	isChordError,
+	plugin,
+	str,
+	until,
+} from "@dc99-tech/p4/v1";
 import { ids } from "@dc99-tech/p4/v1/testing";
-import { world } from "../../things/test/world.ts";
+import { world } from "../../../test/things/world.ts";
+import { Preferences } from "../contract.server.ts";
 import { MyPreferences, readPreferenceValue } from "../contract.ts";
 import preferences from "../server.ts";
 

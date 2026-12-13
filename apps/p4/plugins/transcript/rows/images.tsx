@@ -6,10 +6,10 @@
 // as squares the grid sizes; each named "Image N of M", loaded lazily. Not pressable: the full-screen viewer is
 // Elanor's ImageViewer, not built yet (ERNDL-1237).
 
-import type { ImageReference } from "@dc99-tech/p4/v1";
-import { BACKGROUND_CONTEXT, reportError, withAbortSignal } from "@dc99-tech/p4/v1";
-import { useMessages } from "@dc99-tech/p4/v1/web";
 import { ImageGrid } from "@earendil-works/elanor-react";
+import { BACKGROUND_CONTEXT, reportError, withAbortSignal } from "@dc99-tech/p4/v1";
+import type { ImageReference } from "@dc99-tech/p4/v1/sessions";
+import { useMessages } from "@dc99-tech/p4/v1/web";
 import { useEffect, useState } from "react";
 import { messages } from "../messages.ts";
 import { useTranscript } from "../transcript-context.ts";

@@ -16,36 +16,33 @@ import { getHeapStatistics } from "node:v8";
 import { deflateSync } from "node:zlib";
 import { pluginFile } from "@dc99-tech/chord/plugins";
 import {
-	AgentKind,
 	type Context,
 	constant,
 	contribute,
-	conversationKey,
 	defineFacet,
 	idOf,
-	type ModelId,
 	obj,
 	type PersonId,
-	type ProviderId,
+	type Provider,
 	str,
 	type ThingId,
 	ThingsList,
 	until,
 	Workspace,
 } from "@dc99-tech/p4/v1";
+import { conversationKey } from "@dc99-tech/p4/v1/harness";
+import type { ModelId, ProviderId } from "@dc99-tech/p4/v1/providers";
+import { AgentKind } from "@dc99-tech/p4/v1/sessions";
+import { lazyStream, ROOT_CONVERSATION_ID, WorkerRuntime } from "@dc99-tech/p4/v1/worker";
 import {
 	defineTool,
 	type HeldThing,
 	HeldThings,
 	type Holding,
-	lazyStream,
-	type Provider,
-	ROOT_CONVERSATION_ID,
 	SessionHarness,
 	SessionSettings,
 	thingHarness,
-	WorkerRuntime,
-} from "@dc99-tech/p4/v1/worker";
+} from "@dc99-tech/p4/v1/worker/harness";
 import type { Model } from "@dc99-tech/pi-ai";
 import { HBench } from "./contract.ts";
 import { hbenchPlugin } from "./plugin.ts";

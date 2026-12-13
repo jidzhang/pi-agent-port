@@ -11,13 +11,13 @@
 import {
 	defineFacet,
 	type KindName,
-	NotesKind,
 	obj,
 	str,
 	type ThingId,
 	type ViewId,
 	type WorkspaceId,
 } from "@dc99-tech/p4/v1";
+import { NotesKind } from "@dc99-tech/p4/v1/notes";
 import {
 	KindMake,
 	type ListFrom,

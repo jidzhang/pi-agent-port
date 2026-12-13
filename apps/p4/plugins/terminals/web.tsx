@@ -3,7 +3,9 @@
 // agents' terminal tools' cards (`tool-cards.tsx`), and the plugin's texts.
 
 import { defineFacet, Translations } from "@dc99-tech/p4/v1";
-import { MachineSettingsParts, SessionParts, sidePart, TerminalIcon } from "@dc99-tech/p4/v1/web";
+import { TerminalIcon } from "@dc99-tech/p4/v1/web";
+import { MachineSettingsParts } from "@dc99-tech/p4/v1/web/environments";
+import { SessionParts, sidePart } from "@dc99-tech/p4/v1/web/transcript";
 import { TerminalsPane } from "./contract.web.ts";
 import { MachineTerminalsPart } from "./machine-terminals-part.tsx";
 import { messages } from "./messages.ts";

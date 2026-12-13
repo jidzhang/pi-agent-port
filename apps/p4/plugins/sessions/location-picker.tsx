@@ -5,9 +5,15 @@
 // closes first, staying a sheet across a rotation while open; each opening at the choosing step). A folder picked
 // there is handed on and closes it. Read-only without `onChange`: the words alone (`location-words.tsx`).
 
-import type { Location } from "@dc99-tech/p4/v1";
-import { ChevronRightIcon, ComputerIcon, KeyboardArrowDownIcon, PickerShell, useMessages } from "@dc99-tech/p4/v1/web";
 import { Button } from "@earendil-works/elanor-react";
+import type { Location } from "@dc99-tech/p4/v1/harness";
+import {
+	ChevronRightIcon,
+	ComputerIcon,
+	KeyboardArrowDownIcon,
+	PickerShell,
+	useMessages,
+} from "@dc99-tech/p4/v1/web";
 import type { LocationPickerProps } from "./contract.web.ts";
 import styles from "./location-picker.module.css";
 import { LocationChoices } from "./location-sheet.tsx";

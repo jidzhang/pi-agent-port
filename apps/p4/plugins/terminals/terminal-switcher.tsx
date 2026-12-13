@@ -4,12 +4,19 @@
 // ended, the agent's marked, the shown one checked), then Kill (Remove once ended) of the shown one, then the places a
 // new terminal opens at (`NewItems`). The marker on the trigger says another terminal has news.
 
-import { CheckIcon, CloseIcon, KeyboardArrowDownIcon, SmartToyIcon, useMessages, usePopup } from "@dc99-tech/p4/v1/web";
 import { Menu, ProjectSwitcher } from "@earendil-works/elanor-react";
-import type { TerminalRow } from "./contract.ts";
+import {
+	CheckIcon,
+	CloseIcon,
+	KeyboardArrowDownIcon,
+	SmartToyIcon,
+	useMessages,
+	usePopup,
+} from "@dc99-tech/p4/v1/web";
 import { useLocationWords } from "./location-words.ts";
 import { messages } from "./messages.ts";
 import { NewItems } from "./new-terminal.tsx";
+import type { TerminalRow } from "./own.ts";
 import styles from "./pane.module.css";
 import type { PaneControls } from "./pane-controls.ts";
 import type { TerminalListProps } from "./terminal-list.tsx";

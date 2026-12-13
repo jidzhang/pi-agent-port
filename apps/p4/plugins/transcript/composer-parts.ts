@@ -4,9 +4,9 @@
 // render), and left out. Two triggers match the same text when they do with Elanor's defaults filled in (`word-start`,
 // no spaces: `{ character: "@" }` is `{ character: "@", position: "word-start", spaces: false }`).
 
-import type { RegistryConflict, RegistryTable, TableItem } from "@dc99-tech/p4/v1";
 import type { ComposerSuggestionTrigger } from "@earendil-works/elanor-react";
-import { collectedByKey } from "../things/collect.ts";
+import type { RegistryConflict, RegistryTable, TableItem } from "@dc99-tech/p4/v1";
+import { collectedByKey } from "@dc99-tech/p4/v1";
 import type { ComposerPart } from "./contract.web.ts";
 
 /** A suggestions entry of `ComposerParts`. */

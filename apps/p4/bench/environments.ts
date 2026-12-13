@@ -23,39 +23,35 @@ import { runInNewContext } from "node:vm";
 import {
 	type Ctx,
 	BACKGROUND_CONTEXT as context,
-	type MachineId,
-	Machines,
-	MachineV1,
 	type P4Principal,
 	type PluginFacet,
 	type Reference,
+	type Source,
 	type ThingId,
-	ThisDevice,
 	until,
 	type WorkspaceId,
 } from "@dc99-tech/p4/v1";
+import { type MachineId, Machines, MachineV1, ThisDevice } from "@dc99-tech/p4/v1/environments";
 import {
 	Connection,
 	LocalExecutionEnv,
-	MachineConnections,
 	makeThing,
 	OneThing,
 	piEnvDaemons,
 	RemoteExecutionEnv,
-	reachMachine,
 	Things,
 } from "@dc99-tech/p4/v1/server";
+import { MachineConnections, reachMachine } from "@dc99-tech/p4/v1/server/environments";
 import { ids, testPlugin } from "@dc99-tech/p4/v1/testing";
-import { type InterfaceHeld, NodeExecutionEnv, type SessionObjects } from "@dc99-tech/p4/v1/worker";
+import { NodeExecutionEnv } from "@dc99-tech/p4/v1/worker";
+import { InterfaceHarnessParts, type InterfaceHeld, type SessionObjects } from "@dc99-tech/p4/v1/worker/harness";
 import environmentsServer from "../plugins/environments/server.ts";
-import { BOXES, BoxConnects, connectedBoxes, TestBox } from "../plugins/environments/test/test-machine.ts";
-import { ThingsStore } from "../plugins/things/contract.server.ts";
-import type { Source } from "../plugins/things/contract.ts";
-import { NO_PARENT } from "../plugins/things/tables.ts";
-import { Board, TestArea } from "../plugins/things/test/kinds.ts";
-import { type Recording, type World, world } from "../plugins/things/test/world.ts";
-import { InterfaceHarnessParts } from "../plugins/things/thing-harness.ts";
-import thingsWorker from "../plugins/things/worker.ts";
+import thingsWorker from "../plugins/harness/thing-parts.ts";
+import { ThingsStore } from "../src/things/contract.server.ts";
+import { NO_PARENT } from "../src/things/tables.ts";
+import { BOXES, BoxConnects, connectedBoxes, TestBox } from "../test/test-machine.ts";
+import { Board, TestArea } from "../test/things/kinds.ts";
+import { type Recording, type World, world } from "../test/things/world.ts";
 import { benchResults } from "./support/result.ts";
 
 const results = benchResults("environments");

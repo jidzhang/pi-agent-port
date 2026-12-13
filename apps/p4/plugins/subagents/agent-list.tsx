@@ -6,30 +6,22 @@
 // rows scroll on their own under the filter, the popover's or sheet's height the room there is. The archived ones are a
 // fold at the bottom, A's `archivedConversations` followed only while it is open, each with Restore. All of it is A's, read on the server: the list never wakes the session's worker.
 
-import {
-	type ConversationKey,
-	type ModelChoice,
-	NO_TIME,
-	type ProviderRows,
-	type SessionId,
-	withTicks,
-} from "@dc99-tech/p4/v1";
+import { Collapsible, IconButton, Menu } from "@earendil-works/elanor-react";
+import { matchesWords, NO_TIME, type SessionId, withTicks } from "@dc99-tech/p4/v1";
+import type { ConversationKey, ModelChoice } from "@dc99-tech/p4/v1/harness";
+import type { ProviderRows } from "@dc99-tech/p4/v1/providers";
 import {
 	ChevronRightIcon,
 	ErrorLine,
 	MoreHorizIcon,
-	matchesWords,
-	type RowStatus,
 	SearchField,
-	SessionMark,
-	TimeAgo,
 	useAction,
 	useMessages,
 	usePopup,
-	useSessionModels,
 	useWatch,
 } from "@dc99-tech/p4/v1/web";
-import { Collapsible, IconButton, Menu } from "@earendil-works/elanor-react";
+import { useSessionModels } from "@dc99-tech/p4/v1/web/providers";
+import { type RowStatus, SessionMark, TimeAgo } from "@dc99-tech/p4/v1/web/sessions";
 import { useState } from "react";
 import type { Agents, ConversationRow } from "./agents.ts";
 import { messages } from "./messages.ts";
@@ -56,7 +48,7 @@ export function AgentList({
 	readonly onOpen: (conversation: ConversationKey) => void;
 }) {
 	const { t } = useMessages(messages);
-	const models = useSessionModels(session);
+	const models = useSessionModels(session, "own");
 	const action = useAction();
 	const archiver = withTicks(agents.agent, "archive");
 	// Archives or restores a subagent, refusals on the list's error line; none without the reader's Archive.
