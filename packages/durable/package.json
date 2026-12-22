@@ -1,7 +1,7 @@
 {
 	"name": "@dc99-tech/pi-durable",
 	"private": true,
-	"version": "1.10.0",
+	"version": "1.11.0",
 	"description": "Durable conversation, task, and document runtime for Pi",
 	"type": "module",
 	"main": "./dist/index.js",
@@ -150,7 +150,7 @@
 	"scripts": {
 		"clean": "node ../../scripts/package-files.mjs clean dist",
 		"build": "tsc -p tsconfig.build.json",
-		"test": "vitest --run && PI_DURABLE_DOCUMENT_RETENTION_MS=0 vitest --run && npm run test:store && npm run test:workers",
+		"test": "vitest --run --root ../.. --project @dc99-tech/pi-durable --project durable-evicting --project durable-store --project durable-isolated --project durable-workers",
 		"test:store": "vitest --run --config vitest.store.config.ts",
 		"test:workers": "vitest --run --config test-workers/vitest.config.ts",
 		"bench:storage": "vitest bench --config vitest.benchmark.config.ts",
@@ -184,17 +184,17 @@
 		"node": ">=20.10.0"
 	},
 	"dependencies": {
-		"@dc99-tech/chord": "1.10.0",
-		"@dc99-tech/pi-ai": "1.10.0",
-		"@dc99-tech/pi-codemode": "1.10.0",
+		"@dc99-tech/chord": "1.11.0",
+		"@dc99-tech/pi-ai": "1.11.0",
+		"@dc99-tech/pi-codemode": "1.11.0",
 		"@dc99-tech/pi-images": "0.1.1",
-		"@dc99-tech/pi-schema": "1.10.0",
-		"@dc99-tech/pi-telemetry": "1.10.0",
+		"@dc99-tech/pi-schema": "1.11.0",
+		"@dc99-tech/pi-telemetry": "1.11.0",
 		"@silvia-odwyer/photon": "0.3.3",
 		"diff": "8.0.4"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "1.4.10",
+		"@cloudflare/vitest-plugin": "1.11.3",
 		"fake-indexeddb": "6.2.6",
 		"vitest": "4.1.12"
 	}

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.11.0] - 2026-12-21
+
+### Changed
+
+- `CODEMODE_DESCRIPTION` says the sandbox has no Node or browser APIs (`process`, `require`, `fs`, `fetch`, timers), so models stop writing `process.cwd()` and the like into scripts
+
 ## [1.10.0] - 2026-12-11
 
 ### Added
@@ -13,8 +19,8 @@
 
 ### Added
 
-- Added `@earendil-works/pi-codemode/discovery`: `discover(catalog, global, args)`, which answers the discovery globals over one catalog of tools and namespaces: `api(...)` (namespaces, tools by name in any spelling (`notes.list` and `list` find `notes__list` in namespace `notes`; a spelling that fits several tools shows them all), and searches, in compact TypeScript; a large namespace as an index of its tool names) and the existing `searchTools()`, `describeTool()` and `describeNamespace()`. A search hit shows a short description whole; a search within namespaces small enough to show whole shows them whole. `CODEMODE_DESCRIPTION` and `codemodeSection(catalog, budget, inline?)` are what hosts tell the model up front: the code mode tool's description and the prompt section that lists namespaces one line each, tool names, and declarations within a token budget. `searchCatalog(catalog, query, limit)` ranks the catalog's tools (BM25) for a host's own tool search
-- `describeToolOutput(name, schema)` from `@earendil-works/pi-codemode/declarations`: what a tool call resolves to in one line (an object's field names, the fields of each union variant, a short type, or a pointer to `api()`), moved from the coding agent. `offeredToolsLine(tools)` from `/discovery`: one line saying what the tools the model is offered resolve to in scripts, for hosts whose declarations do not say it; tools that resolve to their text are left out and tools with the same result share an entry
+- Added `@dc99-tech/pi-codemode/discovery`: `discover(catalog, global, args)`, which answers the discovery globals over one catalog of tools and namespaces: `api(...)` (namespaces, tools by name in any spelling (`notes.list` and `list` find `notes__list` in namespace `notes`; a spelling that fits several tools shows them all), and searches, in compact TypeScript; a large namespace as an index of its tool names) and the existing `searchTools()`, `describeTool()` and `describeNamespace()`. A search hit shows a short description whole; a search within namespaces small enough to show whole shows them whole. `CODEMODE_DESCRIPTION` and `codemodeSection(catalog, budget, inline?)` are what hosts tell the model up front: the code mode tool's description and the prompt section that lists namespaces one line each, tool names, and declarations within a token budget. `searchCatalog(catalog, query, limit)` ranks the catalog's tools (BM25) for a host's own tool search
+- `describeToolOutput(name, schema)` from `@dc99-tech/pi-codemode/declarations`: what a tool call resolves to in one line (an object's field names, the fields of each union variant, a short type, or a pointer to `api()`), moved from the coding agent. `offeredToolsLine(tools)` from `/discovery`: one line saying what the tools the model is offered resolve to in scripts, for hosts whose declarations do not say it; tools that resolve to their text are left out and tools with the same result share an entry
 - Scripts may write a namespace as a member: `tools.mcp__radius.members_list()` and `tools.mcp.radius.members_list()` call `tools.mcp__radius__members_list()`. Namespaces are not listed in `tools` or `ALL_TOOLS`; a wrong member throws with the namespace's members, and calling a namespace (`tools.mcp__radius({ query })`) throws with what to call instead
 
 ### Changed
@@ -52,7 +58,7 @@
 
 ### Changed
 
-- README: the codemode tool example builds its parameters with `@earendil-works/pi-schema` instead of TypeBox.
+- README: the codemode tool example builds its parameters with `@dc99-tech/pi-schema` instead of TypeBox.
 
 ## [1.4.0] - 2026-10-21
 
@@ -79,9 +85,9 @@
 
 ### Added
 
-- Added `RemoteCodemodeSandbox`, which runs each script's VM in another isolate while tools run in the caller. `CodemodeSandboxDurableObject` from the new `@earendil-works/pi-codemode/cloudflare` entry is its remote end, deployed as its own Cloudflare Worker. `examples/cloudflare` shows the setup
+- Added `RemoteCodemodeSandbox`, which runs each script's VM in another isolate while tools run in the caller. `CodemodeSandboxDurableObject` from the new `@dc99-tech/pi-codemode/cloudflare` entry is its remote end, deployed as its own Cloudflare Worker. `examples/cloudflare` shows the setup
 - Added `InlineCodemodeSandbox`, which runs the VM on the calling thread for runtimes without worker threads. Its `interruptBudget` limits scripts that compute without awaiting a tool
-- Added the `@earendil-works/pi-codemode/portable` entry, which has no Node imports, and `CodemodeSandboxBase`, the API all three sandboxes share
+- Added the `@dc99-tech/pi-codemode/portable` entry, which has no Node imports, and `CodemodeSandboxBase`, the API all three sandboxes share
 - Added `sandbox.start()`, a deterministic run whose calls the host answers itself (`onCall`, `run.deliver()`), so a host can replay a script after a restart: a virtual clock from `startedAt`, randomness from `seed`, UTC, no `WeakRef`/`FinalizationRegistry`, results applied in the order the host numbers them, the VM's fingerprint (`onStarted`), the calls issued after each result (`onIdle`), and whether the run has its outcome (`run.finished`). Works with every sandbox; `execute()` is unchanged
 
 ### Changed

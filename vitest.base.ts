@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { globSync } from "glob";
 import { defineConfig } from "vitest/config";
 
 export const workspaceSourcePaths = {
@@ -43,6 +45,22 @@ export const workspaceSourcePaths = {
 	codingAgentIndex: fileURLToPath(new URL("./packages/coding-agent/src/index.ts", import.meta.url)),
 	tuiIndex: fileURLToPath(new URL("./packages/tui/src/index.ts", import.meta.url)),
 } as const;
+
+/**
+ * The test files under `root` matching `include` that need a fresh module graph: those that mock modules
+ * (`vi.mock`, `vi.doMock`), whose mocks a worker shared by several files (`isolate: false`) would keep for the files
+ * after them, and those that say so in a line `// vitest: isolated (<why>)` (they rely on module state no other file
+ * touched). They run isolated in a project of their own and the rest share workers; a file moves by itself.
+ */
+export function isolatedTestFiles(root: string, include: readonly string[]): string[] {
+	// Node 20 port: fs.globSync is Node 22+; use the glob package (ignore replaces its exclude callback).
+	return globSync([...include], { cwd: root, ignore: ["**/node_modules/**"] }).filter((file) =>
+		/\bvi\.(?:mock|doMock)\(|^\/\/ vitest: isolated\b/m.test(readFileSync(`${root}/${file}`, "utf8")),
+	);
+}
+
+/** The setup file that resets the process between test files sharing a worker (`vitest.shared-setup.ts`). */
+export const SHARED_WORKER_SETUP = fileURLToPath(new URL("./vitest.shared-setup.ts", import.meta.url));
 
 export default defineConfig({
 	resolve: {
