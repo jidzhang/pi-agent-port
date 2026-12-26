@@ -1,8 +1,0 @@
-{
-	"name": "p2-sandbox-host",
-	"private": true,
-	"type": "module",
-	"dependencies": {
-		"@dc99-tech/gondolin": "0.14.0"
-	}
-}
