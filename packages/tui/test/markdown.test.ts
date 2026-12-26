@@ -2097,13 +2097,15 @@ bar`,
 			assert.strictEqual(stripAnsi(output).trimEnd(), "notes (_trash/notes.md) and \u2026");
 		});
 
-		it("should hyperlink the URL returned by resolveLink", () => {
+		it("should not hyperlink when resolveLink returns a non-openable scheme", () => {
+			// Node 20 port: the OSC 8 allowlist excludes file: (model-authored link targets go
+			// to the host's openUrl and on to the OS launcher), so the link stays styled only.
 			setCapabilities({ images: null, trueColor: false, hyperlinks: true });
 			const theme = { ...defaultMarkdownTheme, resolveLink: (href: string) => `file:///repo/${href}` };
 			const output = new Markdown("[notes](notes.md)", 0, 0, theme).render(80).join("");
 
-			assert.ok(output.includes("\x1b]8;;file:///repo/notes.md\x1b\\"));
-			assert.strictEqual(stripAnsi(output.replace(/\x1b\]8;;[^\x1b]*\x1b\\/g, "")).trimEnd(), "notes");
+			assert.ok(!output.includes("\x1b]8;;"), "file: links must not be offered to the launcher");
+			assert.strictEqual(stripAnsi(output).trimEnd(), "notes (notes.md)");
 		});
 
 		it("should print link targets next to clickable links when showLinkUrls is set", () => {
